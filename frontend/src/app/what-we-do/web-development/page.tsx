@@ -4,8 +4,10 @@ import Image from "next/image";
 import { Metadata } from "next";
 import { COMPANY_CONTACT, SERVICES_CATALOG } from "@/data/company";
 import {
+  AnimatedGridBackdrop,
   BlurTextReveal,
   FadeSlideIn,
+  ScrollProgressBar,
   SpotlightGlassCard,
   LightAccordion,
 } from "@/components/motion/LightMotionPrimitives";
@@ -164,9 +166,9 @@ export default function WebDevelopmentServicePage() {
 
   return (
     <div className="bg-[#FAF9F6] text-[#0f172a] selection:bg-blue-600/15 selection:text-blue-900">
-      <section className="relative pt-8 pb-16 lg:pt-12 lg:pb-20 overflow-hidden gradient-mesh-blue border-b border-slate-200/80">
-        <div className="absolute top-4 left-10 w-72 sm:w-96 h-72 sm:h-96 bg-blue-400/25 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
-        <div className="absolute bottom-10 right-10 w-80 sm:w-[500px] h-80 sm:h-[500px] bg-indigo-400/20 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
+      <ScrollProgressBar />
+      <section className="relative pt-8 pb-16 lg:pt-12 lg:pb-20 overflow-hidden bg-gradient-to-b from-white via-[#F4F8FF] to-[#FAF9F6] border-b border-slate-200/80">
+        <AnimatedGridBackdrop variant="blue" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <FadeSlideIn trigger="mount" y={8}>

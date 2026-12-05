@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { BLOG_POSTS, COMPANY_CONTACT } from "@/data/company";
 import {
+  AnimatedGridBackdrop,
   BlurTextReveal,
   FadeSlideIn,
+  ScrollProgressBar,
   SpotlightGlassCard,
 } from "@/components/motion/LightMotionPrimitives";
 
@@ -39,9 +41,9 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
 
   return (
     <div className="bg-[#FAF9F6] text-[#0f172a] selection:bg-blue-600/15 selection:text-blue-900">
-      <article className="py-16 sm:py-20 relative overflow-hidden gradient-mesh-indigo border-b border-slate-200/80">
-        <div className="absolute top-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-blue-300/30 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
-        <div className="absolute -bottom-20 -left-20 w-72 sm:w-96 h-72 sm:h-96 bg-indigo-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
+      <ScrollProgressBar />
+      <article className="py-16 sm:py-20 relative overflow-hidden bg-gradient-to-b from-white via-[#F5F8FF] to-[#FAF9F6] border-b border-slate-200/80">
+        <AnimatedGridBackdrop variant="indigo" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <FadeSlideIn trigger="mount" y={8}>
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 mb-5">

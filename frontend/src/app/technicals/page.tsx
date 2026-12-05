@@ -6,6 +6,7 @@ import { TECHNICALS_CATALOG } from "@/data/company";
 import { getTechDeviconClass } from "@/lib/devicon";
 import { TechnologyDirectorySection } from "@/components/sections/TechnologyDirectorySection";
 import {
+  AnimatedGridBackdrop,
   BlurTextReveal,
   FadeSlideIn,
   SpotlightGlassCard,
@@ -20,9 +21,8 @@ export const metadata: Metadata = {
 export default function TechnicalsPage() {
   return (
     <div className="bg-[#FAF9F6] text-[#0f172a] selection:bg-blue-600/15 selection:text-blue-900">
-      <section className="relative py-16 sm:py-20 overflow-hidden gradient-mesh-cyan border-b border-slate-200/80">
-        <div className="absolute top-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-cyan-300/30 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
-        <div className="absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-blue-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
+      <section className="relative py-16 sm:py-20 overflow-hidden bg-gradient-to-b from-white via-[#F2FAFF] to-[#FAF9F6] border-b border-slate-200/80">
+        <AnimatedGridBackdrop variant="cyan" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             <div>

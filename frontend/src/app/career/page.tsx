@@ -1,16 +1,35 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { CAREER_OPENINGS, COMPANY_CONTACT } from "@/data/company";
 import { Hero3DCanvas } from "@/components/canvas3d/Hero3DCanvas";
+import AnimatedTabs from "@/components/ui/AnimatedTabs";
 import {
+  AnimatedGridBackdrop,
   BlurTextReveal,
   FadeSlideIn,
   SpotlightGlassCard,
 } from "@/components/motion/LightMotionPrimitives";
 
 export default function CareerPage() {
+  const [selectedDepartment, setSelectedDepartment] = useState<string>("All");
   const [selectedRole, setSelectedRole] = useState(CAREER_OPENINGS[0].title);
+
+  const departmentTabs = useMemo(() => {
+    const uniqueDepts = Array.from(
+      new Set(CAREER_OPENINGS.map((r) => r.department))
+    );
+    return [
+      { id: "All", label: `All (${CAREER_OPENINGS.length})` },
+      ...uniqueDepts.map((dept) => ({ id: dept, label: dept })),
+    ];
+  }, []);
+
+  const filteredOpenings = useMemo(() => {
+    if (selectedDepartment === "All") return CAREER_OPENINGS;
+    return CAREER_OPENINGS.filter((r) => r.department === selectedDepartment);
+  }, [selectedDepartment]);
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -39,9 +58,8 @@ export default function CareerPage() {
 
   return (
     <div className="bg-[#FAF9F6] text-[#0f172a] selection:bg-blue-600/15 selection:text-blue-900">
-      <section className="relative py-16 sm:py-20 overflow-hidden gradient-mesh-indigo border-b border-slate-200/80">
-        <div className="absolute top-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-blue-300/30 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
-        <div className="absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-indigo-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
+      <section className="relative py-16 sm:py-20 overflow-hidden bg-gradient-to-b from-white via-[#F5F8FF] to-[#FAF9F6] border-b border-slate-200/80">
+        <AnimatedGridBackdrop variant="indigo" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             <div>
@@ -150,7 +168,7 @@ export default function CareerPage() {
         <div className="absolute top-1/4 -right-32 w-[420px] sm:w-[500px] h-[420px] sm:h-[500px] bg-blue-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
         <div className="absolute bottom-1/4 -left-32 w-[420px] sm:w-[500px] h-[420px] sm:h-[500px] bg-indigo-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <FadeSlideIn className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <FadeSlideIn className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-white/90 px-3.5 py-1.5 rounded-full border border-blue-200/70 shadow-xs backdrop-blur-md">
               Active Roles
             </span>
@@ -162,63 +180,83 @@ export default function CareerPage() {
             </p>
           </FadeSlideIn>
 
-          <div className="space-y-5 sm:space-y-6">
-            {CAREER_OPENINGS.map((role, idx) => (
-              <FadeSlideIn key={role.id} delay={idx * 0.05}>
-                <SpotlightGlassCard className="p-6 sm:p-8 rounded-3xl">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div className="space-y-3.5 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-bold text-blue-700 bg-blue-50/90 px-3 py-1 rounded-md border border-blue-200/70 shadow-2xs">
-                          {role.department}
-                        </span>
-                        <span className="text-xs text-slate-700 bg-white/85 border border-slate-200/80 px-2.5 py-1 rounded-md font-semibold shadow-2xs">
-                          {role.type}
-                        </span>
-                        <span className="text-xs text-slate-700 bg-white/85 border border-slate-200/80 px-2.5 py-1 rounded-md font-semibold shadow-2xs">
-                          {role.location}
-                        </span>
-                        <span className="text-xs text-emerald-700 bg-emerald-50 px-3 py-1 rounded-md font-bold border border-emerald-200/60 shadow-2xs">
-                          {role.experience}
-                        </span>
-                      </div>
-
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-                        {role.title}
-                      </h3>
-
-                      <p className="text-sm text-slate-600 leading-relaxed max-w-3xl font-normal">
-                        {role.description}
-                      </p>
-
-                      <div className="flex flex-wrap gap-2 pt-2">
-                        {role.requirements.map((req, i) => (
-                          <span key={i} className="text-xs text-slate-700 bg-white/80 border border-slate-200/80 px-3 py-1 rounded-lg font-medium shadow-2xs">
-                            &bull; {req}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedRole(role.title);
-                          const el = document.getElementById("apply");
-                          if (el) el.scrollIntoView({ behavior: "smooth" });
-                        }}
-                        className="w-full md:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-500/20 transition-all hover:scale-[1.01] cursor-pointer"
-                      >
-                        <span>Apply for Role</span>
-                        <span className="ml-1.5">&rarr;</span>
-                      </button>
-                    </div>
-                  </div>
-                </SpotlightGlassCard>
-              </FadeSlideIn>
-            ))}
+          <div className="flex justify-center mb-10">
+            <AnimatedTabs
+              tabs={departmentTabs}
+              activeTab={selectedDepartment}
+              onChange={setSelectedDepartment}
+              variant="pill"
+              layoutId="career-dept-filter"
+              className="shadow-xs"
+            />
           </div>
+
+          <motion.div layout className="space-y-5 sm:space-y-6">
+            <AnimatePresence mode="popLayout">
+              {filteredOpenings.map((role, idx) => (
+                <motion.div
+                  key={role.id}
+                  layout
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.25, delay: idx * 0.04 }}
+                >
+                  <SpotlightGlassCard className="p-6 sm:p-8 rounded-3xl">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                      <div className="space-y-3.5 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-xs font-bold text-blue-700 bg-blue-50/90 px-3 py-1 rounded-md border border-blue-200/70 shadow-2xs">
+                            {role.department}
+                          </span>
+                          <span className="text-xs text-slate-700 bg-white/85 border border-slate-200/80 px-2.5 py-1 rounded-md font-semibold shadow-2xs">
+                            {role.type}
+                          </span>
+                          <span className="text-xs text-slate-700 bg-white/85 border border-slate-200/80 px-2.5 py-1 rounded-md font-semibold shadow-2xs">
+                            {role.location}
+                          </span>
+                          <span className="text-xs text-emerald-700 bg-emerald-50 px-3 py-1 rounded-md font-bold border border-emerald-200/60 shadow-2xs">
+                            {role.experience}
+                          </span>
+                        </div>
+
+                        <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                          {role.title}
+                        </h3>
+
+                        <p className="text-sm text-slate-600 leading-relaxed max-w-3xl font-normal">
+                          {role.description}
+                        </p>
+
+                        <div className="flex flex-wrap gap-2 pt-2">
+                          {role.requirements.map((req, i) => (
+                            <span key={i} className="text-xs text-slate-700 bg-white/80 border border-slate-200/80 px-3 py-1 rounded-lg font-medium shadow-2xs">
+                              &bull; {req}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedRole(role.title);
+                            const el = document.getElementById("apply");
+                            if (el) el.scrollIntoView({ behavior: "smooth" });
+                          }}
+                          className="w-full md:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-500/20 transition-all hover:scale-[1.01] cursor-pointer"
+                        >
+                          <span>Apply for Role</span>
+                          <span className="ml-1.5">&rarr;</span>
+                        </button>
+                      </div>
+                    </div>
+                  </SpotlightGlassCard>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
         </div>
       </section>
 

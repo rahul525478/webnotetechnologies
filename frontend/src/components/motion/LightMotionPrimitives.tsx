@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -10,6 +16,84 @@ function cn(...inputs: ClassValue[]) {
 }
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+/**
+ * Top reading/scroll progress bar for detail, article, and legal pages.
+ */
+export function ScrollProgressBar() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ scaleX }}
+      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-500 via-indigo-500 to-cyan-500 origin-left z-50 pointer-events-none"
+    />
+  );
+}
+
+/**
+ * Subtle light-theme architectural dot-grid + drifting soft blue/indigo glow backdrop.
+ */
+export function AnimatedGridBackdrop({
+  variant = "blue",
+}: {
+  variant?: "blue" | "cyan" | "indigo";
+}) {
+  const prefersReduced = useReducedMotion();
+
+  const orbColors =
+    variant === "cyan"
+      ? ["bg-cyan-200/45", "bg-blue-200/40"]
+      : variant === "indigo"
+        ? ["bg-indigo-200/45", "bg-sky-200/40"]
+        : ["bg-blue-200/45", "bg-indigo-200/40"];
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
+      <div
+        className="absolute inset-0 opacity-55"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(148, 163, 184, 0.32) 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
+      />
+      <motion.div
+        animate={
+          prefersReduced
+            ? undefined
+            : { x: [0, 28, 0], y: [0, -18, 0], scale: [1, 1.06, 1] }
+        }
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        className={cn(
+          "absolute -top-24 right-1/4 w-72 sm:w-[420px] h-72 sm:h-[420px] rounded-full blur-3xl",
+          orbColors[0]
+        )}
+      />
+      <motion.div
+        animate={
+          prefersReduced
+            ? undefined
+            : { x: [0, -24, 0], y: [0, 20, 0], scale: [1, 1.08, 1] }
+        }
+        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+        className={cn(
+          "absolute -bottom-24 -left-20 w-72 sm:w-[420px] h-72 sm:h-[420px] rounded-full blur-3xl",
+          orbColors[1]
+        )}
+      />
+    </div>
+  );
+}
 
 interface BlurTextRevealProps {
   text: string;
@@ -22,7 +106,6 @@ interface BlurTextRevealProps {
 
 /**
  * Word-by-word blur + lift reveal inspired by react-bits BlurText & motion-primitives WordReveal.
- * Defaults to mount trigger for above-the-fold hero headings so LCP remains immediate.
  */
 export function BlurTextReveal({
   text,
@@ -91,7 +174,7 @@ export function FadeSlideIn({
   children,
   className,
   delay = 0,
-  y = 16,
+  y = 18,
   duration = 0.48,
   trigger = "view",
 }: FadeSlideInProps) {
@@ -107,7 +190,7 @@ export function FadeSlideIn({
       initial={{ opacity: 0, y }}
       animate={trigger === "mount" ? { opacity: 1, y: 0 } : undefined}
       whileInView={trigger === "view" ? { opacity: 1, y: 0 } : undefined}
-      viewport={trigger === "view" ? { once: true, amount: 0.12 } : undefined}
+      viewport={trigger === "view" ? { once: true, amount: 0.1 } : undefined}
       transition={{ duration, delay, ease: EASE_OUT }}
     >
       {children}
@@ -124,13 +207,12 @@ interface SpotlightGlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Light-theme frosted glass card with subtle cursor-tracking spotlight inspired by react-bits SpotlightCard
- * and optional light-color border sheen inspired by 21st.dev border-beam components.
+ * Light-theme frosted glass card with cursor-tracking spotlight & optional light-color top sheen.
  */
 export function SpotlightGlassCard({
   children,
   className,
-  spotlightColor = "rgba(37, 99, 235, 0.08)",
+  spotlightColor = "rgba(37, 99, 235, 0.09)",
   hoverLift = true,
   shimmerBorder = false,
   ...rest
@@ -158,8 +240,9 @@ export function SpotlightGlassCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "relative overflow-hidden rounded-2xl bg-white/85 backdrop-blur-xl border border-slate-200/85 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] transition-all duration-300",
-        hoverLift && "hover:-translate-y-0.5 hover:border-blue-300/90 hover:shadow-[0_18px_40px_-12px_rgba(37,99,235,0.12)]",
+        "relative overflow-hidden rounded-3xl bg-white/90 backdrop-blur-xl border border-slate-200/90 shadow-[0_8px_30px_-10px_rgba(15,23,42,0.06),inset_0_1px_1px_rgba(255,255,255,0.95)] transition-all duration-300",
+        hoverLift &&
+          "hover:-translate-y-1 hover:border-blue-300/90 hover:shadow-[0_20px_44px_-12px_rgba(37,99,235,0.14)]",
         shimmerBorder && "ring-1 ring-blue-500/15",
         className
       )}
@@ -168,7 +251,7 @@ export function SpotlightGlassCard({
       {shimmerBorder && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/60 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-blue-500/70 to-transparent"
         />
       )}
       <div
@@ -176,7 +259,7 @@ export function SpotlightGlassCard({
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: coords.active ? 1 : 0,
-          background: `radial-gradient(320px circle at ${coords.x}px ${coords.y}px, ${spotlightColor}, transparent 75%)`,
+          background: `radial-gradient(340px circle at ${coords.x}px ${coords.y}px, ${spotlightColor}, transparent 75%)`,
         }}
       />
       <div className="relative z-10 h-full flex flex-col justify-between">
@@ -199,7 +282,7 @@ export function LightAccordion({ items }: { items: { q: string; a: string }[] })
         return (
           <div
             key={idx}
-            className="rounded-2xl bg-white/85 backdrop-blur-xl border border-slate-200/85 shadow-2xs overflow-hidden transition-colors hover:border-blue-200"
+            className="rounded-2xl bg-white/90 backdrop-blur-xl border border-slate-200/90 shadow-2xs overflow-hidden transition-colors hover:border-blue-300"
           >
             <button
               type="button"
@@ -230,7 +313,7 @@ export function LightAccordion({ items }: { items: { q: string; a: string }[] })
                   transition={{ duration: 0.25, ease: EASE_OUT }}
                   className="overflow-hidden"
                 >
-                  <div className="px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100/80 pt-3">
+                  <div className="px-5 sm:px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100/90 pt-3">
                     {item.a}
                   </div>
                 </motion.div>

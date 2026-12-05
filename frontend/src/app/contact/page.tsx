@@ -5,6 +5,7 @@ import { COMPANY_CONTACT } from "@/data/company";
 import { GlobalGlobe3DCanvas } from "@/components/canvas3d/GlobalGlobe3DCanvas";
 import { PhoneCallIcon, MailIcon, MapPinIcon } from "@/components/navigation/Icons";
 import {
+  AnimatedGridBackdrop,
   BlurTextReveal,
   FadeSlideIn,
   SpotlightGlassCard,
@@ -44,9 +45,8 @@ export default function ContactPage() {
 
   return (
     <div className="bg-[#FAF9F6] text-[#0f172a] selection:bg-blue-600/15 selection:text-blue-900">
-      <section className="relative py-16 sm:py-20 overflow-hidden gradient-mesh-cyan border-b border-slate-200/80">
-        <div className="absolute top-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-cyan-300/30 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
-        <div className="absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-blue-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
+      <section className="relative py-16 sm:py-20 overflow-hidden bg-gradient-to-b from-white via-[#F2FAFF] to-[#FAF9F6] border-b border-slate-200/80">
+        <AnimatedGridBackdrop variant="cyan" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             <div>
@@ -150,7 +150,7 @@ export default function ContactPage() {
         <div className="absolute bottom-1/4 -left-32 w-[420px] sm:w-[500px] h-[420px] sm:h-[500px] bg-blue-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <FadeSlideIn>
-            <SpotlightGlassCard hoverLift={false} className="p-6 sm:p-10 lg:p-14 rounded-3xl shadow-xl">
+            <SpotlightGlassCard shimmerBorder hoverLift={false} className="p-6 sm:p-10 lg:p-14 rounded-3xl shadow-xl">
               <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
                 <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-white/90 px-3.5 py-1.5 rounded-full border border-blue-200/70 shadow-xs backdrop-blur-md">
                   Detailed Inquiry

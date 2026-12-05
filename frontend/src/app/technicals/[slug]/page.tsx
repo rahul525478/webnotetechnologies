@@ -6,8 +6,10 @@ import { Technicals3DCanvas } from "@/components/canvas3d/Technicals3DCanvas";
 import { TECHNICALS_CATALOG, COMPANY_CONTACT } from "@/data/company";
 import { getTechDeviconClass } from "@/lib/devicon";
 import {
+  AnimatedGridBackdrop,
   BlurTextReveal,
   FadeSlideIn,
+  ScrollProgressBar,
   SpotlightGlassCard,
 } from "@/components/motion/LightMotionPrimitives";
 
@@ -41,9 +43,9 @@ export default async function TechnicalDetailPage({ params }: TechPageProps) {
 
   return (
     <div className="bg-[#FAF9F6] text-[#0f172a] selection:bg-blue-600/15 selection:text-blue-900">
-      <section className="relative py-16 sm:py-20 overflow-hidden gradient-mesh-indigo border-b border-slate-200/80">
-        <div className="absolute top-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-blue-300/30 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
-        <div className="absolute -bottom-20 -left-20 w-72 sm:w-96 h-72 sm:h-96 bg-indigo-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
+      <ScrollProgressBar />
+      <section className="relative py-16 sm:py-20 overflow-hidden bg-gradient-to-b from-white via-[#F5F8FF] to-[#FAF9F6] border-b border-slate-200/80">
+        <AnimatedGridBackdrop variant="indigo" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             <div>
@@ -175,9 +177,9 @@ export default async function TechnicalDetailPage({ params }: TechPageProps) {
               </div>
             </div>
 
-            <div className="space-y-8">
+            <div className="lg:sticky lg:top-24 lg:self-start space-y-8">
               <FadeSlideIn delay={0.1}>
-                <SpotlightGlassCard hoverLift={false} className="p-6 sm:p-8 rounded-3xl space-y-6">
+                <SpotlightGlassCard shimmerBorder hoverLift={false} className="p-6 sm:p-8 rounded-3xl space-y-6">
                   <div>
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
                       Architecture Role
