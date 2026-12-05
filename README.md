@@ -31,8 +31,10 @@ webnotetechnologies/
 │   │   │   └── sitemap.ts        # Dynamic XML sitemap generator
 │   │   ├── components/
 │   │   │   ├── canvas3d/         # Three.js & WebGL2 fluid simulations (IntersectionObserver optimized)
+│   │   │   ├── motion/           # Light-theme motion primitives (BlurTextReveal, FadeSlideIn, SpotlightGlassCard, LightAccordion)
 │   │   │   ├── navigation/       # Navbar, MobileMenu, Footers, and MegaMenus
-│   │   │   └── ui/               # Reusable atomic UI components (Badge, Button, Card, SectionHeading)
+│   │   │   ├── sections/         # Interactive sections (TechnologyDirectorySection)
+│   │   │   └── ui/               # Reusable atomic UI components (AnimatedTabs, TechIcon, IconCloud)
 │   │   ├── data/                 # Master company info, service catalogs, tech stacks, portfolio
 │   │   └── lib/                  # Utility helpers, devicon class mapping, and site constants
 │   ├── scripts/                  # Automated Playwright cross-viewport test suites
@@ -152,7 +154,8 @@ The frontend has been verified using Playwright headless browser testing across 
 - **DPR Scaling**: Renderer device pixel ratio is clamped to 1.0 on mobile devices (<768px) and 1.5 on desktop, eliminating mobile GPU thermal throttling.
 - **Local DevIcon Bundling**: Replaced render-blocking external jsDelivr CDN links with local npm bundling (`devicon/devicon.min.css`), improving First Contentful Paint and offline capability.
 - **Resource Disposal**: Complete WebGL geometry, material, texture, and listener disposal on component unmount to prevent memory leaks during client-side navigation.
-- **Reduced Motion Support**: Automatically honors `prefers-reduced-motion: reduce` by dampening 3D rotation velocities and marquee speeds.
+- **Reduced Motion Support**: Automatically honors `prefers-reduced-motion: reduce` by dampening 3D rotation velocities, marquee speeds, and `motion/react` transitions.
+- **Light-Theme Motion System**: Lightweight `motion/react` primitives (`BlurTextReveal`, `FadeSlideIn`, `SpotlightGlassCard`, `LightAccordion`, and `AnimatedTabs` inspired by 21st.dev, Motion Primitives, and React Bits) delivering smooth, GPU-friendly light-color animations across every route.
 
 ---
 

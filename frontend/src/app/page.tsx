@@ -8,6 +8,10 @@ import { IconCloud } from "@/components/ui/interactive-icon-cloud";
 import { slugs as techSlugs } from "@/components/ui/demo";
 import { TechIcon } from "@/components/ui/TechIcon";
 import {
+  FadeSlideIn,
+  SpotlightGlassCard,
+} from "@/components/motion/LightMotionPrimitives";
+import {
   COMPANY_CONTACT,
   SERVICES_CATALOG,
   ENTERPRISE_SHOWCASE_PROJECTS,
@@ -245,46 +249,45 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredServices.map((service) => (
-              <div
-                key={service.slug}
-                className="group p-8 rounded-2xl glass-surface flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="text-xs font-bold text-blue-700 bg-blue-50/90 px-3 py-1 rounded-full border border-blue-200/70 shadow-2xs">
-                      {service.category}
-                    </span>
-                    <span className="text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all">
-                      &rarr;
-                    </span>
+            {featuredServices.map((service, idx) => (
+              <FadeSlideIn key={service.slug} delay={(idx % 3) * 0.05} className="h-full">
+                <SpotlightGlassCard className="group h-full p-8">
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="text-xs font-bold text-blue-700 bg-blue-50/90 px-3 py-1 rounded-full border border-blue-200/70 shadow-2xs">
+                        {service.category}
+                      </span>
+                      <span className="text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all">
+                        &rarr;
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-extrabold text-slate-900 mb-3 tracking-tight group-hover:text-blue-600 transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 mb-6 leading-relaxed font-normal">
+                      {service.shortDesc}
+                    </p>
+                    <div className="space-y-2 mb-6">
+                      {service.deliverables.slice(0, 3).map((d, i) => (
+                        <div key={i} className="flex items-center text-xs text-slate-700 font-medium">
+                          <svg className="w-3.5 h-3.5 mr-2 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span>{d}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                  <h3 className="text-xl font-extrabold text-slate-900 mb-3 tracking-tight group-hover:text-blue-600 transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 mb-6 leading-relaxed font-normal">
-                    {service.shortDesc}
-                  </p>
-                  <div className="space-y-2 mb-6">
-                    {service.deliverables.slice(0, 3).map((d, i) => (
-                      <div key={i} className="flex items-center text-xs text-slate-700 font-medium">
-                        <svg className="w-3.5 h-3.5 mr-2 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                        </svg>
-                        <span>{d}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
 
-                <Link
-                  href={`/what-we-do/${service.slug}`}
-                  className="pt-4 border-t border-slate-200/70 text-xs font-bold text-blue-600 group-hover:text-blue-700 flex items-center justify-between transition-colors"
-                >
-                  <span>Explore Service Blueprint</span>
-                  <span>&rarr;</span>
-                </Link>
-              </div>
+                  <Link
+                    href={`/what-we-do/${service.slug}`}
+                    className="pt-4 border-t border-slate-200/70 text-xs font-bold text-blue-600 group-hover:text-blue-700 flex items-center justify-between transition-colors"
+                  >
+                    <span>Explore Service Blueprint</span>
+                    <span>&rarr;</span>
+                  </Link>
+                </SpotlightGlassCard>
+              </FadeSlideIn>
             ))}
           </div>
         </div>
@@ -333,33 +336,40 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-20 relative overflow-hidden mx-4 sm:mx-8 my-10 rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white p-8 sm:p-16 border border-slate-800/90 shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-emerald-500/30">
-            Enterprise Growth & GEO
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold mt-5 mb-6 tracking-tight leading-tight">
-            Digital Marketing & GEO Built for Measurable Revenue
-          </h2>
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed font-normal">
-            From technical SEO and Google Ads management to Generative Engine Optimization (GEO) for ChatGPT and Gemini, our multi-channel marketing campaigns drive high-intent customer acquisition across North America and global markets.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
-            <Link
-              href="/what-we-do/digital-marketing"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-white text-slate-950 font-bold text-sm hover:bg-slate-100 shadow-md transition-all hover:scale-[1.01]"
-            >
-              Explore Digital Marketing
-            </Link>
-            <Link
-              href="/what-we-do/seo-services"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-white font-bold text-sm border border-slate-700/80 backdrop-blur-sm transition-all hover:scale-[1.01]"
-            >
-              SEO & GEO Solutions
-            </Link>
-          </div>
-        </div>
+      <section className="py-12 sm:py-16 relative overflow-hidden px-4 sm:px-8">
+        <FadeSlideIn className="max-w-7xl mx-auto">
+          <SpotlightGlassCard
+            shimmerBorder
+            hoverLift={false}
+            className="rounded-3xl bg-gradient-to-br from-white/95 via-blue-50/70 to-indigo-50/80 p-7 sm:p-14 lg:p-16 border border-blue-200/70 shadow-xl"
+          >
+            <div className="max-w-4xl mx-auto text-center relative z-10">
+              <span className="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-emerald-200/80">
+                Enterprise Growth &amp; GEO
+              </span>
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mt-5 mb-6 tracking-tight leading-tight">
+                Digital Marketing &amp; GEO Built for Measurable Revenue
+              </h2>
+              <p className="text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed font-normal">
+                From technical SEO and Google Ads management to Generative Engine Optimization (GEO) for ChatGPT and Gemini, our multi-channel marketing campaigns drive high-intent customer acquisition across North America and global markets.
+              </p>
+              <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+                <Link
+                  href="/what-we-do/digital-marketing"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#151514] text-white font-bold text-sm hover:bg-black shadow-md transition-all hover:scale-[1.01]"
+                >
+                  Explore Digital Marketing
+                </Link>
+                <Link
+                  href="/what-we-do/seo-services"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-white/90 hover:bg-white text-slate-800 font-bold text-sm border border-slate-200/90 shadow-xs backdrop-blur-sm transition-all hover:scale-[1.01]"
+                >
+                  SEO &amp; GEO Solutions
+                </Link>
+              </div>
+            </div>
+          </SpotlightGlassCard>
+        </FadeSlideIn>
       </section>
 
       <section className="py-24 relative overflow-hidden gradient-mesh-cyan border-t border-slate-200/70">
@@ -388,67 +398,66 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {ENTERPRISE_SHOWCASE_PROJECTS.map((project) => (
-              <div
-                key={project.id}
-                className="group rounded-2xl glass-surface overflow-hidden flex flex-col justify-between border border-slate-200/80 hover:border-blue-300 hover:shadow-xl transition-all duration-300"
-              >
-                <div>
-                  {/* Project Image */}
-                  <div className="relative w-full h-52 bg-slate-950 overflow-hidden border-b border-slate-200/80">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      width={800}
-                      height={450}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute top-3 left-3">
-                      <span className="text-3xs font-bold uppercase tracking-wider text-white bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/20 shadow-xs">
-                        {project.category}
-                      </span>
+            {ENTERPRISE_SHOWCASE_PROJECTS.map((project, idx) => (
+              <FadeSlideIn key={project.id} delay={(idx % 3) * 0.05} className="h-full">
+                <SpotlightGlassCard className="group h-full overflow-hidden">
+                  <div>
+                    {/* Project Image */}
+                    <div className="relative w-full h-52 bg-slate-100 overflow-hidden border-b border-slate-200/80">
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        width={800}
+                        height={450}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute top-3 left-3">
+                        <span className="text-3xs font-bold uppercase tracking-wider text-blue-700 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-md border border-blue-200/80 shadow-xs">
+                          {project.category}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-7">
+                      <h3 className="text-xl font-extrabold text-slate-900 mb-3 tracking-tight group-hover:text-blue-600 transition-colors">
+                        {project.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 mb-6 leading-relaxed font-normal">
+                        {project.description}
+                      </p>
+
+                      <div className="space-y-2">
+                        <div className="text-3xs font-bold uppercase tracking-wider text-slate-400">
+                          Integrated Toolchain
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {project.technologies.map((tech) => (
+                            <span
+                              key={tech}
+                              className="inline-flex items-center gap-1.5 text-xs bg-white/85 border border-slate-200/90 text-slate-700 px-2.5 py-1 rounded-lg font-medium shadow-2xs"
+                            >
+                              <TechIcon name={tech} className="text-sm" />
+                              <span>{tech}</span>
+                            </span>
+                          ))}
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="p-7">
-                    <h3 className="text-xl font-extrabold text-slate-900 mb-3 tracking-tight group-hover:text-blue-600 transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 mb-6 leading-relaxed font-normal">
-                      {project.description}
-                    </p>
-
-                    <div className="space-y-2">
-                      <div className="text-3xs font-bold uppercase tracking-wider text-slate-400">
-                        Integrated Toolchain
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {project.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="inline-flex items-center gap-1.5 text-xs bg-white/85 border border-slate-200/90 text-slate-700 px-2.5 py-1 rounded-lg font-medium shadow-2xs"
-                          >
-                            <TechIcon name={tech} className="text-sm" />
-                            <span>{tech}</span>
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+                  <div className="p-4 px-7 bg-slate-50/80 border-t border-slate-200/70 flex items-center justify-between">
+                    <span className="text-2xs font-semibold text-slate-500">
+                      Enterprise Reference Architecture
+                    </span>
+                    <Link
+                      href="/contact"
+                      className="text-xs font-bold text-blue-600 group-hover:text-blue-700 flex items-center transition-colors"
+                    >
+                      <span>Discuss Similar System &rarr;</span>
+                    </Link>
                   </div>
-                </div>
-
-                <div className="p-4 px-7 bg-slate-50/80 border-t border-slate-200/70 flex items-center justify-between">
-                  <span className="text-2xs font-semibold text-slate-500">
-                    Enterprise Reference Architecture
-                  </span>
-                  <Link
-                    href="/contact"
-                    className="text-xs font-bold text-blue-600 group-hover:text-blue-700 flex items-center transition-colors"
-                  >
-                    <span>Discuss Similar System &rarr;</span>
-                  </Link>
-                </div>
-              </div>
+                </SpotlightGlassCard>
+              </FadeSlideIn>
             ))}
           </div>
         </div>

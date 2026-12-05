@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { TechIcon } from "@/components/ui/TechIcon";
+import AnimatedTabs from "@/components/ui/AnimatedTabs";
 
 export type TechCategoryType = "Frontend" | "Backend" | "Database";
 
@@ -151,7 +152,25 @@ export function TechnologyDirectorySection() {
             Technology Categories
           </div>
 
-          <div className="flex flex-row lg:flex-col gap-2.5 overflow-x-auto pb-2 lg:pb-0 scrollbar-none">
+          <div className="lg:hidden pb-2">
+            <AnimatedTabs
+              tabs={CATEGORIES_CONFIG.map((c) => ({
+                id: c.key,
+                label: `${c.label} (${c.count})`,
+                icon: <i className={`${c.icon} text-sm`} />,
+              }))}
+              activeTab={activeCategory}
+              onChange={(tabId) => {
+                setActiveCategory(tabId as TechCategoryType);
+                setSearchQuery("");
+              }}
+              variant="pill"
+              layoutId="tech-dir-mobile-tabs"
+              className="w-full justify-start"
+            />
+          </div>
+
+          <div className="hidden lg:flex lg:flex-col gap-2.5">
             {CATEGORIES_CONFIG.map((cat) => {
               const isActive = activeCategory === cat.key;
               return (

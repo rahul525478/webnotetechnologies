@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { TECHNOLOGY_DIRECTORY } from "@/data/technologyDirectory";
 import { TechIcon } from "@/components/ui/TechIcon";
 
@@ -164,13 +165,20 @@ export function TechnicalsMegaMenu({ onClose, onItemClick }: TechnicalsMegaMenuP
                     key={cat.id}
                     type="button"
                     onClick={() => setActiveCategoryId(cat.id)}
-                    className={`w-full text-left px-3.5 py-2.5 rounded-xl transition-all duration-150 flex items-center justify-between gap-2.5 cursor-pointer ${
+                    className={`relative w-full text-left px-3.5 py-2.5 rounded-xl transition-colors duration-150 flex items-center justify-between gap-2.5 cursor-pointer ${
                       isActive
-                        ? "bg-blue-50/90 border border-blue-200 text-blue-900 font-bold shadow-2xs"
+                        ? "text-blue-900 font-bold"
                         : "bg-transparent hover:bg-slate-50 text-slate-700 font-medium"
                     }`}
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
+                    {isActive && (
+                      <motion.span
+                        layoutId="mega-menu-active-cat"
+                        transition={{ type: "spring", bounce: 0.12, duration: 0.3 }}
+                        className="absolute inset-0 rounded-xl bg-blue-50/95 border border-blue-200 shadow-2xs -z-0"
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center gap-2.5 min-w-0">
                       <div
                         className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-sm ${
                           isActive
@@ -187,7 +195,7 @@ export function TechnicalsMegaMenu({ onClose, onItemClick }: TechnicalsMegaMenuP
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="relative z-10 flex items-center gap-1.5 shrink-0">
                       <span className="text-3xs text-slate-400 font-semibold">
                         {cat.technologies.length}
                       </span>
