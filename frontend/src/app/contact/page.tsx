@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { COMPANY_CONTACT } from "@/data/company";
-import { GlobalGlobe3DCanvas } from "@/components/canvas3d/GlobalGlobe3DCanvas";
+import { Contact3DCanvas } from "@/components/canvas3d/Contact3DCanvas";
 import { PhoneCallIcon, MailIcon, MapPinIcon } from "@/components/navigation/Icons";
 import {
   AnimatedGridBackdrop,
@@ -10,7 +10,10 @@ import {
   FadeSlideIn,
   SpotlightGlassCard,
 } from "@/components/motion/LightMotionPrimitives";
-import { NoomoParallaxFrame } from "@/components/motion/NoomoMotion";
+import {
+  NoomoParallaxFrame,
+  NoomoReveal,
+} from "@/components/motion/NoomoMotion";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -45,15 +48,15 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-[#FAF9F6] text-[#0f172a] selection:bg-blue-600/15 selection:text-blue-900">
-      <section className="relative py-16 sm:py-20 overflow-hidden bg-gradient-to-b from-white via-[#F2FAFF] to-[#FAF9F6] border-b border-slate-200/80">
+    <div className="noomo-canvas text-[#181520] selection:bg-blue-600/15 selection:text-blue-900">
+      <section className="relative py-16 sm:py-24 overflow-hidden border-b border-[#181520]/10">
         <AnimatedGridBackdrop variant="cyan" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <div>
               <FadeSlideIn trigger="mount" y={10}>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold text-blue-700 bg-white/90 border border-blue-200/70 mb-6 shadow-xs backdrop-blur-md">
-                  <span className="w-2 h-2 rounded-full bg-blue-600" />
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] text-[#181520] bg-white/85 border border-[#181520]/10 mb-6 shadow-2xs backdrop-blur-md">
+                  <span className="w-2 h-2 rounded-full bg-[#2563eb]" />
                   <span>Start a Project</span>
                 </div>
               </FadeSlideIn>
@@ -61,105 +64,109 @@ export default function ContactPage() {
               <BlurTextReveal
                 text="Let's Build Something Extraordinary Together"
                 as="h1"
-                className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-6"
+                className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-[#181520] tracking-[-0.03em] leading-[1.06] mb-6"
               />
 
               <FadeSlideIn trigger="mount" delay={0.14}>
-                <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 font-normal">
+                <p className="text-base sm:text-lg text-[#5d606e] leading-relaxed mb-8 font-normal">
                   Connect directly with our solutions architects to discuss your technical specifications, project timeline, and growth objectives. We support clients globally across all timezones.
                 </p>
 
                 <div className="space-y-4 pt-2">
-                  <SpotlightGlassCard className="p-5">
+                  <NoomoReveal immediate delay={0.05}>
+                    <SpotlightGlassCard className="p-5 noomo-glass rounded-2xl">
                     <div className="flex items-start space-x-3.5">
-                      <div className="p-2.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200/60 shrink-0 shadow-2xs">
+                      <div className="p-2.5 rounded-xl bg-white/90 text-[#2563eb] border border-[#181520]/10 shrink-0">
                         <PhoneCallIcon className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                        <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e]">
                           Telephone Support
                         </div>
                         <a
                           href={`tel:${COMPANY_CONTACT.usPhone}`}
-                          className="text-sm sm:text-base font-extrabold text-slate-900 hover:text-blue-600 block transition-colors mt-0.5"
+                          className="text-sm sm:text-base font-bold text-[#181520] hover:text-[#2563eb] block transition-colors mt-0.5"
                         >
                           US: {COMPANY_CONTACT.usPhoneDisplay}
                         </a>
-                        <div className="text-xs text-slate-600 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
-                          <a href={`tel:${COMPANY_CONTACT.indiaPhone1}`} className="hover:text-blue-600 transition-colors">
+                        <div className="text-xs text-[#5d606e] mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
+                          <a href={`tel:${COMPANY_CONTACT.indiaPhone1}`} className="hover:text-[#2563eb] transition-colors">
                             IN: {COMPANY_CONTACT.indiaPhone1Display}
                           </a>
                           <span>&bull;</span>
-                          <a href={`tel:${COMPANY_CONTACT.indiaPhone2}`} className="hover:text-blue-600 transition-colors">
+                          <a href={`tel:${COMPANY_CONTACT.indiaPhone2}`} className="hover:text-[#2563eb] transition-colors">
                             {COMPANY_CONTACT.indiaPhone2Display}
                           </a>
                         </div>
                       </div>
                     </div>
                   </SpotlightGlassCard>
+                  </NoomoReveal>
 
-                  <SpotlightGlassCard className="p-5">
+                  <NoomoReveal immediate delay={0.12}>
+                    <SpotlightGlassCard className="p-5 noomo-glass rounded-2xl">
                     <div className="flex items-start space-x-3.5">
-                      <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200/60 shrink-0 shadow-2xs">
+                      <div className="p-2.5 rounded-xl bg-white/90 text-indigo-700 border border-[#181520]/10 shrink-0">
                         <MailIcon className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                        <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e]">
                           Direct Email
                         </div>
                         <a
                           href={`mailto:${COMPANY_CONTACT.email}`}
-                          className="text-sm sm:text-base font-extrabold text-blue-700 hover:underline block mt-0.5 break-all"
+                          className="text-sm sm:text-base font-bold text-[#2563eb] hover:underline block mt-0.5 break-all"
                         >
                           {COMPANY_CONTACT.email}
                         </a>
-                        <div className="text-xs text-slate-500 font-medium mt-0.5">Average response time: &lt; 2 hours</div>
+                        <div className="text-xs text-[#5d606e] font-medium mt-0.5">Average response time: &lt; 2 hours</div>
                       </div>
                     </div>
                   </SpotlightGlassCard>
+                  </NoomoReveal>
 
-                  <SpotlightGlassCard className="p-5">
+                  <NoomoReveal immediate delay={0.18}>
+                    <SpotlightGlassCard className="p-5 noomo-glass rounded-2xl">
                     <div className="flex items-start space-x-3.5">
-                      <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/60 shrink-0 shadow-2xs">
+                      <div className="p-2.5 rounded-xl bg-white/90 text-emerald-700 border border-[#181520]/10 shrink-0">
                         <MapPinIcon className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                        <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e]">
                           Corporate Office
                         </div>
-                        <p className="text-xs text-slate-700 leading-relaxed max-w-md font-normal mt-0.5">
+                        <p className="text-xs text-[#181520]/80 leading-relaxed max-w-md font-normal mt-0.5">
                           {COMPANY_CONTACT.address.full}
                         </p>
                       </div>
                     </div>
                   </SpotlightGlassCard>
+                  </NoomoReveal>
                 </div>
               </FadeSlideIn>
             </div>
 
             <NoomoParallaxFrame speed={3}>
-              <div className="h-[280px] sm:h-[380px] lg:h-[460px] rounded-3xl glass-surface p-3 shadow-xl relative overflow-hidden flex items-center justify-center">
-                <GlobalGlobe3DCanvas className="w-full h-full" />
+              <div className="h-[400px] sm:h-[500px] lg:h-[600px] relative flex items-center justify-center">
+                <Contact3DCanvas className="w-full h-full" />
               </div>
             </NoomoParallaxFrame>
           </div>
         </div>
       </section>
 
-      <section className="py-20 sm:py-24 relative overflow-hidden gradient-mesh-indigo">
-        <div className="absolute top-1/4 -right-32 w-[420px] sm:w-[500px] h-[420px] sm:h-[500px] bg-indigo-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
-        <div className="absolute bottom-1/4 -left-32 w-[420px] sm:w-[500px] h-[420px] sm:h-[500px] bg-blue-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="py-20 sm:py-28 relative overflow-hidden bg-white/45 backdrop-blur-sm">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn>
-            <SpotlightGlassCard shimmerBorder hoverLift={false} className="p-6 sm:p-10 lg:p-14 rounded-3xl shadow-xl">
+            <SpotlightGlassCard shimmerBorder hoverLift={false} className="p-6 sm:p-10 lg:p-14 rounded-3xl noomo-glass">
               <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-white/90 px-3.5 py-1.5 rounded-full border border-blue-200/70 shadow-xs backdrop-blur-md">
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs backdrop-blur-md">
                   Detailed Inquiry
                 </span>
-                <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-4 mb-3 tracking-tight">
+                <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#181520] mt-4 mb-3 tracking-[-0.03em]">
                   Project Discovery Questionnaire
                 </h2>
-                <p className="text-sm sm:text-base text-slate-600 font-normal">
+                <p className="text-sm sm:text-base text-[#5d606e] font-normal">
                   Fill out the form below to receive a customized architectural proposal and milestone estimate.
                 </p>
               </div>
@@ -169,7 +176,7 @@ export default function ContactPage() {
                   <div className="w-12 h-12 rounded-full bg-emerald-600 text-white mx-auto flex items-center justify-center text-xl font-bold shadow-xs">
                     ✓
                   </div>
-                  <h3 className="text-xl font-extrabold text-emerald-900 tracking-tight">
+                  <h3 className="font-display text-xl font-bold text-emerald-900 tracking-tight">
                     Inquiry Dispatched Successfully
                   </h3>
                   <p className="text-sm text-emerald-800 max-w-md mx-auto font-normal">
@@ -178,16 +185,16 @@ export default function ContactPage() {
                   <button
                     type="button"
                     onClick={() => setIsSubmitted(false)}
-                    className="mt-4 px-6 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-xs hover:bg-emerald-800 shadow-xs transition-colors cursor-pointer"
+                    className="mt-4 px-6 py-2.5 rounded-full bg-emerald-700 text-white font-bold text-xs hover:bg-emerald-800 shadow-xs transition-colors cursor-pointer"
                   >
                     Send Another Inquiry
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                      <label className="block text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-1">
                         Full Name *
                       </label>
                       <input
@@ -198,12 +205,12 @@ export default function ContactPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, fullName: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl bg-white/95 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-2xs font-medium"
+                        className="noomo-hairline-input text-sm font-medium"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                      <label className="block text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-1">
                         Work Email *
                       </label>
                       <input
@@ -214,14 +221,14 @@ export default function ContactPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl bg-white/95 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-2xs font-medium"
+                        className="noomo-hairline-input text-sm font-medium"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                      <label className="block text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-1">
                         Phone Number *
                       </label>
                       <input
@@ -232,12 +239,12 @@ export default function ContactPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, phone: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl bg-white/95 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-2xs font-medium"
+                        className="noomo-hairline-input text-sm font-medium"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                      <label className="block text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-1">
                         Company / Organization Name
                       </label>
                       <input
@@ -247,14 +254,14 @@ export default function ContactPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, companyName: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl bg-white/95 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-2xs font-medium"
+                        className="noomo-hairline-input text-sm font-medium"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                      <label className="block text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-1">
                         Primary Service Interest
                       </label>
                       <select
@@ -262,7 +269,7 @@ export default function ContactPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, serviceInterest: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl bg-white/95 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 font-bold shadow-2xs"
+                        className="noomo-hairline-input text-sm font-bold cursor-pointer"
                       >
                         <option value="Enterprise Web Development">Enterprise Web Development</option>
                         <option value="Mobile App Development">Mobile App Development</option>
@@ -276,26 +283,37 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                      <label className="block text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-2.5">
                         Estimated Investment Range
                       </label>
-                      <select
-                        value={formData.budgetRange}
-                        onChange={(e) =>
-                          setFormData({ ...formData, budgetRange: e.target.value })
-                        }
-                        className="w-full px-4 py-3 rounded-xl bg-white/95 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 font-bold shadow-2xs"
-                      >
-                        <option value="< $10,000">&lt; $10,000 (Discovery / MVP)</option>
-                        <option value="$10,000 - $25,000">$10,000 - $25,000 (Standard Sprint)</option>
-                        <option value="$25,000 - $50,000">$25,000 - $50,000 (Full Platform)</option>
-                        <option value="$50,000+">$50,000+ (Enterprise Multi-Month)</option>
-                      </select>
+                      <div className="flex flex-wrap gap-2">
+                        {[
+                          { value: "< $10,000", label: "< $10K (MVP)" },
+                          { value: "$10,000 - $25,000", label: "$10K - $25K" },
+                          { value: "$25,000 - $50,000", label: "$25K - $50K" },
+                          { value: "$50,000+", label: "$50K+" },
+                        ].map((opt) => (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            onClick={() =>
+                              setFormData({ ...formData, budgetRange: opt.value })
+                            }
+                            className={`px-3.5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer border ${
+                              formData.budgetRange === opt.value
+                                ? "bg-[#181520] text-white border-[#181520] shadow-xs"
+                                : "bg-white/80 text-[#181520] border-[#181520]/12 hover:border-[#2563eb]"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                    <label className="block text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-1">
                       Project Overview &amp; Timeline Constraints
                     </label>
                     <textarea
@@ -306,14 +324,14 @@ export default function ContactPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-xl bg-white/95 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-2xs font-medium"
+                      className="noomo-hairline-input text-sm font-medium resize-y"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-500/20 transition-all hover:scale-[1.01] flex items-center justify-center space-x-2 cursor-pointer"
+                    className="w-full py-4 rounded-full bg-[#181520] hover:bg-[#2563eb] text-white font-bold text-sm shadow-md transition-all hover:scale-[1.01] flex items-center justify-center space-x-2 cursor-pointer"
                   >
                     {submitting ? (
                       <span>Submitting Technical Proposal Request...</span>
@@ -324,9 +342,9 @@ export default function ContactPage() {
                 </form>
               )}
 
-              <div className="mt-8 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 font-medium gap-2 text-center">
+              <div className="mt-8 pt-6 border-t border-[#181520]/10 flex flex-col sm:flex-row items-center justify-between text-xs text-[#5d606e] font-medium gap-2 text-center">
                 <span>Protected by mutual non-disclosure policy.</span>
-                <a href={`mailto:${COMPANY_CONTACT.email}`} className="text-blue-700 font-bold hover:underline">
+                <a href={`mailto:${COMPANY_CONTACT.email}`} className="text-[#2563eb] font-bold hover:underline">
                   Direct Email: {COMPANY_CONTACT.email}
                 </a>
               </div>

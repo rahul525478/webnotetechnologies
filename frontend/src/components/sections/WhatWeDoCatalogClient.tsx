@@ -64,9 +64,9 @@ export function WhatWeDoCatalogClient({
               >
                 <SpotlightGlassCard
                   shimmerBorder={isFeatured}
-                  className={`group h-full p-6 sm:p-8 ${
+                  className={`group h-full p-6 sm:p-8 noomo-glass rounded-2xl ${
                     isFeatured
-                      ? "bg-gradient-to-br from-white/95 via-blue-50/40 to-indigo-50/40"
+                      ? "bg-white/75"
                       : ""
                   }`}
                 >
@@ -79,17 +79,17 @@ export function WhatWeDoCatalogClient({
                   >
                     <div className={isFeatured ? "lg:col-span-7" : ""}>
                       <div className="flex items-center justify-between mb-4">
-                        <span className="text-xs font-bold text-blue-700 bg-blue-50/90 px-3 py-1 rounded-full border border-blue-200/70 shadow-2xs">
+                        <span className="text-xs font-bold uppercase tracking-[0.1em] text-[#2563eb] bg-white/85 px-3 py-1 rounded-full border border-[#181520]/10 shadow-2xs">
                           {service.category}
                         </span>
-                        <span className="text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-all font-bold">
+                        <span className="text-[#5d606e] group-hover:text-[#2563eb] group-hover:translate-x-1 transition-all font-bold">
                           &rarr;
                         </span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3 tracking-tight group-hover:text-blue-600 transition-colors">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-[#181520] mb-3 tracking-tight group-hover:text-[#2563eb] transition-colors">
                         {service.title}
                       </h3>
-                      <p className="text-sm text-slate-600 mb-6 leading-relaxed font-normal">
+                      <p className="text-sm text-[#5d606e] mb-6 leading-relaxed font-normal">
                         {service.fullDesc}
                       </p>
                     </div>
@@ -97,21 +97,21 @@ export function WhatWeDoCatalogClient({
                     <div
                       className={
                         isFeatured
-                          ? "lg:col-span-5 bg-white/80 rounded-2xl p-5 border border-slate-200/80 space-y-5"
+                          ? "lg:col-span-5 bg-white/75 rounded-2xl p-5 border border-[#181520]/10 space-y-5"
                           : "space-y-5 mb-6"
                       }
                     >
                       <div>
-                        <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+                        <div className="text-xs font-bold uppercase tracking-[0.1em] text-[#5d606e] mb-2.5">
                           Key Deliverables
                         </div>
                         <div className="space-y-1.5">
                           {service.deliverables.map((d, i) => (
                             <div
                               key={i}
-                              className="flex items-center text-xs text-slate-700 font-medium"
+                              className="flex items-center text-xs text-[#181520]/85 font-medium"
                             >
-                              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2 shrink-0 shadow-xs" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#2563eb] mr-2 shrink-0" />
                               <span>{d}</span>
                             </div>
                           ))}
@@ -119,14 +119,14 @@ export function WhatWeDoCatalogClient({
                       </div>
 
                       <div>
-                        <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+                        <div className="text-xs font-bold uppercase tracking-[0.1em] text-[#5d606e] mb-2.5">
                           Included Specialties
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           {service.subServices.map((sub, i) => (
                             <span
                               key={i}
-                              className="text-xs bg-white/90 border border-slate-200/80 text-slate-700 px-2.5 py-1 rounded-lg font-medium shadow-2xs"
+                              className="text-xs bg-white/85 border border-[#181520]/10 text-[#181520] px-2.5 py-1 rounded-full font-medium"
                             >
                               {sub}
                             </span>
@@ -136,10 +136,10 @@ export function WhatWeDoCatalogClient({
                     </div>
                   </div>
 
-                  <div className="pt-5 mt-5 border-t border-slate-200/70">
+                  <div className="pt-5 mt-5 border-t border-[#181520]/10">
                     <Link
                       href={`/what-we-do/${service.slug}`}
-                      className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl text-xs font-bold text-blue-700 hover:text-white bg-blue-50/90 hover:bg-blue-600 border border-blue-200/60 hover:border-blue-600 transition-all shadow-xs"
+                      className="w-full inline-flex items-center justify-center py-3 px-5 rounded-full text-xs font-bold text-[#181520] hover:text-white bg-white/85 hover:bg-[#181520] border border-[#181520]/15 hover:border-[#181520] transition-all"
                     >
                       <span>View Specifications &amp; Process</span>
                       <span className="ml-1.5">&rarr;</span>

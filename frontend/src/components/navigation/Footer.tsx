@@ -21,19 +21,19 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative gradient-mesh-blue border-t border-slate-200/80 pt-16 pb-12 overflow-hidden text-slate-800">
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-indigo-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
-      <div className="absolute bottom-0 left-10 w-96 h-96 bg-blue-300/20 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-slate-200/80">
+    <footer className="relative noomo-canvas border-t border-[#181520]/10 pt-20 pb-12 overflow-hidden text-[#181520]">
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-indigo-300/20 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
+      <div className="absolute bottom-0 left-10 w-96 h-96 bg-amber-200/20 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-[#181520]/10">
           <div className="lg:col-span-2 space-y-5">
             <NavLogo />
 
-            <p className="text-sm text-slate-600 max-w-sm leading-relaxed font-normal">
+            <p className="text-sm text-[#5d606e] max-w-sm leading-relaxed font-normal">
               WebNote Technologies Private Limited is a global digital engineering and growth agency. We specialize in enterprise-grade software, cloud platforms, mobile applications, and high-impact digital marketing.
             </p>
 
-            <div className="space-y-2.5 pt-2 p-5 rounded-2xl glass-surface">
+            <div className="space-y-2.5 pt-2 p-5 rounded-2xl noomo-glass">
               <div className="flex items-start gap-2.5 text-xs text-slate-600">
                 <span className="font-bold text-slate-900 min-w-16">USA Phone:</span>
                 <a
@@ -206,22 +206,22 @@ export function Footer() {
               </li>
             </ul>
 
-            <div className="mt-6 pt-5 border-t border-slate-200/80">
-              <h5 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
+            <div className="mt-6 pt-5 border-t border-[#181520]/10">
+              <h5 className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] mb-2">
                 Tech Briefings Newsletter
               </h5>
-              <form onSubmit={handleSubscribe} className="space-y-2">
+              <form onSubmit={handleSubscribe} className="space-y-3">
                 <input
                   type="email"
                   required
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="Enter work email"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white/90 shadow-2xs font-medium"
+                  className="noomo-hairline-input text-xs font-medium"
                 />
                 <button
                   type="submit"
-                  className="w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition-colors active:scale-[0.99]"
+                  className="w-full py-2.5 px-4 rounded-full text-xs font-bold bg-[#181520] hover:bg-[#2563eb] text-white shadow-xs transition-all duration-300 active:scale-[0.99]"
                 >
                   {subscribed ? "Subscribed!" : "Subscribe"}
                 </button>
@@ -230,7 +230,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 font-medium gap-4 text-center sm:text-left">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#5d606e] font-medium gap-4 text-center sm:text-left">
           <p>© 2026 WebNote Technologies Private Limited. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-6 gap-y-2">
             <Link href="/privacy-policy" className="hover:text-slate-800 transition-colors">

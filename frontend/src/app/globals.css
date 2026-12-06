@@ -11,12 +11,14 @@
   
   body {
     background:
-      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(191, 219, 254, 0.45), transparent 70%),
-      radial-gradient(circle at 95% 15%, rgba(224, 231, 255, 0.4), transparent 45%),
-      radial-gradient(circle at 5% 45%, rgba(207, 250, 254, 0.35), transparent 45%),
-      linear-gradient(180deg, #f5f8ff 0%, #edf3fe 50%, #f4f8fd 100%);
+      radial-gradient(ellipse 85% 55% at 50% -8%, rgba(191, 219, 254, 0.48), transparent 68%),
+      radial-gradient(circle at 92% 16%, rgba(253, 213, 177, 0.28), transparent 44%),
+      radial-gradient(circle at 8% 48%, rgba(199, 210, 254, 0.42), transparent 46%),
+      radial-gradient(circle at 80% 82%, rgba(207, 250, 254, 0.34), transparent 48%),
+      linear-gradient(180deg, #e8eef9 0%, #eef2fa 45%, #e6edf9 100%);
     background-attachment: fixed;
-    color: #0f172a;
+    color: #181520;
+    font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -32,11 +34,104 @@
 
   h1, h2, h3 {
     text-wrap: balance;
+    font-family: var(--font-display), var(--font-geist-sans), sans-serif;
   }
   
   p {
     text-wrap: pretty;
   }
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.noomo-canvas {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(191, 219, 254, 0.45), transparent 65%),
+    radial-gradient(circle at 90% 18%, rgba(253, 213, 177, 0.25), transparent 42%),
+    radial-gradient(circle at 10% 72%, rgba(199, 210, 254, 0.38), transparent 45%),
+    linear-gradient(180deg, #e8eef9 0%, #f2f5fc 55%, #e5ecf8 100%);
+}
+
+.noomo-glass {
+  background: linear-gradient(
+    183deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(245, 247, 252, 0.58) 45%,
+    rgba(233, 238, 248, 0.62) 100%
+  );
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 28px -6px rgba(24, 21, 32, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
+}
+
+.noomo-glass:hover {
+  background: linear-gradient(
+    183deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(248, 250, 255, 0.78) 50%,
+    rgba(239, 244, 253, 0.82) 100%
+  );
+  border-color: rgba(147, 197, 253, 0.85);
+  box-shadow: 0 16px 36px -8px rgba(37, 99, 235, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.noomo-row {
+  position: relative;
+  border-bottom: 1px solid rgba(24, 21, 32, 0.11);
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), padding-left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.noomo-row:hover {
+  background-color: rgba(255, 255, 255, 0.52);
+}
+
+.noomo-underline-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.noomo-underline-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.3s ease-in-out;
+}
+
+.noomo-underline-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.noomo-hairline-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(24, 21, 32, 0.22);
+  border-radius: 0;
+  padding: 0.75rem 0;
+  color: #181520;
+  transition: border-color 0.25s ease;
+}
+
+.noomo-hairline-input:focus {
+  outline: none;
+  border-bottom-color: #2563eb;
+}
+
+.noomo-hairline-input::placeholder {
+  color: #6d6d76;
 }
 
 @keyframes ambientGlow {

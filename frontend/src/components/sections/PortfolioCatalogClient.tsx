@@ -59,15 +59,14 @@ export function PortfolioCatalogClient({
             >
               <SpotlightGlassCard
                 shimmerBorder={idx === 0}
-                className="group h-full overflow-hidden"
+                className="group h-full overflow-hidden noomo-glass rounded-2xl"
               >
-                {/* Top Benchmark Strip */}
-                <div className="bg-gradient-to-r from-blue-50/85 via-white to-indigo-50/85 px-5 sm:px-8 py-4 border-b border-slate-200/70">
+                <div className="bg-white/60 px-5 sm:px-8 py-5 border-b border-[#181520]/10">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-bold text-blue-700 bg-white px-3 py-1 rounded-full border border-blue-200/80 shadow-2xs">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#2563eb] bg-white/90 px-3 py-1 rounded-full border border-[#181520]/10">
                       {item.deliverableType}
                     </span>
-                    <span className="text-xs text-slate-600 font-semibold bg-white/90 border border-slate-200/80 px-2.5 py-1 rounded-md shadow-2xs">
+                    <span className="text-xs text-[#5d606e] font-semibold bg-white/85 border border-[#181520]/10 px-2.5 py-1 rounded-full">
                       {item.clientCategory}
                     </span>
                   </div>
@@ -75,12 +74,12 @@ export function PortfolioCatalogClient({
                     {item.metrics.map((m, i) => (
                       <div
                         key={i}
-                        className="text-center p-2.5 rounded-xl bg-white/95 border border-slate-200/70 shadow-2xs"
+                        className="text-center p-2.5 rounded-xl bg-white/85 border border-[#181520]/10"
                       >
-                        <div className="text-sm sm:text-base font-extrabold text-emerald-600 tabular-nums">
+                        <div className="font-display text-sm sm:text-base font-bold text-emerald-600 tabular-nums">
                           {m.value}
                         </div>
-                        <div className="text-3xs sm:text-xs text-slate-500 font-medium truncate mt-0.5">
+                        <div className="text-3xs sm:text-xs text-[#5d606e] font-medium truncate mt-0.5">
                           {m.label}
                         </div>
                       </div>
@@ -88,31 +87,30 @@ export function PortfolioCatalogClient({
                   </div>
                 </div>
 
-                {/* Card Body */}
                 <div className="p-5 sm:p-8 flex-1">
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2 tracking-tight group-hover:text-blue-600 transition-colors">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-[#181520] mb-2 tracking-tight group-hover:text-[#2563eb] transition-colors">
                     {item.title}
                   </h3>
 
-                  <p className="text-sm font-bold text-blue-700 mb-4 tracking-tight">
+                  <p className="text-sm font-bold text-[#2563eb] mb-4 tracking-tight">
                     {item.tagline}
                   </p>
 
-                  <p className="text-sm text-slate-600 mb-6 leading-relaxed font-normal">
+                  <p className="text-sm text-[#5d606e] mb-6 leading-relaxed font-normal">
                     {item.summary}
                   </p>
 
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+                    <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-2.5">
                       Key Highlights
                     </div>
                     <ul className="space-y-1.5 mb-6">
                       {item.features.map((feat, i) => (
                         <li
                           key={i}
-                          className="text-xs text-slate-700 font-medium flex items-center"
+                          className="text-xs text-[#181520]/85 font-medium flex items-center"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2 shrink-0 shadow-xs" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2 shrink-0" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -123,7 +121,7 @@ export function PortfolioCatalogClient({
                     {item.technologies.map((tech, i) => (
                       <span
                         key={i}
-                        className="inline-flex items-center gap-1.5 text-xs bg-slate-50/90 border border-slate-200/80 text-slate-700 px-2.5 py-1 rounded-md font-medium shadow-2xs"
+                        className="inline-flex items-center gap-1.5 text-xs bg-white/85 border border-[#181520]/10 text-[#181520] px-2.5 py-1 rounded-full font-medium"
                       >
                         <i className={`${getTechDeviconClass(tech)} text-xs`} />
                         <span>{tech}</span>
@@ -132,10 +130,10 @@ export function PortfolioCatalogClient({
                   </div>
                 </div>
 
-                <div className="p-5 sm:p-6 bg-slate-50/70 border-t border-slate-200/70">
+                <div className="p-5 sm:p-6 bg-white/50 border-t border-[#181520]/10">
                   <Link
                     href={`/portfolio/${item.slug}`}
-                    className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl text-xs font-bold text-blue-700 hover:text-white bg-blue-50/90 hover:bg-blue-600 border border-blue-200/60 hover:border-blue-600 transition-all shadow-xs"
+                    className="w-full inline-flex items-center justify-center py-3 px-5 rounded-full text-xs font-bold text-[#181520] hover:text-white bg-white/85 hover:bg-[#181520] border border-[#181520]/15 hover:border-[#181520] transition-all"
                   >
                     <span>Read Architecture Review</span>
                     <span className="ml-1.5">&rarr;</span>

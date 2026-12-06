@@ -24,15 +24,15 @@ export const metadata: Metadata = {
 
 export default function TechnicalsPage() {
   return (
-    <div className="bg-[#FAF9F6] text-[#0f172a] selection:bg-blue-600/15 selection:text-blue-900">
-      <section className="relative py-16 sm:py-20 overflow-hidden bg-gradient-to-b from-white via-[#F2FAFF] to-[#FAF9F6] border-b border-slate-200/80">
+    <div className="noomo-canvas text-[#181520] selection:bg-blue-600/15 selection:text-blue-900">
+      <section className="relative py-16 sm:py-24 overflow-hidden border-b border-[#181520]/10">
         <AnimatedGridBackdrop variant="cyan" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <div>
               <FadeSlideIn trigger="mount" y={10}>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold text-blue-700 bg-white/90 border border-blue-200/70 mb-6 shadow-xs backdrop-blur-md">
-                  <span className="w-2 h-2 rounded-full bg-blue-600" />
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] text-[#181520] bg-white/85 border border-[#181520]/10 mb-6 shadow-2xs backdrop-blur-md">
+                  <span className="w-2 h-2 rounded-full bg-[#2563eb]" />
                   <span>Technology Directory</span>
                 </div>
               </FadeSlideIn>
@@ -40,23 +40,23 @@ export default function TechnicalsPage() {
               <BlurTextReveal
                 text="Enterprise Engineering Stack & Multi-Cloud Architecture"
                 as="h1"
-                className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-6"
+                className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-[#181520] tracking-[-0.03em] leading-[1.06] mb-6"
               />
 
               <FadeSlideIn trigger="mount" delay={0.16}>
-                <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 font-normal">
+                <p className="text-base sm:text-lg text-[#5d606e] leading-relaxed mb-8 font-normal">
                   We engineer scalable, secure, and maintainable systems using industry-standard open source frameworks and enterprise cloud platforms. Explore our tested capabilities across frontend, backend, AI, and distributed cloud computing.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                   <Link
                     href="/contact"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#151514] text-white font-bold text-sm hover:bg-blue-600 shadow-md transition-all duration-300 hover:scale-[1.02]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#181520] text-white font-bold text-sm hover:bg-[#2563eb] shadow-md transition-all duration-300 hover:scale-[1.02]"
                   >
                     Consult an Architect
                   </Link>
                   <a
                     href="#tech-grid"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/95 border border-slate-200/90 text-slate-700 font-bold text-sm hover:bg-white hover:border-blue-300 shadow-xs backdrop-blur-sm transition-all duration-300 hover:scale-[1.02]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/85 border border-[#181520]/12 text-[#181520] font-bold text-sm hover:bg-white hover:border-[#2563eb] shadow-2xs backdrop-blur-sm transition-all duration-300 hover:scale-[1.02]"
                   >
                     Explore Technologies
                   </a>
@@ -65,7 +65,7 @@ export default function TechnicalsPage() {
             </div>
 
             <NoomoParallaxFrame speed={3}>
-              <div className="h-[280px] sm:h-[360px] lg:h-[420px] rounded-3xl glass-surface p-3 shadow-xl relative overflow-hidden flex items-center justify-center">
+              <div className="h-[280px] sm:h-[360px] lg:h-[420px] rounded-3xl noomo-glass p-3 relative overflow-hidden flex items-center justify-center">
                 <Technicals3DCanvas className="w-full h-full" />
               </div>
             </NoomoParallaxFrame>
@@ -73,10 +73,8 @@ export default function TechnicalsPage() {
         </div>
       </section>
 
-      <section id="tech-grid" className="py-16 sm:py-20 relative overflow-hidden gradient-mesh-blue">
-        <div className="absolute top-1/4 -right-32 w-[420px] sm:w-[500px] h-[420px] sm:h-[500px] bg-blue-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
-        <div className="absolute bottom-1/4 -left-32 w-[420px] sm:w-[500px] h-[420px] sm:h-[500px] bg-indigo-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section id="tech-grid" className="py-16 sm:py-24 relative overflow-hidden bg-white/45 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <NoomoSectionHeader
             indexLabel="01"
             eyebrow="Technology Directory"
@@ -88,16 +86,15 @@ export default function TechnicalsPage() {
             <TechnologyDirectorySection />
           </FadeSlideIn>
 
-          {/* Deep-Dive Specifications for Core Stack */}
-          <div className="mt-16 sm:mt-20 pt-14 sm:pt-16 border-t border-slate-200/70">
+          <div className="mt-16 sm:mt-24 pt-14 sm:pt-16 border-t border-[#181520]/12">
             <FadeSlideIn className="text-center max-w-2xl mx-auto mb-10">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 shadow-2xs">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-700 bg-emerald-50/90 px-3.5 py-1 rounded-full border border-emerald-200/80">
                 Verified Production Toolchains
               </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-3 tracking-tight">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#181520] mt-3 tracking-tight">
                 Architectural Deep-Dive Specifications
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-2">
+              <p className="text-xs sm:text-sm text-[#5d606e] mt-2">
                 Detailed runtime benchmarks and architectural roles for our verified core production stack.
               </p>
             </FadeSlideIn>
@@ -106,29 +103,29 @@ export default function TechnicalsPage() {
               {TECHNICALS_CATALOG.map((tech, idx) => (
                 <FadeSlideIn key={tech.slug} delay={(idx % 3) * 0.05} className="h-full">
                   <Link href={`/technicals/${tech.slug}`} className="block h-full group">
-                    <SpotlightGlassCard className="p-5 sm:p-6 h-full">
+                    <SpotlightGlassCard className="p-5 sm:p-6 h-full noomo-glass rounded-2xl">
                       <div>
                         <div className="flex items-center justify-between mb-3">
-                          <span className="text-3xs font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200/60">
+                          <span className="text-3xs font-bold uppercase tracking-wider text-[#2563eb] bg-white/85 px-2.5 py-0.5 rounded-full border border-[#181520]/10">
                             {tech.category}
                           </span>
-                          <span className="text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 text-xs transition-all">
+                          <span className="text-[#5d606e] group-hover:text-[#2563eb] group-hover:translate-x-0.5 text-xs transition-all">
                             &rarr;
                           </span>
                         </div>
                         <div className="flex items-center gap-3 mb-2.5">
-                          <div className="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-xl bg-white/90 border border-[#181520]/10 flex items-center justify-center shrink-0">
                             <i className={`${getTechDeviconClass(tech.slug)} text-lg`} />
                           </div>
-                          <h4 className="font-bold text-slate-900 text-sm sm:text-base group-hover:text-blue-600 transition-colors">
+                          <h4 className="font-display font-bold text-[#181520] text-sm sm:text-base group-hover:text-[#2563eb] transition-colors">
                             {tech.name}
                           </h4>
                         </div>
-                        <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-[#5d606e] line-clamp-2 leading-relaxed">
                           {tech.description}
                         </p>
                       </div>
-                      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-3xs font-bold text-blue-600">
+                      <div className="mt-4 pt-3 border-t border-[#181520]/10 flex items-center justify-between text-3xs font-bold text-[#181520] group-hover:text-[#2563eb]">
                         <span>View Technical Spec</span>
                         <span className="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
                       </div>
@@ -141,20 +138,20 @@ export default function TechnicalsPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 relative overflow-hidden gradient-mesh-indigo border-t border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <section className="py-16 sm:py-24 relative overflow-hidden noomo-canvas border-t border-[#181520]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 text-center relative z-10">
           <FadeSlideIn>
-            <SpotlightGlassCard hoverLift={false} className="max-w-3xl mx-auto p-7 sm:p-12 lg:p-14 rounded-3xl">
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">
+            <SpotlightGlassCard hoverLift={false} className="max-w-3xl mx-auto p-8 sm:p-12 lg:p-14 rounded-3xl noomo-glass">
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#181520] mb-4 tracking-[-0.03em]">
                 Evaluating a Complex Cloud Migration or Architecture Audit?
               </h2>
-              <p className="text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed font-normal text-sm sm:text-base">
+              <p className="text-[#5d606e] max-w-2xl mx-auto mb-8 leading-relaxed font-normal text-sm sm:text-base">
                 Our principal software engineers perform thorough codebase evaluations, security audits, and latency profiling for enterprise applications.
               </p>
               <div className="flex justify-center">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center px-8 py-3.5 rounded-xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-500/20 transition-all hover:scale-[1.01]"
+                  className="inline-flex items-center px-8 py-4 rounded-full bg-[#181520] text-white font-bold text-sm hover:bg-[#2563eb] shadow-md transition-all hover:scale-[1.02]"
                 >
                   <span>Request Architecture Audit</span>
                   <svg className="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -203,26 +203,26 @@ export function NoomoSectionHeader({
   return (
     <NoomoReveal
       className={cn(
-        "flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-10 mb-10 sm:mb-14 border-b border-slate-200/80",
+        "flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-10 mb-10 sm:mb-14 border-b border-[#181520]/12",
         className
       )}
     >
       <div className="max-w-3xl">
         <div className="inline-flex items-center gap-2.5 mb-4">
           {indexLabel && (
-            <span className="text-2xs font-mono font-bold text-blue-700 bg-blue-50 border border-blue-200/80 px-2.5 py-0.5 rounded-full">
+            <span className="text-2xs font-mono font-bold text-[#2563eb] bg-white/85 border border-[#181520]/12 px-2.5 py-0.5 rounded-full">
               {indexLabel}
             </span>
           )}
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-white/95 px-3.5 py-1 rounded-full border border-blue-200/70 shadow-2xs">
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/80 backdrop-blur-md px-3.5 py-1 rounded-full border border-[#181520]/10 shadow-2xs">
             {eyebrow}
           </span>
         </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.1]">
+        <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181520] tracking-[-0.03em] leading-[1.06]">
           {title}
         </h2>
         {description && (
-          <p className="text-slate-600 mt-4 leading-relaxed font-normal text-base sm:text-lg max-w-2xl">
+          <p className="text-[#5d606e] mt-4 leading-relaxed font-normal text-base sm:text-lg max-w-2xl">
             {description}
           </p>
         )}

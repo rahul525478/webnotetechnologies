@@ -24,35 +24,35 @@ const SECTIONS = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-[#FAF9F6] text-[#0f172a] min-h-[85vh]">
+    <div className="noomo-canvas text-[#181520] min-h-[85vh]">
       <ScrollProgressBar />
-      <section className="relative py-12 sm:py-16 overflow-hidden bg-gradient-to-b from-white via-[#F5F8FF] to-[#FAF9F6] border-b border-slate-200/80">
+      <section className="relative py-12 sm:py-16 overflow-hidden border-b border-[#181520]/10">
         <AnimatedGridBackdrop variant="indigo" />
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn trigger="mount" y={8}>
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-4">
-              <Link href="/" className="hover:text-blue-600 transition-colors">Home</Link>
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#5d606e] mb-4">
+              <Link href="/" className="hover:text-[#2563eb] transition-colors">Home</Link>
               <span>/</span>
-              <span className="text-blue-700 font-bold">Privacy Policy</span>
+              <span className="text-[#181520] font-bold">Privacy Policy</span>
             </div>
           </FadeSlideIn>
           <BlurTextReveal
             text="Privacy Policy"
             as="h1"
-            className="text-3xl sm:text-5xl font-extrabold text-slate-900 mb-3 tracking-tight"
+            className="font-display text-3xl sm:text-5xl font-bold text-[#181520] mb-3 tracking-[-0.03em]"
           />
-          <p className="text-xs sm:text-sm font-semibold text-slate-500">
+          <p className="text-xs sm:text-sm font-semibold text-[#5d606e]">
             Effective Date: January 1, 2026 | Last Updated: November 2026
           </p>
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 relative">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 relative bg-white/45 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <aside className="hidden lg:block lg:col-span-3 sticky top-24">
-              <SpotlightGlassCard hoverLift={false} className="p-5 rounded-2xl">
-                <div className="text-2xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+              <SpotlightGlassCard hoverLift={false} className="p-5 rounded-2xl noomo-glass">
+                <div className="text-2xs font-bold uppercase tracking-[0.14em] text-[#5d606e] mb-3">
                   Sections
                 </div>
                 <nav className="space-y-1.5">
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
                     <a
                       key={s.id}
                       href={`#${s.id}`}
-                      className="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-blue-700 hover:bg-blue-50/70 transition-colors"
+                      className="block px-3 py-2 rounded-xl text-xs font-semibold text-[#5d606e] hover:text-[#2563eb] hover:bg-white/80 transition-colors"
                     >
                       {s.title}
                     </a>
@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
 
             <div className="lg:col-span-9">
               <FadeSlideIn trigger="mount" delay={0.05}>
-                <SpotlightGlassCard shimmerBorder hoverLift={false} className="p-6 sm:p-10 lg:p-12 rounded-3xl shadow-lg">
+                <SpotlightGlassCard shimmerBorder hoverLift={false} className="p-6 sm:p-10 lg:p-12 rounded-3xl noomo-glass">
                   <div className="space-y-8 text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
                     <section id="intro" className="scroll-mt-24">
                       <h2 className="text-lg sm:text-2xl font-extrabold text-slate-900 mb-3 tracking-tight">1. Introduction</h2>

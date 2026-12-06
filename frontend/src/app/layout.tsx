@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "devicon/devicon.min.css";
 import "./globals.css";
 import { Navbar } from "@/components/navigation/Navbar";
@@ -17,8 +17,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#e8eef9",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -83,10 +89,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} overflow-x-hidden`}
+      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} overflow-x-hidden`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col text-slate-900 selection:bg-blue-600/15 selection:text-blue-900 antialiased overflow-x-hidden w-full max-w-full">
+      <body className="min-h-screen flex flex-col text-[#181520] selection:bg-blue-600/15 selection:text-blue-900 antialiased overflow-x-hidden w-full max-w-full">
         <Navbar />
         <main className="flex-1 pt-18 sm:pt-20 overflow-x-hidden w-full max-w-full">
           <NoomoPageTransition>{children}</NoomoPageTransition>

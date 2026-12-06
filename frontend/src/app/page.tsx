@@ -113,14 +113,14 @@ export default function HomePage() {
   const featuredServices = SERVICES_CATALOG.slice(0, 6);
 
   return (
-    <div className="text-[#0f172a] selection:bg-blue-600/15 selection:text-blue-900">
+    <div className="text-[#181520] selection:bg-blue-600/15 selection:text-blue-900">
       <SculptureHero
         src="/images/sculpture.webp"
         mobileSrc="/images/sculpture-mobile.webp"
-        imageBackground="#EAE9E7"
-        background="#FAF9F6"
-        textColor="#151514"
-        accentColor="#1d4ed8"
+        imageBackground="#dae2f2"
+        background="#e3eaf7"
+        textColor="#181520"
+        accentColor="#2563eb"
         sculptureScale={1.15}
         mobileSculptureScale={1.05}
         sculptureX={0}
@@ -143,27 +143,27 @@ export default function HomePage() {
       >
         <div className="pt-4 pb-12">
           <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold text-blue-700 bg-white/85 border border-white/90 mb-8 shadow-xs backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-blue-600 shadow-xs" />
-              <span>International Technology & Growth Agency</span>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] text-[#181520] bg-white/80 border border-[#181520]/10 mb-8 shadow-2xs backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-[#2563eb]" />
+              <span>International Technology &amp; Growth Agency</span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-[#151514] tracking-tight leading-[1.08] mb-6">
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-[5.25rem] font-bold text-[#181520] tracking-[-0.035em] leading-[1.02] mb-6">
               We Build Digital<br />
               Experiences<br />
-              <span className="text-blue-600">
+              <span className="text-[#2563eb]">
                 That Drive Growth
               </span>
             </h1>
 
-            <p className="text-lg sm:text-xl text-stone-600 max-w-3xl mx-auto leading-relaxed mb-10 font-normal">
+            <p className="text-base sm:text-xl text-[#5d606e] max-w-3xl mx-auto leading-relaxed mb-10 font-normal">
               WebNote Technologies is a leading global digital engineering agency. We specialize in enterprise-grade web development, scalable mobile applications, and strategic digital marketing solutions designed to accelerate business growth and drive measurable results for industry leaders.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
               <Link
                 href="/contact"
-                className="group w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-semibold text-white bg-[#151514] hover:bg-blue-600 shadow-lg shadow-black/10 hover:shadow-blue-500/25 transition-all duration-300 hover:scale-[1.02]"
+                className="group w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-sm sm:text-base font-semibold text-white bg-[#181520] hover:bg-[#2563eb] shadow-lg shadow-[#181520]/10 hover:shadow-blue-500/25 transition-all duration-300 hover:scale-[1.02]"
               >
                 <span>Schedule Consultation</span>
                 <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -172,54 +172,53 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/what-we-do"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-semibold text-[#151514] bg-white/90 hover:bg-white border border-slate-200/80 shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-[1.02] hover:border-blue-300"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-sm sm:text-base font-semibold text-[#181520] bg-white/80 hover:bg-white border border-[#181520]/12 shadow-xs backdrop-blur-md transition-all duration-300 hover:scale-[1.02] hover:border-[#2563eb]"
               >
                 <span>Explore Capabilities</span>
               </Link>
             </div>
 
-            <div className="pt-8 border-t border-stone-300/60 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 text-left">
-              <div className="p-3.5 sm:p-4 bg-white/85 backdrop-blur-md rounded-2xl border border-white/90 shadow-xs hover:border-blue-200 transition-colors">
-                <div className="text-xl sm:text-2xl font-bold text-[#151514] tabular-nums">99.98%</div>
-                <div className="text-2xs sm:text-xs text-stone-500 font-medium">Production SLA Guarantee</div>
+            <div className="pt-8 border-t border-[#181520]/12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 text-left">
+              <div className="p-4 sm:p-5 noomo-glass rounded-2xl">
+                <div className="font-display text-xl sm:text-2xl font-bold text-[#181520] tabular-nums">99.98%</div>
+                <div className="text-2xs sm:text-xs text-[#5d606e] font-medium mt-0.5">Production SLA Guarantee</div>
               </div>
-              <div className="p-3.5 sm:p-4 bg-white/85 backdrop-blur-md rounded-2xl border border-white/90 shadow-xs hover:border-blue-200 transition-colors">
-                <div className="text-xl sm:text-2xl font-bold text-blue-600 tabular-nums">120+</div>
-                <div className="text-2xs sm:text-xs text-stone-500 font-medium">Global Enterprise Deployments</div>
+              <div className="p-4 sm:p-5 noomo-glass rounded-2xl">
+                <div className="font-display text-xl sm:text-2xl font-bold text-[#2563eb] tabular-nums">120+</div>
+                <div className="text-2xs sm:text-xs text-[#5d606e] font-medium mt-0.5">Global Enterprise Deployments</div>
               </div>
-              <div className="p-3.5 sm:p-4 bg-white/85 backdrop-blur-md rounded-2xl border border-white/90 shadow-xs hover:border-blue-200 transition-colors">
-                <div className="text-xl sm:text-2xl font-bold text-[#151514] tabular-nums">&lt; 0.8s</div>
-                <div className="text-2xs sm:text-xs text-stone-500 font-medium">Core Web Vitals Benchmark</div>
+              <div className="p-4 sm:p-5 noomo-glass rounded-2xl">
+                <div className="font-display text-xl sm:text-2xl font-bold text-[#181520] tabular-nums">&lt; 0.8s</div>
+                <div className="text-2xs sm:text-xs text-[#5d606e] font-medium mt-0.5">Core Web Vitals Benchmark</div>
               </div>
-              <div className="p-3.5 sm:p-4 bg-white/85 backdrop-blur-md rounded-2xl border border-white/90 shadow-xs hover:border-blue-200 transition-colors">
-                <div className="text-xl sm:text-2xl font-bold text-emerald-600">24/7</div>
-                <div className="text-2xs sm:text-xs text-stone-500 font-medium">Enterprise Support & Uptime</div>
+              <div className="p-4 sm:p-5 noomo-glass rounded-2xl">
+                <div className="font-display text-xl sm:text-2xl font-bold text-emerald-600">24/7</div>
+                <div className="text-2xs sm:text-xs text-[#5d606e] font-medium mt-0.5">Enterprise Support &amp; Uptime</div>
               </div>
             </div>
           </div>
         </div>
       </SculptureHero>
 
-      <section className="py-8 relative overflow-hidden bg-white/70 backdrop-blur-md border-y border-slate-200/80">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-50/50 via-indigo-50/30 to-cyan-50/40 pointer-events-none" />
-        <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-[#FAF9F6] to-transparent z-20 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-[#FAF9F6] to-transparent z-20 pointer-events-none" />
+      <section className="py-8 relative overflow-hidden bg-white/60 backdrop-blur-md border-y border-[#181520]/10">
+        <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-[#e8eef9] to-transparent z-20 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-[#e8eef9] to-transparent z-20 pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-5">
-          <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-500">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10 mb-5">
+          <p className="text-center text-xs font-bold uppercase tracking-[0.16em] text-[#5d606e]">
             Powering Modern Digital Architectures Across High-Growth Enterprises
           </p>
         </div>
 
         <div className="relative w-full overflow-hidden">
-          <div className="animate-marquee-infinite flex items-center gap-6 sm:gap-8 py-2">
+          <div className="animate-marquee-infinite flex items-center gap-5 sm:gap-7 py-2">
             {MARQUEE_TECHS.map((tech, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/85 border border-slate-200/80 shadow-xs backdrop-blur-sm hover:border-blue-300 hover:bg-white transition-all duration-200 select-none whitespace-nowrap shrink-0"
+                className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/85 border border-[#181520]/10 shadow-2xs backdrop-blur-sm hover:border-[#2563eb]/40 hover:bg-white transition-all duration-200 select-none whitespace-nowrap shrink-0"
               >
                 <i className={`${tech.icon} text-lg`} />
-                <span className="text-xs font-bold text-slate-700 tracking-tight">
+                <span className="text-xs font-bold text-[#181520] tracking-tight">
                   {tech.name}
                 </span>
               </div>
@@ -228,11 +227,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-24 relative overflow-hidden gradient-mesh-indigo">
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-blue-200/30 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
-        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-indigo-200/30 rounded-full blur-3xl pointer-events-none" />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="py-24 sm:py-32 relative overflow-hidden noomo-canvas">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <NoomoSectionHeader
             indexLabel="01"
             eyebrow="Core Capabilities"
@@ -240,7 +236,7 @@ export default function HomePage() {
             rightSlot={
               <Link
                 href="/what-we-do"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/90 border border-slate-200/80 text-sm font-bold text-blue-600 hover:text-blue-800 hover:border-blue-300 shadow-2xs transition-all group"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/85 border border-[#181520]/12 text-sm font-bold text-[#181520] hover:text-[#2563eb] hover:border-[#2563eb] shadow-2xs transition-all group"
               >
                 <span>View All Services</span>
                 <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -250,79 +246,68 @@ export default function HomePage() {
             }
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {featuredServices.map((service, idx) => {
-              const isLead = idx === 0;
-              return (
-                <NoomoReveal
-                  key={service.slug}
-                  delay={(idx % 3) * 0.06}
-                  className={`h-full ${isLead ? "md:col-span-2" : ""}`}
+          <div className="border-t border-[#181520]/12">
+            {featuredServices.map((service, idx) => (
+              <NoomoReveal key={service.slug} delay={(idx % 3) * 0.05}>
+                <Link
+                  href={`/what-we-do/${service.slug}`}
+                  className="noomo-row group block py-7 sm:py-9 px-3 sm:px-6 rounded-xl transition-all duration-300"
                 >
-                  <SpotlightGlassCard
-                    shimmerBorder={isLead}
-                    className={`group h-full p-6 sm:p-8 ${
-                      isLead
-                        ? "bg-gradient-to-br from-white/95 via-blue-50/45 to-indigo-50/45"
-                        : ""
-                    }`}
-                  >
-                    <div className={isLead ? "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" : ""}>
-                      <div className={isLead ? "lg:col-span-7" : ""}>
-                        <div className="flex items-center justify-between mb-5">
-                          <span className="text-xs font-bold text-blue-700 bg-blue-50/90 px-3 py-1 rounded-full border border-blue-200/70 shadow-2xs">
-                            {service.category}
-                          </span>
-                          <span className="text-2xs font-mono font-bold text-slate-400">
-                            0{idx + 1}
-                          </span>
-                        </div>
-                        <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3 tracking-tight group-hover:text-blue-600 transition-colors">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center">
+                    <div className="lg:col-span-5 flex items-baseline gap-4 sm:gap-6">
+                      <span className="text-xs font-mono font-bold text-[#5d606e] group-hover:text-[#2563eb] transition-colors shrink-0">
+                        0{idx + 1}
+                      </span>
+                      <div>
+                        <span className="inline-block text-[11px] font-bold uppercase tracking-[0.12em] text-[#2563eb] mb-1.5">
+                          {service.category}
+                        </span>
+                        <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#181520] tracking-[-0.02em] group-hover:text-[#2563eb] transition-colors">
                           {service.title}
                         </h3>
-                        <p className="text-sm text-slate-600 mb-6 leading-relaxed font-normal">
-                          {service.shortDesc}
-                        </p>
                       </div>
+                    </div>
 
-                      <div className={isLead ? "lg:col-span-5 bg-white/85 rounded-2xl p-5 border border-slate-200/80 space-y-2.5" : "space-y-2 mb-6"}>
+                    <div className="lg:col-span-5">
+                      <p className="text-sm sm:text-base text-[#5d606e] leading-relaxed font-normal mb-3">
+                        {service.shortDesc}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
                         {service.deliverables.slice(0, 3).map((d, i) => (
-                          <div key={i} className="flex items-center text-xs text-slate-700 font-medium">
-                            <svg className="w-3.5 h-3.5 mr-2 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                            </svg>
-                            <span>{d}</span>
-                          </div>
+                          <span
+                            key={i}
+                            className="inline-flex items-center text-xs text-[#181520]/80 bg-white/75 border border-[#181520]/10 px-2.5 py-0.5 rounded-full font-medium"
+                          >
+                            {d}
+                          </span>
                         ))}
                       </div>
                     </div>
 
-                    <Link
-                      href={`/what-we-do/${service.slug}`}
-                      className="pt-4 mt-4 border-t border-slate-200/70 text-xs font-bold text-blue-600 group-hover:text-blue-700 flex items-center justify-between transition-colors"
-                    >
-                      <span>Explore Service Blueprint</span>
-                      <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
-                    </Link>
-                  </SpotlightGlassCard>
-                </NoomoReveal>
-              );
-            })}
+                    <div className="lg:col-span-2 flex items-center justify-start lg:justify-end">
+                      <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-[#181520] group-hover:text-[#2563eb] px-4 py-2 rounded-full border border-[#181520]/15 group-hover:border-[#2563eb] bg-white/70 transition-all">
+                        <span>Explore</span>
+                        <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </NoomoReveal>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="py-24 sm:py-28 relative overflow-hidden gradient-mesh-blue border-t border-slate-200/80">
-        <div className="absolute top-12 left-10 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
-        <div className="absolute bottom-10 right-10 w-[520px] h-[520px] bg-indigo-300/25 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-cyan-200/20 rounded-full blur-3xl pointer-events-none" />
+      <section className="py-24 sm:py-32 relative overflow-hidden bg-white/45 backdrop-blur-sm border-t border-[#181520]/10">
+        <div className="absolute top-12 left-10 w-96 h-96 bg-blue-300/20 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
+        <div className="absolute bottom-10 right-10 w-[520px] h-[520px] bg-indigo-300/20 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15] mb-5">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181520] tracking-[-0.03em] leading-[1.08] mb-5">
               Modern Full-Stack Architecture Built on Tested Standards
             </h2>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-[#5d606e] leading-relaxed font-normal max-w-2xl mx-auto">
               We design and engineer resilient platforms that eliminate technical debt. Every technology in our stack is evaluated for memory efficiency, security compliance, and long-term maintenance cost.
             </p>
           </div>
@@ -355,33 +340,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 relative overflow-hidden px-4 sm:px-8">
+      <section className="py-16 sm:py-24 relative overflow-hidden px-4 sm:px-8 noomo-canvas">
         <FadeSlideIn className="max-w-7xl mx-auto">
           <SpotlightGlassCard
             shimmerBorder
             hoverLift={false}
-            className="rounded-3xl bg-gradient-to-br from-white/95 via-blue-50/70 to-indigo-50/80 p-7 sm:p-14 lg:p-16 border border-blue-200/70 shadow-xl"
+            className="rounded-3xl noomo-glass p-8 sm:p-14 lg:p-20 border border-white/85"
           >
             <div className="max-w-4xl mx-auto text-center relative z-10">
-              <span className="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-emerald-200/80">
+              <span className="inline-block text-xs font-bold uppercase tracking-[0.14em] text-emerald-700 bg-emerald-50/90 backdrop-blur-md px-4 py-1.5 rounded-full border border-emerald-200/80">
                 Enterprise Growth &amp; GEO
               </span>
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mt-5 mb-6 tracking-tight leading-tight">
+              <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-[#181520] mt-5 mb-6 tracking-[-0.03em] leading-[1.08]">
                 Digital Marketing &amp; GEO Built for Measurable Revenue
               </h2>
-              <p className="text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed font-normal">
+              <p className="text-sm sm:text-lg text-[#5d606e] max-w-2xl mx-auto mb-8 leading-relaxed font-normal">
                 From technical SEO and Google Ads management to Generative Engine Optimization (GEO) for ChatGPT and Gemini, our multi-channel marketing campaigns drive high-intent customer acquisition across North America and global markets.
               </p>
               <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
                 <Link
                   href="/what-we-do/digital-marketing"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#151514] text-white font-bold text-sm hover:bg-black shadow-md transition-all hover:scale-[1.01]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#181520] text-white font-bold text-sm hover:bg-[#2563eb] shadow-md transition-all hover:scale-[1.02]"
                 >
                   Explore Digital Marketing
                 </Link>
                 <Link
                   href="/what-we-do/seo-services"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-white/90 hover:bg-white text-slate-800 font-bold text-sm border border-slate-200/90 shadow-xs backdrop-blur-sm transition-all hover:scale-[1.01]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/85 hover:bg-white text-[#181520] font-bold text-sm border border-[#181520]/15 shadow-xs backdrop-blur-sm transition-all hover:scale-[1.02]"
                 >
                   SEO &amp; GEO Solutions
                 </Link>
@@ -391,8 +376,8 @@ export default function HomePage() {
         </FadeSlideIn>
       </section>
 
-      <section className="py-24 relative overflow-hidden gradient-mesh-cyan border-t border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="py-24 sm:py-32 relative overflow-hidden bg-white/45 backdrop-blur-sm border-t border-[#181520]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <NoomoSectionHeader
             indexLabel="03"
             eyebrow="Selected Work"
@@ -401,7 +386,7 @@ export default function HomePage() {
             rightSlot={
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/90 border border-slate-200/80 text-sm font-bold text-blue-600 hover:text-blue-800 hover:border-blue-300 shadow-2xs transition-all group shrink-0"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/85 border border-[#181520]/12 text-sm font-bold text-[#181520] hover:text-[#2563eb] hover:border-[#2563eb] shadow-2xs transition-all group shrink-0"
               >
                 <span>Consult on Custom Solutions</span>
                 <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -411,13 +396,12 @@ export default function HomePage() {
             }
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-9">
             {ENTERPRISE_SHOWCASE_PROJECTS.map((project, idx) => (
               <NoomoReveal key={project.id} delay={(idx % 3) * 0.06} className="h-full">
-                <SpotlightGlassCard className="group h-full overflow-hidden">
+                <div className="group h-full flex flex-col justify-between">
                   <div>
-                    {/* Project Image */}
-                    <div className="relative w-full h-52 bg-slate-100 overflow-hidden border-b border-slate-200/80">
+                    <div className="relative w-full h-56 bg-[#dae2f2] overflow-hidden rounded-2xl border border-[#181520]/10 mb-5">
                       <Image
                         src={project.image}
                         alt={project.title}
@@ -426,29 +410,29 @@ export default function HomePage() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute top-3 left-3">
-                        <span className="text-3xs font-bold uppercase tracking-wider text-blue-700 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-md border border-blue-200/80 shadow-xs">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#181520] bg-white/90 backdrop-blur-md px-3 py-1 rounded-full border border-[#181520]/10 shadow-2xs">
                           {project.category}
                         </span>
                       </div>
                     </div>
 
-                    <div className="p-7">
-                      <h3 className="text-xl font-extrabold text-slate-900 mb-3 tracking-tight group-hover:text-blue-600 transition-colors">
+                    <div className="px-1">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-[#181520] mb-2.5 tracking-tight group-hover:text-[#2563eb] transition-colors">
                         {project.title}
                       </h3>
-                      <p className="text-sm text-slate-600 mb-6 leading-relaxed font-normal">
+                      <p className="text-sm text-[#5d606e] mb-5 leading-relaxed font-normal">
                         {project.description}
                       </p>
 
-                      <div className="space-y-2">
-                        <div className="text-3xs font-bold uppercase tracking-wider text-slate-400">
+                      <div className="space-y-2 mb-5">
+                        <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#5d606e]">
                           Integrated Toolchain
                         </div>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap gap-1.5">
                           {project.technologies.map((tech) => (
                             <span
                               key={tech}
-                              className="inline-flex items-center gap-1.5 text-xs bg-white/85 border border-slate-200/90 text-slate-700 px-2.5 py-1 rounded-lg font-medium shadow-2xs"
+                              className="inline-flex items-center gap-1.5 text-xs bg-white/80 border border-[#181520]/10 text-[#181520] px-2.5 py-1 rounded-full font-medium"
                             >
                               <TechIcon name={tech} className="text-sm" />
                               <span>{tech}</span>
@@ -459,53 +443,50 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="p-4 px-7 bg-slate-50/80 border-t border-slate-200/70 flex items-center justify-between">
-                    <span className="text-2xs font-semibold text-slate-500">
+                  <div className="pt-4 border-t border-[#181520]/10 flex items-center justify-between px-1">
+                    <span className="text-2xs font-semibold text-[#5d606e]">
                       Enterprise Reference Architecture
                     </span>
                     <Link
                       href="/contact"
-                      className="text-xs font-bold text-blue-600 group-hover:text-blue-700 flex items-center transition-colors"
+                      className="text-xs font-bold text-[#181520] group-hover:text-[#2563eb] flex items-center transition-colors"
                     >
                       <span>Discuss Similar System &rarr;</span>
                     </Link>
                   </div>
-                </SpotlightGlassCard>
+                </div>
               </NoomoReveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 sm:py-24 relative overflow-hidden gradient-mesh-warm border-t border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-10 sm:mb-14 text-center">
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-blue-200/60 shadow-xs">
+      <section className="py-24 sm:py-28 relative overflow-hidden noomo-canvas border-t border-[#181520]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10 mb-12 sm:mb-16 text-center">
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 backdrop-blur-md px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs">
             Client Feedback
           </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mt-4 tracking-tight">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181520] mt-4 tracking-[-0.03em]">
             Trusted by Technical Leaders
           </h2>
-          <p className="text-slate-600 mt-3 sm:mt-4 leading-relaxed font-normal text-sm sm:text-base lg:text-lg max-w-2xl mx-auto px-2">
+          <p className="text-[#5d606e] mt-3 sm:mt-4 leading-relaxed font-normal text-sm sm:text-base lg:text-lg max-w-2xl mx-auto px-2">
             Genuine verified customer reviews and experiences working with WebNote Technologies.
           </p>
         </div>
 
-        {/* Right-to-Left Continuous Scrolling Infinite Marquee */}
         <div className="relative w-full overflow-hidden select-none">
-          {/* Edge gradient masks scaled responsively */}
-          <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-20 md:w-32 bg-gradient-to-r from-[#FAF9F6] to-transparent z-20 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-20 md:w-32 bg-gradient-to-l from-[#FAF9F6] to-transparent z-20 pointer-events-none" />
+          <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-20 md:w-32 bg-gradient-to-r from-[#e8eef9] to-transparent z-20 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-20 md:w-32 bg-gradient-to-l from-[#e8eef9] to-transparent z-20 pointer-events-none" />
 
-          <div className="animate-marquee-slow flex items-stretch gap-4 sm:gap-6 md:gap-8 py-3 hover:[animation-play-state:paused] active:[animation-play-state:paused]">
+          <div className="animate-marquee-slow flex items-stretch gap-5 sm:gap-7 py-3 hover:[animation-play-state:paused] active:[animation-play-state:paused]">
             {DUPLICATED_REVIEWS.map((r, idx) => {
               const colorClass = REVIEWER_COLORS[idx % REVIEWER_COLORS.length];
               return (
                 <div
                   key={idx}
-                  className="w-[280px] xs:w-[310px] sm:w-[350px] md:w-[380px] p-5 sm:p-6 md:p-7 rounded-2xl glass-surface flex flex-col justify-between shrink-0 hover:shadow-lg transition-all border border-slate-200/80 hover:border-blue-300 min-h-[220px] sm:min-h-[240px]"
+                  className="w-[280px] xs:w-[310px] sm:w-[350px] md:w-[380px] p-6 sm:p-7 rounded-xl noomo-glass flex flex-col justify-between shrink-0 min-h-[230px] sm:min-h-[250px]"
                 >
                   <div className="space-y-3 sm:space-y-4">
-                    {/* Top Row: 5 Stars and Rating Badge */}
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-0.5 sm:gap-1" aria-label="5 out of 5 stars">
                         {[...Array(5)].map((_, starIdx) => (
@@ -523,14 +504,12 @@ export default function HomePage() {
                       </span>
                     </div>
 
-                    {/* Review Quote with Clean Text Wrapping */}
-                    <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed font-normal">
+                    <p className="text-xs sm:text-sm text-[#181520]/85 italic leading-relaxed font-normal">
                       &ldquo;{r.review}&rdquo;
                     </p>
                   </div>
 
-                  {/* Reviewer Info: Avatar Monogram + Name + Verified Badge */}
-                  <div className="pt-4 mt-4 sm:mt-5 border-t border-slate-200/70 flex items-center justify-between gap-3">
+                  <div className="pt-4 mt-4 sm:mt-5 border-t border-[#181520]/10 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                       <div
                         className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br ${colorClass} text-white font-extrabold text-2xs sm:text-xs flex items-center justify-center shadow-xs ring-2 ring-white shrink-0`}
@@ -539,7 +518,7 @@ export default function HomePage() {
                         {getInitials(r.reviewer)}
                       </div>
                       <div className="min-w-0">
-                        <div className="font-bold text-slate-900 text-xs sm:text-sm tracking-tight truncate">
+                        <div className="font-bold text-[#181520] text-xs sm:text-sm tracking-tight truncate uppercase">
                           {r.reviewer}
                         </div>
                         <div className="text-3xs text-emerald-700 flex items-center gap-1 font-semibold">
@@ -551,7 +530,7 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    <span className="text-3xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/80 shrink-0">
+                    <span className="text-3xs font-bold text-[#5d606e] bg-white/80 px-2 py-0.5 rounded-full border border-[#181520]/10 shrink-0">
                       Google Review
                     </span>
                   </div>
@@ -562,40 +541,40 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-24 relative overflow-hidden gradient-mesh-indigo border-t border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="py-24 sm:py-28 relative overflow-hidden bg-white/45 backdrop-blur-sm border-t border-[#181520]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-blue-200/60 shadow-xs">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 backdrop-blur-md px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs">
                 Global Network
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mt-4 mb-6 tracking-tight leading-tight">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181520] mt-4 mb-6 tracking-[-0.03em] leading-[1.08]">
                 Ready to Accelerate Your Digital Roadmap?
               </h2>
-              <p className="text-slate-600 leading-relaxed mb-8 font-normal text-base">
+              <p className="text-[#5d606e] leading-relaxed mb-8 font-normal text-base">
                 Speak directly with our solutions architects. We provide comprehensive technical scoping, transparent delivery timelines, and dedicated engineering pods for enterprise clients globally.
               </p>
 
               <div className="space-y-4 mb-8">
-                <div className="flex items-center space-x-3 text-sm text-slate-700">
-                  <span className="font-bold text-slate-900">International Desk:</span>
-                  <a href={`tel:${COMPANY_CONTACT.usPhone}`} className="text-blue-600 hover:underline font-semibold">
+                <div className="flex items-center space-x-3 text-sm text-[#181520]/80">
+                  <span className="font-bold text-[#181520]">International Desk:</span>
+                  <a href={`tel:${COMPANY_CONTACT.usPhone}`} className="text-[#2563eb] hover:underline font-semibold">
                     {COMPANY_CONTACT.usPhoneDisplay}
                   </a>
                 </div>
-                <div className="flex items-center space-x-3 text-sm text-slate-700">
-                  <span className="font-bold text-slate-900">India Desk:</span>
-                  <a href={`tel:${COMPANY_CONTACT.indiaPhone1}`} className="text-blue-600 hover:underline font-semibold">
+                <div className="flex items-center space-x-3 text-sm text-[#181520]/80">
+                  <span className="font-bold text-[#181520]">India Desk:</span>
+                  <a href={`tel:${COMPANY_CONTACT.indiaPhone1}`} className="text-[#2563eb] hover:underline font-semibold">
                     {COMPANY_CONTACT.indiaPhone1Display}
                   </a>
                   <span>/</span>
-                  <a href={`tel:${COMPANY_CONTACT.indiaPhone2}`} className="text-blue-600 hover:underline font-semibold">
+                  <a href={`tel:${COMPANY_CONTACT.indiaPhone2}`} className="text-[#2563eb] hover:underline font-semibold">
                     {COMPANY_CONTACT.indiaPhone2Display}
                   </a>
                 </div>
-                <div className="flex items-center space-x-3 text-sm text-slate-700">
-                  <span className="font-bold text-slate-900">Official Email:</span>
-                  <a href={`mailto:${COMPANY_CONTACT.email}`} className="text-blue-600 hover:underline font-semibold">
+                <div className="flex items-center space-x-3 text-sm text-[#181520]/80">
+                  <span className="font-bold text-[#181520]">Official Email:</span>
+                  <a href={`mailto:${COMPANY_CONTACT.email}`} className="text-[#2563eb] hover:underline font-semibold">
                     {COMPANY_CONTACT.email}
                   </a>
                 </div>
@@ -603,7 +582,7 @@ export default function HomePage() {
 
               <Link
                 href="/contact"
-                className="group w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-bold text-white bg-[#151514] hover:bg-blue-600 shadow-lg shadow-black/15 hover:shadow-blue-500/25 transition-all duration-300 hover:scale-[1.02]"
+                className="group w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-bold text-white bg-[#181520] hover:bg-[#2563eb] shadow-lg shadow-[#181520]/10 hover:shadow-blue-500/25 transition-all duration-300 hover:scale-[1.02]"
               >
                 <span>Initiate Technical Consultation</span>
                 <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -612,7 +591,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <NoomoParallaxFrame speed={3} className="h-[280px] sm:h-[380px] lg:h-[460px] rounded-3xl glass-surface p-3 shadow-xl relative overflow-hidden flex items-center justify-center">
+            <NoomoParallaxFrame speed={3} className="h-[280px] sm:h-[380px] lg:h-[460px] rounded-3xl noomo-glass p-3 relative overflow-hidden flex items-center justify-center">
               <GlobalGlobe3DCanvas className="w-full h-full" />
             </NoomoParallaxFrame>
           </div>

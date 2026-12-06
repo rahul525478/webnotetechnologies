@@ -52,18 +52,18 @@ export function BlogsCatalogClient({ posts }: { posts: BlogPost[] }) {
               >
                 <SpotlightGlassCard
                   shimmerBorder={isLead}
-                  className={`group h-full p-6 sm:p-8 ${
+                  className={`group h-full p-6 sm:p-8 noomo-glass rounded-2xl ${
                     isLead
-                      ? "bg-gradient-to-br from-white/95 via-blue-50/40 to-indigo-50/40"
+                      ? "bg-white/75"
                       : ""
                   }`}
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                      <span className="text-xs font-bold text-blue-700 bg-blue-50/90 px-3 py-1 rounded-full border border-blue-200/70 shadow-2xs">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#2563eb] bg-white/85 px-3 py-1 rounded-full border border-[#181520]/10">
                         {post.category}
                       </span>
-                      <span className="text-xs text-slate-500 font-semibold bg-white/90 border border-slate-200/70 px-2.5 py-0.5 rounded-md shadow-2xs">
+                      <span className="text-xs text-[#5d606e] font-semibold bg-white/80 border border-[#181520]/10 px-2.5 py-0.5 rounded-full">
                         {post.readTime}
                       </span>
                     </div>
@@ -71,26 +71,26 @@ export function BlogsCatalogClient({ posts }: { posts: BlogPost[] }) {
                     <h2
                       className={`${
                         isLead ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
-                      } font-extrabold text-slate-900 mb-3 tracking-tight group-hover:text-blue-600 transition-colors`}
+                      } font-display font-bold text-[#181520] mb-3 tracking-tight group-hover:text-[#2563eb] transition-colors`}
                     >
                       {post.title}
                     </h2>
 
-                    <p className="text-sm sm:text-base text-slate-600 mb-6 leading-relaxed font-normal max-w-3xl">
+                    <p className="text-sm sm:text-base text-[#5d606e] mb-6 leading-relaxed font-normal max-w-3xl">
                       {post.excerpt}
                     </p>
                   </div>
 
-                  <div className="pt-5 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-3">
-                    <div className="text-xs text-slate-500 font-medium">
-                      <span className="font-bold text-slate-800">{post.author}</span>
+                  <div className="pt-5 border-t border-[#181520]/10 flex flex-wrap items-center justify-between gap-3">
+                    <div className="text-xs text-[#5d606e] font-medium">
+                      <span className="font-bold text-[#181520]">{post.author}</span>
                       <span className="mx-1.5">&bull;</span>
                       <span>{post.publishedAt}</span>
                     </div>
 
                     <Link
                       href={`/blogs/${post.slug}`}
-                      className="inline-flex items-center text-xs font-bold text-blue-700 hover:text-blue-900 group-hover:translate-x-1 transition-all"
+                      className="inline-flex items-center text-xs font-bold text-[#181520] group-hover:text-[#2563eb] group-hover:translate-x-1 transition-all"
                     >
                       <span>Read Article</span>
                       <span className="ml-1">&rarr;</span>

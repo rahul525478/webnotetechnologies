@@ -89,11 +89,11 @@ export function Navbar() {
         ref={navRef}
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? "py-2 bg-white/92 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)]"
-            : "py-3 bg-white/80 backdrop-blur-md border-b border-slate-200/50"
+            ? "py-2 bg-[#f5f7fc]/90 backdrop-blur-xl border-b border-[#181520]/10 shadow-[0_6px_28px_-6px_rgba(24,21,32,0.06)]"
+            : "py-3 bg-[#eef2fa]/75 backdrop-blur-md border-b border-[#181520]/8"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex items-center justify-between h-13 sm:h-14">
             <div className="flex-shrink-0 flex items-center">
               <NavLogo />
@@ -105,16 +105,13 @@ export function Navbar() {
             >
               <Link
                 href="/"
-                className={`relative px-3.5 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 ${
+                className={`noomo-underline-link px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
                   pathname === "/"
-                    ? "text-blue-600 font-semibold bg-blue-50/70"
-                    : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
+                    ? "text-[#181520] font-semibold bg-white/80 shadow-2xs"
+                    : "text-[#181520]/75 hover:text-[#2563eb]"
                 }`}
               >
                 <span>Home</span>
-                {pathname === "/" && (
-                  <span className="absolute bottom-0 left-3.5 right-3.5 h-0.5 bg-blue-600 rounded-full" />
-                )}
               </Link>
 
               <div
@@ -124,17 +121,17 @@ export function Navbar() {
               >
                 <Link
                   href="/what-we-do"
-                  className={`flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 ${
+                  className={`flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
                     pathname.startsWith("/what-we-do") || activeMenu === "services"
-                      ? "text-blue-600 font-semibold bg-blue-50/70"
-                      : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
+                      ? "text-[#181520] font-semibold bg-white/80 shadow-2xs"
+                      : "text-[#181520]/75 hover:text-[#2563eb]"
                   }`}
                 >
                   <span>What We Do</span>
                   <ChevronDownIcon
                     size={14}
                     className={`transition-transform duration-200 ${
-                      activeMenu === "services" ? "rotate-180 text-blue-600" : "text-slate-400"
+                      activeMenu === "services" ? "rotate-180 text-[#2563eb]" : "text-[#5d606e]"
                     }`}
                   />
                 </Link>
@@ -147,17 +144,17 @@ export function Navbar() {
               >
                 <Link
                   href="/technicals"
-                  className={`flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 ${
+                  className={`flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
                     pathname.startsWith("/technicals") || activeMenu === "tech"
-                      ? "text-blue-600 font-semibold bg-blue-50/70"
-                      : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
+                      ? "text-[#181520] font-semibold bg-white/80 shadow-2xs"
+                      : "text-[#181520]/75 hover:text-[#2563eb]"
                   }`}
                 >
                   <span>Technicals</span>
                   <ChevronDownIcon
                     size={14}
                     className={`transition-transform duration-200 ${
-                      activeMenu === "tech" ? "rotate-180 text-blue-600" : "text-slate-400"
+                      activeMenu === "tech" ? "rotate-180 text-[#2563eb]" : "text-[#5d606e]"
                     }`}
                   />
                 </Link>
@@ -165,53 +162,44 @@ export function Navbar() {
 
               <Link
                 href="/portfolio"
-                className={`relative px-3.5 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 ${
+                className={`noomo-underline-link px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
                   pathname.startsWith("/portfolio")
-                    ? "text-blue-600 font-semibold bg-blue-50/70"
-                    : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
+                    ? "text-[#181520] font-semibold bg-white/80 shadow-2xs"
+                    : "text-[#181520]/75 hover:text-[#2563eb]"
                 }`}
               >
                 <span>Portfolio</span>
-                {pathname.startsWith("/portfolio") && (
-                  <span className="absolute bottom-0 left-3.5 right-3.5 h-0.5 bg-blue-600 rounded-full" />
-                )}
               </Link>
 
               <Link
                 href="/blogs"
-                className={`relative px-3.5 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 ${
+                className={`noomo-underline-link px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
                   pathname.startsWith("/blogs")
-                    ? "text-blue-600 font-semibold bg-blue-50/70"
-                    : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
+                    ? "text-[#181520] font-semibold bg-white/80 shadow-2xs"
+                    : "text-[#181520]/75 hover:text-[#2563eb]"
                 }`}
               >
                 <span>Blogs</span>
-                {pathname.startsWith("/blogs") && (
-                  <span className="absolute bottom-0 left-3.5 right-3.5 h-0.5 bg-blue-600 rounded-full" />
-                )}
               </Link>
 
               <Link
                 href="/career"
-                className={`relative px-3.5 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 flex items-center gap-1.5 ${
+                className={`noomo-underline-link px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 flex items-center gap-1.5 ${
                   pathname.startsWith("/career")
-                    ? "text-blue-600 font-semibold bg-blue-50/70"
-                    : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
+                    ? "text-[#181520] font-semibold bg-white/80 shadow-2xs"
+                    : "text-[#181520]/75 hover:text-[#2563eb]"
                 }`}
               >
                 <span>Career</span>
-                <span className="px-2 py-0.5 text-xs font-medium rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+                <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-50/90 text-emerald-700 border border-emerald-200/70">
                   Hiring
                 </span>
-                {pathname.startsWith("/career") && (
-                  <span className="absolute bottom-0 left-3.5 right-3.5 h-0.5 bg-blue-600 rounded-full" />
-                )}
               </Link>
 
-              <div className="ml-2 pl-3 border-l border-slate-200/80">
+              <div className="ml-2 pl-3 border-l border-[#181520]/10">
                 <Link
                   href="/contact"
-                  className="group relative inline-flex items-center gap-2 px-5 py-2 rounded-full font-semibold text-sm text-white bg-[#151514] hover:bg-blue-600 shadow-xs transition-all duration-300 hover:shadow-md hover:shadow-blue-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  className="group relative inline-flex items-center gap-2 px-5 py-2 rounded-full font-semibold text-sm text-white bg-[#181520] hover:bg-[#2563eb] shadow-xs transition-all duration-300 hover:shadow-md hover:shadow-blue-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 >
                   <PhoneCallIcon size={14} className="relative z-10" />
                   <span className="relative z-10">Contact</span>
@@ -223,7 +211,7 @@ export function Navbar() {
             <div className="flex items-center gap-3 lg:hidden">
               <Link
                 href="/contact"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#181520] hover:bg-[#2563eb] text-white transition-colors"
               >
                 <span>Contact</span>
                 <ArrowUpRightIcon size={12} />
@@ -233,7 +221,7 @@ export function Navbar() {
                 onClick={() => setIsMobileOpen(true)}
                 aria-label="Open navigation menu"
                 aria-expanded={isMobileOpen}
-                className="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="p-2 rounded-full bg-white/85 border border-[#181520]/12 text-[#181520] hover:bg-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 <MenuIcon size={20} />
               </button>

@@ -169,27 +169,27 @@ export default function WebDevelopmentServicePage() {
   const otherServices = SERVICES_CATALOG.filter((s) => s.slug !== "web-development").slice(0, 3);
 
   return (
-    <div className="bg-[#FAF9F6] text-[#0f172a] selection:bg-blue-600/15 selection:text-blue-900">
+    <div className="noomo-canvas text-[#181520] selection:bg-blue-600/15 selection:text-blue-900">
       <ScrollProgressBar />
-      <section className="relative pt-8 pb-16 lg:pt-12 lg:pb-20 overflow-hidden bg-gradient-to-b from-white via-[#F4F8FF] to-[#FAF9F6] border-b border-slate-200/80">
+      <section className="relative pt-10 pb-16 lg:pt-14 lg:pb-24 overflow-hidden border-b border-[#181520]/10">
         <AnimatedGridBackdrop variant="blue" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn trigger="mount" y={8}>
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 mb-4">
-              <Link href="/" className="hover:text-blue-600 transition-colors">Home</Link>
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#5d606e] mb-4">
+              <Link href="/" className="hover:text-[#2563eb] transition-colors">Home</Link>
               <span>/</span>
-              <Link href="/what-we-do" className="hover:text-blue-600 transition-colors">What We Do</Link>
+              <Link href="/what-we-do" className="hover:text-[#2563eb] transition-colors">What We Do</Link>
               <span>/</span>
-              <span className="text-blue-700 font-bold">Website Development</span>
+              <span className="text-[#181520] font-bold">Website Development</span>
             </div>
           </FadeSlideIn>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6 flex flex-col justify-center">
               <FadeSlideIn trigger="mount" y={10}>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/90 text-blue-700 border border-blue-200/70 shadow-xs mb-4 backdrop-blur-sm self-start">
-                  <span className="w-2 h-2 rounded-full bg-blue-600" />
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] bg-white/85 text-[#181520] border border-[#181520]/10 shadow-2xs mb-4 backdrop-blur-sm self-start">
+                  <span className="w-2 h-2 rounded-full bg-[#2563eb]" />
                   <span>Enterprise Full-Stack Web Architecture</span>
                 </div>
               </FadeSlideIn>
@@ -197,59 +197,59 @@ export default function WebDevelopmentServicePage() {
               <BlurTextReveal
                 text="Professional Website Development Engineered for Scale"
                 as="h1"
-                className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.12] mb-4"
+                className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-[#181520] tracking-[-0.03em] leading-[1.06] mb-4"
               />
 
               <FadeSlideIn trigger="mount" delay={0.16}>
-                <p className="text-base sm:text-xl text-blue-700 font-bold mb-5 tracking-tight">
+                <p className="text-base sm:text-xl text-[#2563eb] font-bold mb-5 tracking-tight">
                   Modern Frontend Engineering, Custom Web Architecture &amp; High-Performance Platforms
                 </p>
 
-                <p className="text-slate-600 leading-relaxed mb-6 font-normal text-sm sm:text-base lg:text-lg">
+                <p className="text-[#5d606e] leading-relaxed mb-6 font-normal text-sm sm:text-base lg:text-lg">
                   We design and engineer resilient, enterprise-grade web applications, dynamic customer portals, and high-conversion e-commerce engines designed for zero downtime and sub-second load speeds. From modern responsive web design to clean architecture and scalable codebases, our platforms eliminate technical debt and maximize business ROI.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-                  <div className="p-3.5 rounded-xl bg-white/85 border border-slate-200/80 shadow-xs backdrop-blur-sm">
-                    <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                  <div className="p-3.5 rounded-2xl noomo-glass">
+                    <div className="text-xs font-bold text-[#181520] flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
                       <span>&lt; 0.8s LCP Benchmark</span>
                     </div>
-                    <div className="text-2xs text-slate-500 mt-0.5">Core Web Vitals Optimized</div>
+                    <div className="text-2xs text-[#5d606e] mt-0.5">Core Web Vitals Optimized</div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white/85 border border-slate-200/80 shadow-xs backdrop-blur-sm">
-                    <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                  <div className="p-3.5 rounded-2xl noomo-glass">
+                    <div className="text-xs font-bold text-[#181520] flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#2563eb] shrink-0" />
                       <span>99.99% Uptime SLA</span>
                     </div>
-                    <div className="text-2xs text-slate-500 mt-0.5">High-Availability Cloud</div>
+                    <div className="text-2xs text-[#5d606e] mt-0.5">High-Availability Cloud</div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white/85 border border-slate-200/80 shadow-xs backdrop-blur-sm">
-                    <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                  <div className="p-3.5 rounded-2xl noomo-glass">
+                    <div className="text-xs font-bold text-[#181520] flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 shrink-0" />
                       <span>100% Responsive Design</span>
                     </div>
-                    <div className="text-2xs text-slate-500 mt-0.5">Mobile-First Fluid Layouts</div>
+                    <div className="text-2xs text-[#5d606e] mt-0.5">Mobile-First Fluid Layouts</div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white/85 border border-slate-200/80 shadow-xs backdrop-blur-sm">
-                    <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                  <div className="p-3.5 rounded-2xl noomo-glass">
+                    <div className="text-xs font-bold text-[#181520] flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-violet-600 shrink-0" />
                       <span>TypeScript Strict</span>
                     </div>
-                    <div className="text-2xs text-slate-500 mt-0.5">Zero Technical Debt</div>
+                    <div className="text-2xs text-[#5d606e] mt-0.5">Zero Technical Debt</div>
                   </div>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                   <Link
                     href="/contact"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-full bg-[#151514] text-white font-bold text-sm sm:text-base hover:bg-blue-600 shadow-lg shadow-black/10 transition-all duration-300 hover:scale-[1.02]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#181520] text-white font-bold text-sm sm:text-base hover:bg-[#2563eb] shadow-lg shadow-[#181520]/10 transition-all duration-300 hover:scale-[1.02]"
                   >
                     Schedule Engineering Discovery
                   </Link>
                   <a
                     href="#why-choose-us"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-full bg-white/95 border border-slate-200/90 text-slate-800 font-bold text-sm sm:text-base hover:bg-white hover:border-blue-300 shadow-xs backdrop-blur-sm transition-all duration-300 hover:scale-[1.02]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/85 border border-[#181520]/12 text-[#181520] font-bold text-sm sm:text-base hover:bg-white hover:border-[#2563eb] shadow-2xs backdrop-blur-sm transition-all duration-300 hover:scale-[1.02]"
                   >
                     Why Choose Us
                   </a>
@@ -259,7 +259,7 @@ export default function WebDevelopmentServicePage() {
 
             <NoomoParallaxFrame speed={3} className="lg:col-span-6 flex items-center justify-center relative">
               <div className="relative w-full max-w-[660px] lg:max-w-none">
-                <div className="absolute -inset-4 bg-gradient-to-tr from-blue-500/20 via-indigo-500/15 to-cyan-400/15 rounded-3xl blur-2xl pointer-events-none" />
+                <div className="absolute -inset-4 bg-gradient-to-tr from-blue-500/15 via-indigo-500/10 to-cyan-400/15 rounded-3xl blur-2xl pointer-events-none" />
                 <Image
                   src="/images/web-development.png"
                   alt="Web Development"
@@ -275,16 +275,15 @@ export default function WebDevelopmentServicePage() {
         </div>
       </section>
 
-      <section className="py-12 relative overflow-hidden bg-white/75 backdrop-blur-xl border-b border-slate-200/80">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-100/35 via-indigo-100/25 to-cyan-100/35 pointer-events-none" />
-        <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-28 bg-gradient-to-r from-white/95 to-transparent z-20 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-28 bg-gradient-to-l from-white/95 to-transparent z-20 pointer-events-none" />
+      <section className="py-12 relative overflow-hidden bg-white/60 backdrop-blur-xl border-b border-[#181520]/10">
+        <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-28 bg-gradient-to-r from-[#e8eef9] to-transparent z-20 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-28 bg-gradient-to-l from-[#e8eef9] to-transparent z-20 pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-6 text-center">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-white/90 px-3 py-1 rounded-full border border-blue-200/60 shadow-2xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10 mb-6 text-center">
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-3.5 py-1 rounded-full border border-[#181520]/10 shadow-2xs">
             Frontend Technology Stack
           </span>
-          <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-2 tracking-tight">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#181520] mt-2.5 tracking-tight">
             Production-Tested Standards &amp; Frameworks
           </h2>
         </div>
@@ -294,10 +293,10 @@ export default function WebDevelopmentServicePage() {
             {MARQUEE_ROW_1.map((tech, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 border border-slate-200/80 shadow-xs backdrop-blur-sm hover:border-blue-300 hover:bg-white transition-all duration-200 select-none whitespace-nowrap shrink-0"
+                className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/85 border border-[#181520]/10 shadow-2xs backdrop-blur-sm hover:border-[#2563eb]/40 hover:bg-white transition-all duration-200 select-none whitespace-nowrap shrink-0"
               >
                 <i className={`${tech.icon} text-lg`} />
-                <span className="text-xs font-bold text-slate-700 tracking-tight">
+                <span className="text-xs font-bold text-[#181520] tracking-tight">
                   {tech.name}
                 </span>
               </div>
@@ -308,10 +307,10 @@ export default function WebDevelopmentServicePage() {
             {MARQUEE_ROW_2.map((tech, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 border border-slate-200/80 shadow-xs backdrop-blur-sm hover:border-blue-300 hover:bg-white transition-all duration-200 select-none whitespace-nowrap shrink-0"
+                className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/85 border border-[#181520]/10 shadow-2xs backdrop-blur-sm hover:border-[#2563eb]/40 hover:bg-white transition-all duration-200 select-none whitespace-nowrap shrink-0"
               >
                 <i className={`${tech.icon} text-lg`} />
-                <span className="text-xs font-bold text-slate-700 tracking-tight">
+                <span className="text-xs font-bold text-[#181520] tracking-tight">
                   {tech.name}
                 </span>
               </div>
@@ -320,80 +319,74 @@ export default function WebDevelopmentServicePage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-28 relative overflow-hidden gradient-mesh-cyan border-b border-slate-200/80">
-        <div className="absolute top-10 right-10 w-[400px] sm:w-[500px] h-[400px] sm:h-[500px] bg-cyan-400/20 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
-        <div className="absolute bottom-10 left-10 w-[400px] sm:w-[500px] h-[400px] sm:h-[500px] bg-blue-400/20 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="py-20 sm:py-28 relative overflow-hidden noomo-canvas border-b border-[#181520]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-white/90 px-3.5 py-1.5 rounded-full border border-blue-200/70 shadow-xs backdrop-blur-md">
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs backdrop-blur-md">
               How We Work
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mt-4 mb-5 tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181520] mt-4 mb-5 tracking-[-0.03em]">
               Sprint Delivery Methodology
             </h2>
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
+            <p className="text-[#5d606e] text-base sm:text-lg leading-relaxed font-normal">
               A transparent, engineering-led development process designed to deliver functional software in bi-weekly increments.
             </p>
           </FadeSlideIn>
 
-          <div className="max-w-4xl mx-auto relative pl-6 sm:pl-12 before:absolute before:left-3 sm:before:left-6 before:top-6 before:bottom-6 before:w-0.5 before:bg-gradient-to-b before:from-blue-600 before:via-indigo-500 before:to-cyan-500 space-y-8 sm:space-y-10">
+          <div className="border-t border-[#181520]/12">
             {WORKFLOW_STEPS.map((step, idx) => (
-              <NoomoReveal key={idx} delay={idx * 0.05} className="relative group">
-                <div className="absolute -left-6 sm:-left-12 top-6 -translate-x-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white border-2 border-blue-600 flex items-center justify-center font-black text-xs sm:text-sm text-blue-700 shadow-md group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 z-10">
-                  {idx + 1}
-                </div>
-
-                <SpotlightGlassCard className="p-5 sm:p-8 rounded-3xl">
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-                    <div className="flex items-center gap-3">
-                      <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-50 text-blue-700 border border-blue-200/80 font-black text-xs sm:text-sm flex items-center justify-center shadow-2xs shrink-0">
+              <NoomoReveal key={idx} delay={idx * 0.05}>
+                <div className="noomo-row py-7 sm:py-9 px-3 sm:px-6 rounded-xl group">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-center">
+                    <div className="lg:col-span-5 flex items-baseline gap-4 sm:gap-6">
+                      <span className="text-xs font-mono font-bold text-[#2563eb] shrink-0">
                         {step.num}
                       </span>
-                      <h3 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight group-hover:text-blue-700 transition-colors">
-                        {step.title}
-                      </h3>
+                      <div>
+                        <span className="inline-block text-[11px] font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-1">
+                          {step.badge}
+                        </span>
+                        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#181520] tracking-[-0.02em] group-hover:text-[#2563eb] transition-colors">
+                          {step.title}
+                        </h3>
+                      </div>
                     </div>
-                    <span className="text-2xs font-bold text-blue-700 bg-blue-50/90 border border-blue-200/70 px-3 py-1 rounded-full shadow-2xs">
-                      {step.badge}
-                    </span>
-                  </div>
 
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal mb-5">
-                    {step.desc}
-                  </p>
+                    <div className="lg:col-span-4">
+                      <p className="text-sm sm:text-base text-[#5d606e] leading-relaxed font-normal">
+                        {step.desc}
+                      </p>
+                    </div>
 
-                  <div className="pt-4 border-t border-slate-200/70 flex flex-wrap items-center gap-2">
-                    <span className="text-2xs font-bold uppercase tracking-wider text-slate-400 mr-2">
-                      Tools &amp; Standards:
-                    </span>
-                    {step.tools.map((t, i) => (
-                      <span
-                        key={i}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/90 border border-slate-200/80 text-xs font-semibold text-slate-700 shadow-2xs"
-                      >
-                        <i className={`${t.icon} text-sm`} />
-                        <span>{t.name}</span>
-                      </span>
-                    ))}
+                    <div className="lg:col-span-3 flex flex-wrap gap-1.5 lg:justify-end">
+                      {step.tools.map((t, i) => (
+                        <span
+                          key={i}
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#181520]/10 text-xs font-semibold text-[#181520]"
+                        >
+                          <i className={`${t.icon} text-sm`} />
+                          <span>{t.name}</span>
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </SpotlightGlassCard>
+                </div>
               </NoomoReveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="why-choose-us" className="py-20 sm:py-24 relative overflow-hidden gradient-mesh-warm border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section id="why-choose-us" className="py-20 sm:py-24 relative overflow-hidden bg-white/45 backdrop-blur-sm border-b border-[#181520]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-white/90 px-3.5 py-1.5 rounded-full border border-blue-200/70 shadow-xs backdrop-blur-md">
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs backdrop-blur-md">
               Why Choose Us
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mt-4 mb-5 tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181520] mt-4 mb-5 tracking-[-0.03em]">
               Enterprise Engineering Advantages
             </h2>
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
+            <p className="text-[#5d606e] text-base sm:text-lg leading-relaxed font-normal">
               Built on tested standards, strict code discipline, and transparent engineering delivery governance.
             </p>
           </FadeSlideIn>
@@ -416,15 +409,15 @@ export default function WebDevelopmentServicePage() {
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
               {ADVANTAGES.map((adv, idx) => (
                 <FadeSlideIn key={idx} delay={(idx % 2) * 0.06} className="h-full">
-                  <SpotlightGlassCard className="p-6 h-full">
+                  <SpotlightGlassCard className="p-6 h-full noomo-glass rounded-2xl">
                     <div>
-                      <div className="w-11 h-11 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-2xl mb-4 shadow-xs">
+                      <div className="w-11 h-11 rounded-xl bg-white/90 border border-[#181520]/10 flex items-center justify-center text-2xl mb-4 shadow-2xs">
                         <i className={adv.icon} />
                       </div>
-                      <h3 className="text-base sm:text-lg font-black text-slate-900 mb-2 tracking-tight leading-snug">
+                      <h3 className="font-display text-base sm:text-lg font-bold text-[#181520] mb-2 tracking-tight leading-snug">
                         {adv.title}
                       </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed font-normal">
+                      <p className="text-sm text-[#5d606e] leading-relaxed font-normal">
                         {adv.desc}
                       </p>
                     </div>
@@ -436,16 +429,16 @@ export default function WebDevelopmentServicePage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-24 relative overflow-hidden gradient-mesh-blue border-b border-slate-200/80">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="py-20 sm:py-24 relative overflow-hidden noomo-canvas border-b border-[#181520]/10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn className="text-center mb-12 sm:mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-white/90 px-3.5 py-1.5 rounded-full border border-blue-200/70 shadow-xs backdrop-blur-md">
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs backdrop-blur-md">
               Client Inquiries
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mt-4 mb-4 tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181520] mt-4 mb-4 tracking-[-0.03em]">
               Frequently Asked Questions
             </h2>
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
+            <p className="text-[#5d606e] text-base sm:text-lg leading-relaxed font-normal">
               Everything you need to know about our web engineering process, timelines, and technical standards.
             </p>
           </FadeSlideIn>
@@ -456,31 +449,31 @@ export default function WebDevelopmentServicePage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 relative overflow-hidden gradient-mesh-indigo border-b border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="py-16 sm:py-24 relative overflow-hidden bg-white/45 backdrop-blur-sm border-b border-[#181520]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn>
-            <SpotlightGlassCard hoverLift={false} className="max-w-4xl mx-auto text-center p-7 sm:p-12 lg:p-14 rounded-3xl">
+            <SpotlightGlassCard hoverLift={false} className="max-w-4xl mx-auto text-center p-8 sm:p-12 lg:p-14 rounded-3xl noomo-glass">
               <div>
-                <span className="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-emerald-200/80">
+                <span className="inline-block text-xs font-bold uppercase tracking-[0.14em] text-emerald-700 bg-emerald-50/90 backdrop-blur-md px-4 py-1.5 rounded-full border border-emerald-200/80">
                   Start Your Web Project
                 </span>
-                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mt-5 mb-5 tracking-tight leading-tight">
+                <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-[#181520] mt-5 mb-5 tracking-[-0.03em] leading-tight">
                   Ready to Build a High-Performance Website?
                 </h2>
-                <p className="text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed font-normal">
+                <p className="text-sm sm:text-lg text-[#5d606e] max-w-2xl mx-auto mb-8 leading-relaxed font-normal">
                   Speak directly with our senior software architects. We provide full technical architecture scoping, transparent delivery timelines, and dedicated engineering pods for clients globally.
                 </p>
 
                 <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-8 text-xs sm:text-sm">
-                  <a href={`tel:${COMPANY_CONTACT.usPhone}`} className="text-slate-700 hover:text-blue-700 font-semibold">
-                    <span className="text-slate-500">International:</span> {COMPANY_CONTACT.usPhoneDisplay}
+                  <a href={`tel:${COMPANY_CONTACT.usPhone}`} className="text-[#181520] hover:text-[#2563eb] font-semibold">
+                    <span className="text-[#5d606e]">International:</span> {COMPANY_CONTACT.usPhoneDisplay}
                   </a>
-                  <span className="text-slate-300 hidden sm:inline">|</span>
-                  <a href={`tel:${COMPANY_CONTACT.indiaPhone1}`} className="text-slate-700 hover:text-blue-700 font-semibold">
-                    <span className="text-slate-500">India Desk:</span> {COMPANY_CONTACT.indiaPhone1Display}
+                  <span className="text-[#181520]/20 hidden sm:inline">|</span>
+                  <a href={`tel:${COMPANY_CONTACT.indiaPhone1}`} className="text-[#181520] hover:text-[#2563eb] font-semibold">
+                    <span className="text-[#5d606e]">India Desk:</span> {COMPANY_CONTACT.indiaPhone1Display}
                   </a>
-                  <span className="text-slate-300 hidden sm:inline">|</span>
-                  <a href={`mailto:${COMPANY_CONTACT.email}`} className="text-blue-700 hover:underline font-semibold">
+                  <span className="text-[#181520]/20 hidden sm:inline">|</span>
+                  <a href={`mailto:${COMPANY_CONTACT.email}`} className="text-[#2563eb] hover:underline font-semibold">
                     {COMPANY_CONTACT.email}
                   </a>
                 </div>
@@ -488,13 +481,13 @@ export default function WebDevelopmentServicePage() {
                 <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
                   <Link
                     href="/contact"
-                    className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#151514] text-white font-bold text-sm sm:text-base hover:bg-black shadow-md transition-all hover:scale-[1.01]"
+                    className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#181520] text-white font-bold text-sm sm:text-base hover:bg-[#2563eb] shadow-md transition-all hover:scale-[1.02]"
                   >
                     Initiate Technical Consultation
                   </Link>
                   <Link
                     href="/what-we-do"
-                    className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/90 hover:bg-white text-slate-800 font-bold text-sm sm:text-base border border-slate-200/90 shadow-xs backdrop-blur-sm transition-all hover:scale-[1.01]"
+                    className="w-full sm:w-auto px-8 py-4 rounded-full bg-white/85 hover:bg-white text-[#181520] font-bold text-sm sm:text-base border border-[#181520]/15 shadow-2xs backdrop-blur-sm transition-all hover:scale-[1.02]"
                   >
                     Browse All Services
                   </Link>
@@ -505,10 +498,10 @@ export default function WebDevelopmentServicePage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 relative overflow-hidden gradient-mesh-cyan">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="py-16 sm:py-24 relative overflow-hidden noomo-canvas">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-8 tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#181520] mb-8 tracking-tight">
               Explore Related Capabilities
             </h2>
           </FadeSlideIn>
@@ -516,19 +509,19 @@ export default function WebDevelopmentServicePage() {
             {otherServices.map((rel, idx) => (
               <FadeSlideIn key={rel.slug} delay={idx * 0.06} className="h-full">
                 <Link href={`/what-we-do/${rel.slug}`} className="block h-full group">
-                  <SpotlightGlassCard className="p-6 h-full">
+                  <SpotlightGlassCard className="p-6 h-full noomo-glass rounded-2xl">
                     <div>
-                      <span className="text-xs font-bold text-blue-700 bg-blue-50/90 px-2.5 py-1 rounded-md border border-blue-200/60 shadow-2xs">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#2563eb] bg-white/85 px-2.5 py-1 rounded-full border border-[#181520]/10">
                         {rel.category}
                       </span>
-                      <h3 className="text-lg font-extrabold text-slate-900 mt-3 group-hover:text-blue-600 transition-colors">
+                      <h3 className="font-display text-lg font-bold text-[#181520] mt-3 group-hover:text-[#2563eb] transition-colors">
                         {rel.title}
                       </h3>
-                      <p className="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-[#5d606e] mt-2 line-clamp-2 leading-relaxed">
                         {rel.shortDesc}
                       </p>
                     </div>
-                    <div className="mt-4 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-blue-600">
+                    <div className="mt-4 pt-4 border-t border-[#181520]/10 flex items-center justify-between text-xs font-bold text-[#181520] group-hover:text-[#2563eb]">
                       <span>Learn more</span>
                       <span className="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
                     </div>

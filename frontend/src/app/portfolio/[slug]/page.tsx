@@ -43,27 +43,27 @@ export default async function PortfolioDetailPage({ params }: PortfolioPageProps
   const relatedCases = PORTFOLIO_CASES.filter((p) => p.slug !== project.slug).slice(0, 2);
 
   return (
-    <div className="bg-[#FAF9F6] text-[#0f172a] selection:bg-blue-600/15 selection:text-blue-900">
+    <div className="noomo-canvas text-[#181520] selection:bg-blue-600/15 selection:text-blue-900">
       <ScrollProgressBar />
-      <section className="relative py-16 sm:py-20 overflow-hidden bg-gradient-to-b from-white via-[#F5F8FF] to-[#FAF9F6] border-b border-slate-200/80">
+      <section className="relative py-16 sm:py-24 overflow-hidden border-b border-[#181520]/10">
         <AnimatedGridBackdrop variant="indigo" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <div>
               <FadeSlideIn trigger="mount" y={8}>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 mb-5">
-                  <Link href="/" className="hover:text-blue-600 transition-colors">Home</Link>
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#5d606e] mb-5">
+                  <Link href="/" className="hover:text-[#2563eb] transition-colors">Home</Link>
                   <span>/</span>
-                  <Link href="/portfolio" className="hover:text-blue-600 transition-colors">Portfolio</Link>
+                  <Link href="/portfolio" className="hover:text-[#2563eb] transition-colors">Portfolio</Link>
                   <span>/</span>
-                  <span className="text-blue-700 font-bold">{project.title}</span>
+                  <span className="text-[#181520] font-bold">{project.title}</span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 mb-4">
-                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-white/90 text-blue-700 border border-blue-200/70 shadow-xs backdrop-blur-sm">
+                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/85 text-[#2563eb] border border-[#181520]/10 shadow-2xs backdrop-blur-sm">
                     {project.deliverableType}
                   </span>
-                  <span className="text-xs text-slate-600 font-semibold bg-white/85 border border-slate-200/80 px-3 py-1 rounded-full shadow-2xs">
+                  <span className="text-xs text-[#5d606e] font-semibold bg-white/80 border border-[#181520]/10 px-3 py-1 rounded-full">
                     {project.clientCategory}
                   </span>
                 </div>
@@ -72,28 +72,28 @@ export default async function PortfolioDetailPage({ params }: PortfolioPageProps
               <BlurTextReveal
                 text={project.title}
                 as="h1"
-                className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-4"
+                className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-[#181520] tracking-[-0.03em] leading-[1.06] mb-4"
               />
 
               <FadeSlideIn trigger="mount" delay={0.16}>
-                <p className="text-lg sm:text-xl text-blue-700 font-bold mb-5 tracking-tight">
+                <p className="text-lg sm:text-xl text-[#2563eb] font-bold mb-5 tracking-tight">
                   {project.tagline}
                 </p>
 
-                <p className="text-slate-600 leading-relaxed mb-8 font-normal text-base sm:text-lg">
+                <p className="text-[#5d606e] leading-relaxed mb-8 font-normal text-base sm:text-lg">
                   {project.summary}
                 </p>
 
                 <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
                   <Link
                     href="/contact"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#151514] text-white font-bold text-sm hover:bg-blue-600 shadow-md transition-all duration-300 hover:scale-[1.02]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#181520] text-white font-bold text-sm hover:bg-[#2563eb] shadow-md transition-all duration-300 hover:scale-[1.02]"
                   >
                     Request Similar Architecture
                   </Link>
                   <Link
                     href="/portfolio"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/95 border border-slate-200/90 text-slate-700 font-bold text-sm hover:bg-white hover:border-blue-300 shadow-xs backdrop-blur-sm transition-all duration-300 hover:scale-[1.02]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/85 border border-[#181520]/12 text-[#181520] font-bold text-sm hover:bg-white hover:border-[#2563eb] shadow-2xs backdrop-blur-sm transition-all duration-300 hover:scale-[1.02]"
                   >
                     All Case Studies
                   </Link>
@@ -102,7 +102,7 @@ export default async function PortfolioDetailPage({ params }: PortfolioPageProps
             </div>
 
             <NoomoParallaxFrame speed={3}>
-              <div className="h-[280px] sm:h-[360px] lg:h-[420px] rounded-3xl glass-surface p-3 shadow-xl relative overflow-hidden flex items-center justify-center">
+              <div className="h-[280px] sm:h-[360px] lg:h-[420px] rounded-3xl noomo-glass p-3 relative overflow-hidden flex items-center justify-center">
                 <GlobalGlobe3DCanvas className="w-full h-full" />
               </div>
             </NoomoParallaxFrame>
@@ -110,29 +110,27 @@ export default async function PortfolioDetailPage({ params }: PortfolioPageProps
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 relative overflow-hidden gradient-mesh-blue">
-        <div className="absolute top-10 left-10 w-[400px] sm:w-[500px] h-[400px] sm:h-[500px] bg-blue-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
-        <div className="absolute bottom-10 right-10 w-[400px] sm:w-[500px] h-[400px] sm:h-[500px] bg-cyan-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="py-16 sm:py-24 relative overflow-hidden bg-white/45 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
             <div className="lg:col-span-2 space-y-14 sm:space-y-16">
               <div>
                 <FadeSlideIn>
-                  <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-white/90 px-3.5 py-1.5 rounded-full border border-blue-200/70 shadow-xs backdrop-blur-md">
+                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs backdrop-blur-md">
                     Production Impact
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-4 mb-8 tracking-tight">
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#181520] mt-4 mb-8 tracking-tight">
                     Validated Performance Metrics
                   </h2>
                 </FadeSlideIn>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
                   {project.metrics.map((m, idx) => (
                     <FadeSlideIn key={idx} delay={idx * 0.06} className="h-full">
-                      <SpotlightGlassCard className="p-6 text-center h-full">
-                        <div className="text-2xl sm:text-3xl font-extrabold text-emerald-600 mb-1 tabular-nums">
+                      <SpotlightGlassCard className="p-6 text-center h-full noomo-glass rounded-2xl">
+                        <div className="font-display text-2xl sm:text-3xl font-bold text-emerald-600 mb-1 tabular-nums">
                           {m.value}
                         </div>
-                        <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                        <div className="text-xs font-bold uppercase tracking-wider text-[#5d606e]">
                           {m.label}
                         </div>
                       </SpotlightGlassCard>
@@ -143,31 +141,31 @@ export default async function PortfolioDetailPage({ params }: PortfolioPageProps
 
               <div>
                 <FadeSlideIn>
-                  <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-white/90 px-3.5 py-1.5 rounded-full border border-blue-200/70 shadow-xs backdrop-blur-md">
+                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs backdrop-blur-md">
                     Key Capabilities
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-4 mb-6 tracking-tight">
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#181520] mt-4 mb-6 tracking-tight">
                     System Features &amp; Engineering Highlights
                   </h2>
                 </FadeSlideIn>
-                <div className="space-y-3">
+                <div className="border-t border-[#181520]/12">
                   {project.features.map((feat, i) => (
                     <FadeSlideIn key={i} delay={i * 0.05}>
-                      <SpotlightGlassCard className="p-5">
+                      <div className="noomo-row py-5 px-3 sm:px-4 rounded-xl">
                         <div className="flex items-start space-x-3.5">
                           <svg
-                            className="w-5 h-5 text-blue-700 shrink-0 mt-0.5"
+                            className="w-5 h-5 text-[#2563eb] shrink-0 mt-0.5"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
                           >
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                           </svg>
-                          <span className="text-sm font-semibold text-slate-800">
+                          <span className="text-sm sm:text-base font-semibold text-[#181520]">
                             {feat}
                           </span>
                         </div>
-                      </SpotlightGlassCard>
+                      </div>
                     </FadeSlideIn>
                   ))}
                 </div>
@@ -176,16 +174,16 @@ export default async function PortfolioDetailPage({ params }: PortfolioPageProps
 
             <div className="lg:sticky lg:top-24 lg:self-start space-y-8">
               <FadeSlideIn delay={0.1}>
-                <SpotlightGlassCard shimmerBorder hoverLift={false} className="p-6 sm:p-8 rounded-3xl space-y-6">
+                <SpotlightGlassCard shimmerBorder hoverLift={false} className="p-6 sm:p-8 rounded-3xl noomo-glass space-y-6">
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                    <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-3">
                       Technology Stack
                     </h3>
                     <div className="flex flex-wrap gap-2">
                       {project.technologies.map((t, i) => (
                         <span
                           key={i}
-                          className="inline-flex items-center gap-1.5 text-xs bg-white/85 text-slate-800 px-3 py-1.5 rounded-lg border border-slate-200/80 font-medium shadow-2xs"
+                          className="inline-flex items-center gap-1.5 text-xs bg-white/85 text-[#181520] px-3 py-1.5 rounded-full border border-[#181520]/10 font-medium"
                         >
                           <i className={`${getTechDeviconClass(t)} text-xs`} />
                           <span>{t}</span>
@@ -194,39 +192,39 @@ export default async function PortfolioDetailPage({ params }: PortfolioPageProps
                     </div>
                   </div>
 
-                  <div className="pt-6 border-t border-slate-200/70">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                  <div className="pt-6 border-t border-[#181520]/10">
+                    <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-3">
                       Project Governance
                     </h3>
-                    <div className="text-xs text-slate-600 space-y-2.5">
+                    <div className="text-xs text-[#5d606e] space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <span className="font-medium text-slate-500">Ownership:</span>
-                        <span className="font-bold text-slate-900">100% Client IP</span>
+                        <span className="font-medium">Ownership:</span>
+                        <span className="font-bold text-[#181520]">100% Client IP</span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="font-medium text-slate-500">Security Standard:</span>
+                        <span className="font-medium">Security Standard:</span>
                         <span className="font-bold text-emerald-600">Enterprise Grade</span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="font-medium text-slate-500">Code Coverage:</span>
-                        <span className="font-bold text-blue-600">&gt;85% Tested</span>
+                        <span className="font-medium">Code Coverage:</span>
+                        <span className="font-bold text-[#2563eb]">&gt;85% Tested</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="pt-6 border-t border-slate-200/70">
-                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                  <div className="pt-6 border-t border-[#181520]/10">
+                    <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-2">
                       Direct Inquiries
                     </div>
                     <a
                       href={`tel:${COMPANY_CONTACT.usPhone}`}
-                      className="block text-sm font-bold text-blue-700 hover:underline"
+                      className="block text-sm font-bold text-[#2563eb] hover:underline"
                     >
                       {COMPANY_CONTACT.usPhoneDisplay}
                     </a>
                     <a
                       href={`mailto:${COMPANY_CONTACT.email}`}
-                      className="block text-xs font-semibold text-slate-600 hover:text-blue-700 mt-1"
+                      className="block text-xs font-semibold text-[#5d606e] hover:text-[#2563eb] mt-1"
                     >
                       {COMPANY_CONTACT.email}
                     </a>
@@ -234,7 +232,7 @@ export default async function PortfolioDetailPage({ params }: PortfolioPageProps
 
                   <Link
                     href="/contact"
-                    className="w-full inline-flex items-center justify-center py-3.5 px-4 rounded-xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-500/20 transition-all hover:scale-[1.01]"
+                    className="w-full inline-flex items-center justify-center py-3.5 px-5 rounded-full bg-[#181520] text-white font-bold text-sm hover:bg-[#2563eb] shadow-md transition-all hover:scale-[1.01]"
                   >
                     <span>Inquire for Similar Build</span>
                     <span className="ml-1.5">&rarr;</span>
@@ -246,10 +244,10 @@ export default async function PortfolioDetailPage({ params }: PortfolioPageProps
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 relative overflow-hidden gradient-mesh-cyan border-t border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="py-16 sm:py-24 relative overflow-hidden noomo-canvas border-t border-[#181520]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-8 tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#181520] mb-8 tracking-tight">
               More Case Studies
             </h2>
           </FadeSlideIn>
@@ -257,19 +255,19 @@ export default async function PortfolioDetailPage({ params }: PortfolioPageProps
             {relatedCases.map((rel, idx) => (
               <FadeSlideIn key={rel.slug} delay={idx * 0.06} className="h-full">
                 <Link href={`/portfolio/${rel.slug}`} className="block h-full group">
-                  <SpotlightGlassCard className="p-6 sm:p-8 h-full">
+                  <SpotlightGlassCard className="p-6 sm:p-8 h-full noomo-glass rounded-2xl">
                     <div>
-                      <span className="text-xs font-bold text-blue-700 bg-blue-50/90 px-2.5 py-1 rounded-md border border-blue-200/60 shadow-2xs">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#2563eb] bg-white/85 px-2.5 py-1 rounded-full border border-[#181520]/10">
                         {rel.deliverableType}
                       </span>
-                      <h3 className="text-xl font-extrabold text-slate-900 mt-3 group-hover:text-blue-600 transition-colors">
+                      <h3 className="font-display text-xl font-bold text-[#181520] mt-3 group-hover:text-[#2563eb] transition-colors">
                         {rel.title}
                       </h3>
-                      <p className="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-[#5d606e] mt-2 line-clamp-2 leading-relaxed">
                         {rel.summary}
                       </p>
                     </div>
-                    <div className="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-blue-600">
+                    <div className="mt-6 pt-4 border-t border-[#181520]/10 flex items-center justify-between text-xs font-bold text-[#181520] group-hover:text-[#2563eb]">
                       <span>View case breakdown</span>
                       <span className="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
                     </div>
