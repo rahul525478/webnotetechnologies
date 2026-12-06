@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
@@ -32,7 +32,15 @@ export async function generateMetadata({ params }: TechPageProps): Promise<Metad
   };
 }
 
-export default async function TechnicalDetailPage({ params }: TechPageProps) {
+export default function TechnicalDetailPage({ params }: TechPageProps) {
+  return (
+    <Suspense fallback={<div className="min-h-[75vh] noomo-canvas" />}>
+      <TechnicalDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function TechnicalDetailContent({ params }: TechPageProps) {
   const { slug } = await params;
   const tech = TECHNICALS_CATALOG.find((t) => t.slug === slug);
 

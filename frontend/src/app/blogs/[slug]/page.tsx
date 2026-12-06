@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
@@ -29,7 +29,15 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
   };
 }
 
-export default async function BlogDetailPage({ params }: BlogPageProps) {
+export default function BlogDetailPage({ params }: BlogPageProps) {
+  return (
+    <Suspense fallback={<div className="min-h-[75vh] noomo-canvas" />}>
+      <BlogDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function BlogDetailContent({ params }: BlogPageProps) {
   const { slug } = await params;
   const post = BLOG_POSTS.find((b) => b.slug === slug);
 

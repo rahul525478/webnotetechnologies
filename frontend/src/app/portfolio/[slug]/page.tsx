@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
@@ -32,7 +32,15 @@ export async function generateMetadata({ params }: PortfolioPageProps): Promise<
   };
 }
 
-export default async function PortfolioDetailPage({ params }: PortfolioPageProps) {
+export default function PortfolioDetailPage({ params }: PortfolioPageProps) {
+  return (
+    <Suspense fallback={<div className="min-h-[75vh] noomo-canvas" />}>
+      <PortfolioDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function PortfolioDetailContent({ params }: PortfolioPageProps) {
   const { slug } = await params;
   const project = PORTFOLIO_CASES.find((p) => p.slug === slug);
 

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
@@ -43,7 +43,15 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   };
 }
 
-export default async function ServiceDetailPage({ params }: ServicePageProps) {
+export default function ServiceDetailPage({ params }: ServicePageProps) {
+  return (
+    <Suspense fallback={<div className="min-h-[75vh] noomo-canvas" />}>
+      <ServiceDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ServiceDetailContent({ params }: ServicePageProps) {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
   const service = SERVICES_CATALOG.find((s) => s.slug === decodedSlug || s.slug === slug);
