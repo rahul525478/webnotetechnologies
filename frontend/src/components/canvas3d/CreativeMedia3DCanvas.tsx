@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect } from "react";
 import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 interface CreativeMedia3DCanvasProps {
   className?: string;
@@ -193,29 +194,21 @@ export function CreativeMedia3DCanvas({ className = "" }: CreativeMedia3DCanvasP
       keyframeBars.push({ mesh: bar, baseX, idx: i });
     });
 
-    let targetX = 0;
-    let targetY = 0;
-    let isBoosted = false;
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.rotateSpeed = 0.85;
+    controls.update();
 
-    const handlePointerMove = (e: PointerEvent) => {
-      if (!isVisible) return;
-      const rect = container.getBoundingClientRect();
-      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.85;
-      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.45;
-    };
+    let isBoosted = false;
 
     const handlePointerDown = () => {
       isBoosted = !isBoosted;
     };
 
-    const handlePointerLeave = () => {
-      targetX = 0;
-      targetY = 0;
-    };
-
-    container.addEventListener("pointermove", handlePointerMove, { passive: true });
     container.addEventListener("pointerdown", handlePointerDown, { passive: true });
-    container.addEventListener("pointerleave", handlePointerLeave, { passive: true });
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -255,18 +248,15 @@ export function CreativeMedia3DCanvas({ className = "" }: CreativeMedia3DCanvasP
         });
       }
 
-      rootGroup.rotation.y += (targetX - rootGroup.rotation.y) * 0.06;
-      rootGroup.rotation.x += (targetY - rootGroup.rotation.x) * 0.06;
-
+      controls.update();
       renderer.render(scene, camera);
     };
     animate();
 
     return () => {
       cancelAnimationFrame(animId);
-      container.removeEventListener("pointermove", handlePointerMove);
+      controls.dispose();
       container.removeEventListener("pointerdown", handlePointerDown);
-      container.removeEventListener("pointerleave", handlePointerLeave);
       observer.disconnect();
       resizeObserver.disconnect();
       screenTex.dispose();
@@ -277,5 +267,11 @@ export function CreativeMedia3DCanvas({ className = "" }: CreativeMedia3DCanvasP
     };
   }, []);
 
-  return <div ref={mountRef} className={`w-full h-full ${className}`} aria-hidden="true" />;
+  return (
+    <div
+      ref={mountRef}
+      className={`w-full h-full cursor-grab active:cursor-grabbing touch-none ${className}`}
+      aria-label="Interactive 3D animation and video editing studio showcase. Drag to rotate freely or tap to boost playback."
+    />
+  );
 }

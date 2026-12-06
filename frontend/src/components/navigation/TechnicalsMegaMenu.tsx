@@ -43,25 +43,25 @@ export function TechnicalsMegaMenu({ onClose, onItemClick }: TechnicalsMegaMenuP
   }, [searchQuery]);
 
   return (
-    <div className="w-full bg-white/95 backdrop-blur-2xl border border-slate-200/90 shadow-2xl py-6 px-6 sm:px-8 rounded-3xl transition-all duration-300 max-h-[85vh] overflow-y-auto">
+    <div className="w-full max-w-7xl mx-auto bg-[#f5f7fc]/96 backdrop-blur-2xl border border-[#181520]/10 shadow-[0_24px_60px_-12px_rgba(24,21,32,0.12)] py-6 px-6 sm:px-8 rounded-3xl transition-all duration-300 max-h-[85vh] overflow-y-auto text-[#181520]">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-200/80">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b border-[#181520]/10">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-3xs font-extrabold uppercase tracking-widest text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200/70">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#2563eb] bg-white px-3 py-0.5 rounded-full border border-[#181520]/10 shadow-2xs">
                 Software Technology Directory
               </span>
-              <span className="text-3xs font-medium text-slate-500">
+              <span className="text-xs font-medium text-[#5d606e]">
                 122+ Global Industry Standards
               </span>
             </div>
-            <h3 className="text-xl font-black text-slate-900 tracking-tight">
-              Global Engineering Stack & Toolchains
+            <h3 className="font-display text-xl font-bold text-[#181520] tracking-tight">
+              Global Engineering Stack &amp; Toolchains
             </h3>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             {/* Quick Live Search Bar */}
             <div className="relative w-full sm:w-64">
               <input
@@ -69,10 +69,10 @@ export function TechnicalsMegaMenu({ onClose, onItemClick }: TechnicalsMegaMenuP
                 placeholder="Search any tech (e.g. Next.js, Go, Kafka)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full px-3.5 py-2 pl-9 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white transition-all shadow-2xs"
+                className="w-full px-3.5 py-2 pl-9 rounded-full bg-white/90 border border-[#181520]/12 text-xs text-[#181520] placeholder:text-[#5d606e] focus:outline-none focus:border-[#2563eb] focus:bg-white transition-all shadow-2xs"
               />
               <svg
-                className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-[#5d606e] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -83,7 +83,7 @@ export function TechnicalsMegaMenu({ onClose, onItemClick }: TechnicalsMegaMenuP
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#5d606e] hover:text-[#181520]"
                 >
                   ✕
                 </button>
@@ -93,7 +93,7 @@ export function TechnicalsMegaMenu({ onClose, onItemClick }: TechnicalsMegaMenuP
             <Link
               href="/technicals"
               onClick={handleClick}
-              className="inline-flex items-center text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors group shrink-0"
+              className="inline-flex items-center px-4 py-2 rounded-full bg-[#181520] hover:bg-[#2563eb] text-xs font-bold text-white transition-all group shrink-0"
             >
               <span>Explore All</span>
               <svg

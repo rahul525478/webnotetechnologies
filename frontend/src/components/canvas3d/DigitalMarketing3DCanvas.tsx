@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect } from "react";
 import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 interface DigitalMarketing3DCanvasProps {
   className?: string;
@@ -172,17 +173,13 @@ export function DigitalMarketing3DCanvas({ className = "" }: DigitalMarketing3DC
       particles.push({ mesh: p, offset: i / particleCount });
     }
 
-    let targetX = 0;
-    let targetY = 0;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!isVisible) return;
-      const rect = container.getBoundingClientRect();
-      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.65;
-      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.35;
-    };
-
-    container.addEventListener("mousemove", handleMouseMove, { passive: true });
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.rotateSpeed = 0.85;
+    controls.update();
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -230,16 +227,14 @@ export function DigitalMarketing3DCanvas({ className = "" }: DigitalMarketing3DC
         });
       }
 
-      rootGroup.rotation.y += (targetX - rootGroup.rotation.y) * 0.06;
-      rootGroup.rotation.x += (targetY - rootGroup.rotation.x) * 0.06;
-
+      controls.update();
       renderer.render(scene, camera);
     };
     animate();
 
     return () => {
       cancelAnimationFrame(animId);
-      container.removeEventListener("mousemove", handleMouseMove);
+      controls.dispose();
       observer.disconnect();
       resizeObserver.disconnect();
       card1Tex.dispose();
@@ -251,5 +246,11 @@ export function DigitalMarketing3DCanvas({ className = "" }: DigitalMarketing3DC
     };
   }, []);
 
-  return <div ref={mountRef} className={`w-full h-full ${className}`} aria-hidden="true" />;
+  return (
+    <div
+      ref={mountRef}
+      className={`w-full h-full cursor-grab active:cursor-grabbing touch-none ${className}`}
+      aria-label="Interactive 3D digital marketing ROI and attribution showcase. Drag to rotate freely."
+    />
+  );
 }

@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect } from "react";
 import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 interface UiUxQa3DCanvasProps {
   className?: string;
@@ -171,30 +172,22 @@ export function UiUxQa3DCanvas({ className = "" }: UiUxQa3DCanvasProps) {
     sphere.position.set(1.55, 0.72, 0.1);
     rootGroup.add(sphere);
 
-    let targetX = 0;
-    let targetY = 0;
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.rotateSpeed = 0.85;
+    controls.update();
+
     let isExploded = false;
     let explodeFactor = 0;
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (!isVisible) return;
-      const rect = container.getBoundingClientRect();
-      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.8;
-      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.45;
-    };
 
     const handlePointerDown = () => {
       isExploded = !isExploded;
     };
 
-    const handlePointerLeave = () => {
-      targetX = 0;
-      targetY = 0;
-    };
-
-    container.addEventListener("pointermove", handlePointerMove, { passive: true });
     container.addEventListener("pointerdown", handlePointerDown, { passive: true });
-    container.addEventListener("pointerleave", handlePointerLeave, { passive: true });
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -232,18 +225,15 @@ export function UiUxQa3DCanvas({ className = "" }: UiUxQa3DCanvasProps) {
         sphere.position.y = 0.72 + Math.cos(t * 1.3) * 0.1;
       }
 
-      rootGroup.rotation.y += (targetX - rootGroup.rotation.y) * 0.06;
-      rootGroup.rotation.x += (targetY - rootGroup.rotation.x) * 0.06;
-
+      controls.update();
       renderer.render(scene, camera);
     };
     animate();
 
     return () => {
       cancelAnimationFrame(animId);
-      container.removeEventListener("pointermove", handlePointerMove);
+      controls.dispose();
       container.removeEventListener("pointerdown", handlePointerDown);
-      container.removeEventListener("pointerleave", handlePointerLeave);
       observer.disconnect();
       resizeObserver.disconnect();
       uiTex.dispose();
@@ -255,5 +245,11 @@ export function UiUxQa3DCanvas({ className = "" }: UiUxQa3DCanvasProps) {
     };
   }, []);
 
-  return <div ref={mountRef} className={`w-full h-full ${className}`} aria-hidden="true" />;
+  return (
+    <div
+      ref={mountRef}
+      className={`w-full h-full cursor-grab active:cursor-grabbing touch-none ${className}`}
+      aria-label="Interactive 3D UI/UX wireframe and QA testing showcase. Drag to rotate freely or tap to expand."
+    />
+  );
 }

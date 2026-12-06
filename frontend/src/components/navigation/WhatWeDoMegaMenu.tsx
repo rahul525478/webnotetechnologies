@@ -45,55 +45,60 @@ export const WhatWeDoMegaMenu = forwardRef<HTMLDivElement, WhatWeDoMegaMenuProps
         ref={ref}
         role="region"
         aria-label="What We Do Mega Menu"
-        className="w-full max-w-7xl mx-auto rounded-2xl bg-white/95 backdrop-blur-2xl border border-slate-200/90 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.08)] p-6 lg:p-8 text-slate-800"
+        className="w-full max-w-7xl mx-auto rounded-3xl bg-[#f5f7fc]/96 backdrop-blur-2xl border border-[#181520]/10 shadow-[0_24px_60px_-12px_rgba(24,21,32,0.12)] p-6 lg:p-8 text-[#181520]"
       >
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-5 mb-5 border-b border-slate-200/80 gap-2">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-5 mb-6 border-b border-[#181520]/10 gap-3">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider rounded-md bg-blue-50 text-blue-700 border border-blue-200/60">
+            <div className="flex items-center gap-2.5">
+              <span className="px-3 py-0.5 text-[10px] uppercase font-bold tracking-[0.14em] rounded-full bg-white text-[#2563eb] border border-[#181520]/10 shadow-2xs">
                 Services Directory
               </span>
-              <h3 className="text-xs uppercase tracking-widest font-semibold text-slate-500">
-                Enterprise Capabilities & Global Solutions
+              <h3 className="text-xs uppercase tracking-[0.14em] font-semibold text-[#5d606e]">
+                Enterprise Capabilities &amp; Global Solutions
               </h3>
             </div>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-sm text-[#5d606e] mt-1.5">
               Scalable digital engineering, autonomous AI workflows, and ROI-driven US market growth
             </p>
           </div>
           <Link
             href="/what-we-do"
             onClick={onItemClick}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 transition-colors group/link"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#181520] hover:bg-[#2563eb] text-xs font-bold text-white transition-all duration-200 group/link shrink-0"
           >
             <span>Explore all services</span>
             <ArrowUpRightIcon size={14} className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {SERVICES_CATALOG.map((service) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {SERVICES_CATALOG.map((service, idx) => (
             <Link
               key={service.slug}
               href={`/what-we-do/${service.slug}`}
               onClick={onItemClick}
-              className="group flex items-start gap-3.5 p-3 rounded-xl hover:bg-slate-50/90 border border-transparent hover:border-slate-200/80 transition-all duration-200"
+              className="group flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/60 hover:bg-white border border-transparent hover:border-[#2563eb]/25 hover:shadow-[0_10px_24px_-8px_rgba(37,99,235,0.12)] transition-all duration-200 hover:-translate-y-0.5"
             >
-              <div className="flex-shrink-0 mt-0.5 p-2 rounded-lg bg-slate-50 border border-slate-200/70 group-hover:border-blue-300 group-hover:bg-blue-50/50 group-hover:scale-105 transition-all duration-200">
+              <div className="flex-shrink-0 mt-0.5 p-2.5 rounded-xl bg-white border border-[#181520]/10 group-hover:border-[#2563eb]/40 group-hover:bg-blue-50/60 group-hover:scale-105 transition-all duration-200">
                 {getServiceIcon(service.slug)}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors truncate">
-                    {service.title}
-                  </span>
-                  {service.marketFocus && (
-                    <span className="px-2 py-0.5 text-xs font-medium rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/60">
-                      US Focus
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="font-display text-sm font-bold text-[#181520] group-hover:text-[#2563eb] transition-colors truncate">
+                      {service.title}
                     </span>
-                  )}
+                    {service.marketFocus && (
+                      <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 shrink-0">
+                        US Focus
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-[10px] font-mono font-bold text-[#5d606e]/70 group-hover:text-[#2563eb] shrink-0">
+                    0{idx + 1}
+                  </span>
                 </div>
-                <p className="text-xs text-slate-500 line-clamp-2 mt-0.5 leading-relaxed group-hover:text-slate-700 transition-colors">
+                <p className="text-xs text-[#5d606e] line-clamp-2 mt-1 leading-relaxed group-hover:text-[#181520]/80 transition-colors">
                   {service.shortDesc}
                 </p>
               </div>
@@ -101,7 +106,7 @@ export const WhatWeDoMegaMenu = forwardRef<HTMLDivElement, WhatWeDoMegaMenuProps
           ))}
         </div>
 
-        <div className="mt-6 pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+        <div className="mt-6 pt-4 border-t border-[#181520]/10 flex flex-col sm:flex-row items-center justify-between text-xs text-[#5d606e] gap-3">
           <div className="flex items-center gap-2">
             <span className="flex h-2 w-2 relative">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -112,9 +117,9 @@ export const WhatWeDoMegaMenu = forwardRef<HTMLDivElement, WhatWeDoMegaMenuProps
           <Link
             href="/contact"
             onClick={onItemClick}
-            className="text-blue-600 hover:text-blue-800 font-semibold"
+            className="text-[#181520] hover:text-[#2563eb] font-bold transition-colors"
           >
-            Schedule a scope consultation →
+            Schedule a scope consultation &rarr;
           </Link>
         </div>
       </div>

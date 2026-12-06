@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect } from "react";
 import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 interface MobileApp3DCanvasProps {
   className?: string;
@@ -349,17 +350,13 @@ export function MobileApp3DCanvas({ className = "" }: MobileApp3DCanvasProps) {
       streamParticles.push({ mesh: p, offset: i / streamCount });
     }
 
-    let targetX = 0;
-    let targetY = 0;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!isVisible) return;
-      const rect = container.getBoundingClientRect();
-      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.65;
-      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.35;
-    };
-
-    container.addEventListener("mousemove", handleMouseMove, { passive: true });
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.rotateSpeed = 0.85;
+    controls.update();
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -403,16 +400,14 @@ export function MobileApp3DCanvas({ className = "" }: MobileApp3DCanvasProps) {
         });
       }
 
-      rootGroup.rotation.y += (targetX - rootGroup.rotation.y) * 0.06;
-      rootGroup.rotation.x += (targetY - rootGroup.rotation.x) * 0.06;
-
+      controls.update();
       renderer.render(scene, camera);
     };
     animate();
 
     return () => {
       cancelAnimationFrame(animId);
-      container.removeEventListener("mousemove", handleMouseMove);
+      controls.dispose();
       observer.disconnect();
       resizeObserver.disconnect();
       figmaTex.dispose();
@@ -425,5 +420,11 @@ export function MobileApp3DCanvas({ className = "" }: MobileApp3DCanvasProps) {
     };
   }, []);
 
-  return <div ref={mountRef} className={`w-full h-full ${className}`} aria-hidden="true" />;
+  return (
+    <div
+      ref={mountRef}
+      className={`w-full h-full cursor-grab active:cursor-grabbing touch-none ${className}`}
+      aria-label="Interactive 3D mobile phones and Figma workflow. Drag to rotate freely."
+    />
+  );
 }

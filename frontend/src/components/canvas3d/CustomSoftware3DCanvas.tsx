@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect } from "react";
 import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 interface CustomSoftware3DCanvasProps {
   className?: string;
@@ -174,30 +175,22 @@ export function CustomSoftware3DCanvas({ className = "" }: CustomSoftware3DCanva
       particles.push({ mesh: m, offset: i / particleCount });
     }
 
-    let targetX = 0;
-    let targetY = 0;
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.rotateSpeed = 0.85;
+    controls.update();
+
     let isExploded = false;
     let explodeFactor = 0;
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (!isVisible) return;
-      const rect = container.getBoundingClientRect();
-      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.85;
-      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.45;
-    };
 
     const handlePointerDown = () => {
       isExploded = !isExploded;
     };
 
-    const handlePointerLeave = () => {
-      targetX = 0;
-      targetY = 0;
-    };
-
-    container.addEventListener("pointermove", handlePointerMove, { passive: true });
     container.addEventListener("pointerdown", handlePointerDown, { passive: true });
-    container.addEventListener("pointerleave", handlePointerLeave, { passive: true });
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -246,18 +239,15 @@ export function CustomSoftware3DCanvas({ className = "" }: CustomSoftware3DCanva
         });
       }
 
-      rootGroup.rotation.y += (targetX - rootGroup.rotation.y) * 0.06;
-      rootGroup.rotation.x += (targetY - rootGroup.rotation.x) * 0.06;
-
+      controls.update();
       renderer.render(scene, camera);
     };
     animate();
 
     return () => {
       cancelAnimationFrame(animId);
-      container.removeEventListener("pointermove", handlePointerMove);
+      controls.dispose();
       container.removeEventListener("pointerdown", handlePointerDown);
-      container.removeEventListener("pointerleave", handlePointerLeave);
       observer.disconnect();
       resizeObserver.disconnect();
       card1Tex.dispose();
@@ -269,5 +259,11 @@ export function CustomSoftware3DCanvas({ className = "" }: CustomSoftware3DCanva
     };
   }, []);
 
-  return <div ref={mountRef} className={`w-full h-full ${className}`} aria-hidden="true" />;
+  return (
+    <div
+      ref={mountRef}
+      className={`w-full h-full cursor-grab active:cursor-grabbing touch-none ${className}`}
+      aria-label="Interactive 3D multi-tenant SaaS architecture. Drag to rotate freely or tap to expand layers."
+    />
+  );
 }

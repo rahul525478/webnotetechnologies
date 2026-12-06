@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { Services3DCanvas } from "@/components/canvas3d/Services3DCanvas";
@@ -12,6 +13,7 @@ import { CloudMaintenance3DCanvas } from "@/components/canvas3d/CloudMaintenance
 import { UiUxQa3DCanvas } from "@/components/canvas3d/UiUxQa3DCanvas";
 import { CreativeMedia3DCanvas } from "@/components/canvas3d/CreativeMedia3DCanvas";
 import { SERVICES_CATALOG, COMPANY_CONTACT } from "@/data/company";
+import { SERVICE_EXTENDED_CONTENT } from "@/data/serviceExtended";
 import {
   AnimatedGridBackdrop,
   BlurTextReveal,
@@ -61,6 +63,7 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
   }
 
   const relatedServices = SERVICES_CATALOG.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const extended = SERVICE_EXTENDED_CONTENT[service.slug];
 
   return (
     <div className="noomo-canvas text-[#181520] selection:bg-blue-600/15 selection:text-blue-900">
@@ -180,6 +183,155 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
                 </div>
               </div>
 
+              {extended && (
+                <div className="space-y-14 sm:space-y-16">
+                  <div>
+                    <FadeSlideIn>
+                      <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs backdrop-blur-md">
+                        {extended.overviewEyebrow}
+                      </span>
+                      <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#181520] mt-4 mb-4 tracking-tight">
+                        {extended.overviewTitle}
+                      </h2>
+                      <p className="text-sm sm:text-base text-[#5d606e] leading-relaxed font-normal mb-8">
+                        {extended.overviewBody}
+                      </p>
+                    </FadeSlideIn>
+
+                    <NoomoReveal>
+                      <div className="rounded-3xl overflow-hidden border border-[#181520]/10 bg-white/80 shadow-sm">
+                        {service.slug === "mobile-app-development" && (
+                          <div className="px-5 sm:px-6 py-3.5 border-b border-[#181520]/10 bg-white/90 flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#2563eb]">
+                              Figma Design Workflow &rarr; Android &amp; iPhone
+                            </span>
+                            <span className="text-xs font-semibold text-[#5d606e]">
+                              Component System &bull; Native Dual Output
+                            </span>
+                          </div>
+                        )}
+                        <div className="relative w-full aspect-video bg-[#eef2fa]">
+                          <Image
+                            src={extended.showcaseImage}
+                            alt={extended.showcaseAlt}
+                            width={1600}
+                            height={900}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="px-5 sm:px-6 py-3.5 border-t border-[#181520]/10 bg-white/75 text-xs text-[#5d606e] font-medium">
+                          {extended.showcaseCaption}
+                        </div>
+                      </div>
+                    </NoomoReveal>
+                  </div>
+
+                  <div>
+                    <FadeSlideIn>
+                      <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs backdrop-blur-md">
+                        {extended.workflowEyebrow}
+                      </span>
+                      <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#181520] mt-4 mb-3 tracking-tight">
+                        {extended.workflowTitle}
+                      </h2>
+                      <p className="text-sm sm:text-base text-[#5d606e] leading-relaxed font-normal mb-8">
+                        {extended.workflowSubtitle}
+                      </p>
+                    </FadeSlideIn>
+
+                    <div className="border-t border-[#181520]/12">
+                      {extended.stages.map((stage, idx) => (
+                        <NoomoReveal key={stage.phase} delay={idx * 0.05}>
+                          <div className="noomo-row py-6 px-3 sm:px-5 rounded-xl group">
+                            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start">
+                              <div className="md:col-span-5 flex items-center space-x-3">
+                                <span className="w-8 h-8 rounded-full bg-white/90 text-[#2563eb] border border-[#181520]/12 text-xs font-mono font-bold tabular-nums flex items-center justify-center shrink-0">
+                                  {stage.phase}
+                                </span>
+                                <h3 className="font-display text-lg font-bold text-[#181520] tracking-tight group-hover:text-[#2563eb] transition-colors">
+                                  {stage.title}
+                                </h3>
+                              </div>
+                              <div className="md:col-span-7 pl-11 md:pl-0 space-y-3">
+                                <p className="text-sm text-[#5d606e] leading-relaxed font-normal">
+                                  {stage.description}
+                                </p>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {stage.highlights.map((h) => (
+                                    <span
+                                      key={h}
+                                      className="text-xs bg-white/85 text-[#181520] px-2.5 py-0.5 rounded-full border border-[#181520]/10 font-medium"
+                                    >
+                                      {h}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </NoomoReveal>
+                      ))}
+                    </div>
+                  </div>
+
+                  {extended.practicalExamples && extended.practicalExamples.length > 0 && (
+                    <div>
+                      <FadeSlideIn>
+                        <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs backdrop-blur-md">
+                          Real-World Use Cases
+                        </span>
+                        <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#181520] mt-4 mb-6 tracking-tight">
+                          {extended.practicalExamplesTitle}
+                        </h2>
+                      </FadeSlideIn>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        {extended.practicalExamples.map((ex, i) => (
+                          <NoomoReveal key={i} delay={i * 0.05} className="h-full">
+                            <SpotlightGlassCard className="p-5 h-full noomo-glass rounded-2xl">
+                              <h3 className="font-display text-base font-bold text-[#181520] mb-2">
+                                {ex.title}
+                              </h3>
+                              <p className="text-xs text-[#5d606e] leading-relaxed">
+                                {ex.detail}
+                              </p>
+                            </SpotlightGlassCard>
+                          </NoomoReveal>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <NoomoReveal className="h-full">
+                      <SpotlightGlassCard className="p-6 h-full noomo-glass rounded-2xl">
+                        <span className="text-2xs font-bold uppercase tracking-[0.12em] text-[#2563eb]">
+                          Project Management
+                        </span>
+                        <h3 className="font-display text-lg font-bold text-[#181520] mt-2 mb-2">
+                          {extended.managementTitle}
+                        </h3>
+                        <p className="text-sm text-[#5d606e] leading-relaxed">
+                          {extended.managementBody}
+                        </p>
+                      </SpotlightGlassCard>
+                    </NoomoReveal>
+                    <NoomoReveal delay={0.06} className="h-full">
+                      <SpotlightGlassCard className="p-6 h-full noomo-glass rounded-2xl">
+                        <span className="text-2xs font-bold uppercase tracking-[0.12em] text-emerald-700">
+                          Project Delivery
+                        </span>
+                        <h3 className="font-display text-lg font-bold text-[#181520] mt-2 mb-2">
+                          {extended.deliveryTitle}
+                        </h3>
+                        <p className="text-sm text-[#5d606e] leading-relaxed">
+                          {extended.deliveryBody}
+                        </p>
+                      </SpotlightGlassCard>
+                    </NoomoReveal>
+                  </div>
+                </div>
+              )}
+
               <div>
                 <FadeSlideIn>
                   <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs backdrop-blur-md">
@@ -217,20 +369,6 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
               <FadeSlideIn delay={0.1}>
                 <SpotlightGlassCard shimmerBorder hoverLift={false} className="p-6 sm:p-8 rounded-3xl noomo-glass space-y-6">
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-3">
-                      Deliverables Checklist
-                    </h3>
-                    <ul className="space-y-2.5">
-                      {service.deliverables.map((d, i) => (
-                        <li key={i} className="text-xs font-semibold text-[#181520]/85 flex items-center">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#2563eb] mr-2 shrink-0" />
-                          <span>{d}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="pt-6 border-t border-[#181520]/10">
                     <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-3">
                       Supported Sub-Services
                     </h3>

@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect } from "react";
 import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 interface CloudMaintenance3DCanvasProps {
   className?: string;
@@ -166,23 +167,13 @@ export function CloudMaintenance3DCanvas({ className = "" }: CloudMaintenance3DC
     card2Mesh.rotation.set(0.06, -0.22, 0.04);
     rootGroup.add(card2Mesh);
 
-    let targetX = 0;
-    let targetY = 0;
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (!isVisible) return;
-      const rect = container.getBoundingClientRect();
-      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.75;
-      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.4;
-    };
-
-    const handlePointerLeave = () => {
-      targetX = 0;
-      targetY = 0;
-    };
-
-    container.addEventListener("pointermove", handlePointerMove, { passive: true });
-    container.addEventListener("pointerleave", handlePointerLeave, { passive: true });
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.rotateSpeed = 0.85;
+    controls.update();
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -216,17 +207,14 @@ export function CloudMaintenance3DCanvas({ className = "" }: CloudMaintenance3DC
         card2Mesh.position.y = -0.78 + Math.cos(t * 1.05) * 0.08;
       }
 
-      rootGroup.rotation.y += (targetX - rootGroup.rotation.y) * 0.06;
-      rootGroup.rotation.x += (targetY - rootGroup.rotation.x) * 0.06;
-
+      controls.update();
       renderer.render(scene, camera);
     };
     animate();
 
     return () => {
       cancelAnimationFrame(animId);
-      container.removeEventListener("pointermove", handlePointerMove);
-      container.removeEventListener("pointerleave", handlePointerLeave);
+      controls.dispose();
       observer.disconnect();
       resizeObserver.disconnect();
       card1Tex.dispose();
@@ -238,5 +226,11 @@ export function CloudMaintenance3DCanvas({ className = "" }: CloudMaintenance3DC
     };
   }, []);
 
-  return <div ref={mountRef} className={`w-full h-full ${className}`} aria-hidden="true" />;
+  return (
+    <div
+      ref={mountRef}
+      className={`w-full h-full cursor-grab active:cursor-grabbing touch-none ${className}`}
+      aria-label="Interactive 3D cloud hosting and 24/7 maintenance showcase. Drag to rotate freely."
+    />
+  );
 }
