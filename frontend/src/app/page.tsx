@@ -12,6 +12,11 @@ import {
   SpotlightGlassCard,
 } from "@/components/motion/LightMotionPrimitives";
 import {
+  NoomoReveal,
+  NoomoParallaxFrame,
+  NoomoSectionHeader,
+} from "@/components/motion/NoomoMotion";
+import {
   COMPANY_CONTACT,
   SERVICES_CATALOG,
   ENTERPRISE_SHOWCASE_PROJECTS,
@@ -158,16 +163,16 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
               <Link
                 href="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-semibold text-white bg-[#151514] hover:bg-black shadow-lg shadow-black/10 transition-all hover:scale-[1.01]"
+                className="group w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-semibold text-white bg-[#151514] hover:bg-blue-600 shadow-lg shadow-black/10 hover:shadow-blue-500/25 transition-all duration-300 hover:scale-[1.02]"
               >
                 <span>Schedule Consultation</span>
-                <svg className="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </Link>
               <Link
                 href="/what-we-do"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-semibold text-[#151514] bg-white/85 hover:bg-white border border-white/90 shadow-sm backdrop-blur-md transition-all hover:scale-[1.01]"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-semibold text-[#151514] bg-white/90 hover:bg-white border border-slate-200/80 shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-[1.02] hover:border-blue-300"
               >
                 <span>Explore Capabilities</span>
               </Link>
@@ -228,67 +233,81 @@ export default function HomePage() {
         <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-indigo-200/30 rounded-full blur-3xl pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-blue-200/60 shadow-xs">
-                Core Capabilities
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mt-4 tracking-tight">
-                Engineered for High-Stakes Performance
-              </h2>
-            </div>
-            <Link
-              href="/what-we-do"
-              className="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800 transition-colors group"
-            >
-              <span>View All Services</span>
-              <svg className="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </Link>
-          </div>
+          <NoomoSectionHeader
+            indexLabel="01"
+            eyebrow="Core Capabilities"
+            title="Engineered for High-Stakes Performance"
+            rightSlot={
+              <Link
+                href="/what-we-do"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/90 border border-slate-200/80 text-sm font-bold text-blue-600 hover:text-blue-800 hover:border-blue-300 shadow-2xs transition-all group"
+              >
+                <span>View All Services</span>
+                <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </Link>
+            }
+          />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredServices.map((service, idx) => (
-              <FadeSlideIn key={service.slug} delay={(idx % 3) * 0.05} className="h-full">
-                <SpotlightGlassCard className="group h-full p-8">
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <span className="text-xs font-bold text-blue-700 bg-blue-50/90 px-3 py-1 rounded-full border border-blue-200/70 shadow-2xs">
-                        {service.category}
-                      </span>
-                      <span className="text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all">
-                        &rarr;
-                      </span>
-                    </div>
-                    <h3 className="text-xl font-extrabold text-slate-900 mb-3 tracking-tight group-hover:text-blue-600 transition-colors">
-                      {service.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 mb-6 leading-relaxed font-normal">
-                      {service.shortDesc}
-                    </p>
-                    <div className="space-y-2 mb-6">
-                      {service.deliverables.slice(0, 3).map((d, i) => (
-                        <div key={i} className="flex items-center text-xs text-slate-700 font-medium">
-                          <svg className="w-3.5 h-3.5 mr-2 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                          </svg>
-                          <span>{d}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <Link
-                    href={`/what-we-do/${service.slug}`}
-                    className="pt-4 border-t border-slate-200/70 text-xs font-bold text-blue-600 group-hover:text-blue-700 flex items-center justify-between transition-colors"
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {featuredServices.map((service, idx) => {
+              const isLead = idx === 0;
+              return (
+                <NoomoReveal
+                  key={service.slug}
+                  delay={(idx % 3) * 0.06}
+                  className={`h-full ${isLead ? "md:col-span-2" : ""}`}
+                >
+                  <SpotlightGlassCard
+                    shimmerBorder={isLead}
+                    className={`group h-full p-6 sm:p-8 ${
+                      isLead
+                        ? "bg-gradient-to-br from-white/95 via-blue-50/45 to-indigo-50/45"
+                        : ""
+                    }`}
                   >
-                    <span>Explore Service Blueprint</span>
-                    <span>&rarr;</span>
-                  </Link>
-                </SpotlightGlassCard>
-              </FadeSlideIn>
-            ))}
+                    <div className={isLead ? "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" : ""}>
+                      <div className={isLead ? "lg:col-span-7" : ""}>
+                        <div className="flex items-center justify-between mb-5">
+                          <span className="text-xs font-bold text-blue-700 bg-blue-50/90 px-3 py-1 rounded-full border border-blue-200/70 shadow-2xs">
+                            {service.category}
+                          </span>
+                          <span className="text-2xs font-mono font-bold text-slate-400">
+                            0{idx + 1}
+                          </span>
+                        </div>
+                        <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3 tracking-tight group-hover:text-blue-600 transition-colors">
+                          {service.title}
+                        </h3>
+                        <p className="text-sm text-slate-600 mb-6 leading-relaxed font-normal">
+                          {service.shortDesc}
+                        </p>
+                      </div>
+
+                      <div className={isLead ? "lg:col-span-5 bg-white/85 rounded-2xl p-5 border border-slate-200/80 space-y-2.5" : "space-y-2 mb-6"}>
+                        {service.deliverables.slice(0, 3).map((d, i) => (
+                          <div key={i} className="flex items-center text-xs text-slate-700 font-medium">
+                            <svg className="w-3.5 h-3.5 mr-2 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>{d}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <Link
+                      href={`/what-we-do/${service.slug}`}
+                      className="pt-4 mt-4 border-t border-slate-200/70 text-xs font-bold text-blue-600 group-hover:text-blue-700 flex items-center justify-between transition-colors"
+                    >
+                      <span>Explore Service Blueprint</span>
+                      <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                    </Link>
+                  </SpotlightGlassCard>
+                </NoomoReveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -309,7 +328,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6 flex items-center justify-center relative">
+            <NoomoParallaxFrame speed={3} className="lg:col-span-6 flex items-center justify-center relative">
               <div className="relative w-full max-w-[460px] sm:max-w-[500px] lg:max-w-none flex flex-col items-center">
                 <div className="relative w-full">
                   <Image
@@ -323,15 +342,15 @@ export default function HomePage() {
                   <div className="w-3/4 h-6 bg-blue-950/15 rounded-full blur-xl mx-auto -mt-3 pointer-events-none" />
                 </div>
               </div>
-            </div>
+            </NoomoParallaxFrame>
 
-            <div className="lg:col-span-6 flex items-center justify-center relative">
+            <NoomoReveal delay={0.1} className="lg:col-span-6 flex items-center justify-center relative">
               <div className="relative flex w-full items-center justify-center">
                 <React.Suspense fallback={<div className="h-[350px] w-full" />}>
                   <IconCloud iconSlugs={techSlugs} />
                 </React.Suspense>
               </div>
-            </div>
+            </NoomoReveal>
           </div>
         </div>
       </section>
@@ -374,32 +393,27 @@ export default function HomePage() {
 
       <section className="py-24 relative overflow-hidden gradient-mesh-cyan border-t border-slate-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div className="max-w-3xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-blue-200/60 shadow-xs">
-                Selected Work
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mt-4 tracking-tight">
-                Digital Solutions That Deliver Enterprise Value
-              </h2>
-              <p className="text-slate-600 mt-4 leading-relaxed font-normal text-base sm:text-lg">
-                Explore our proven track record of delivering enterprise-grade web and mobile applications that drive measurable business growth and digital transformation for global industry leaders.
-              </p>
-            </div>
-            <Link
-              href="/contact"
-              className="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800 transition-colors group shrink-0"
-            >
-              <span>Consult on Custom Solutions</span>
-              <svg className="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </Link>
-          </div>
+          <NoomoSectionHeader
+            indexLabel="03"
+            eyebrow="Selected Work"
+            title="Digital Solutions That Deliver Enterprise Value"
+            description="Explore our proven track record of delivering enterprise-grade web and mobile applications that drive measurable business growth and digital transformation for global industry leaders."
+            rightSlot={
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/90 border border-slate-200/80 text-sm font-bold text-blue-600 hover:text-blue-800 hover:border-blue-300 shadow-2xs transition-all group shrink-0"
+              >
+                <span>Consult on Custom Solutions</span>
+                <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </Link>
+            }
+          />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {ENTERPRISE_SHOWCASE_PROJECTS.map((project, idx) => (
-              <FadeSlideIn key={project.id} delay={(idx % 3) * 0.05} className="h-full">
+              <NoomoReveal key={project.id} delay={(idx % 3) * 0.06} className="h-full">
                 <SpotlightGlassCard className="group h-full overflow-hidden">
                   <div>
                     {/* Project Image */}
@@ -457,7 +471,7 @@ export default function HomePage() {
                     </Link>
                   </div>
                 </SpotlightGlassCard>
-              </FadeSlideIn>
+              </NoomoReveal>
             ))}
           </div>
         </div>
@@ -589,18 +603,18 @@ export default function HomePage() {
 
               <Link
                 href="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-white bg-[#151514] hover:bg-black shadow-lg shadow-black/15 transition-all hover:scale-[1.01]"
+                className="group w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-bold text-white bg-[#151514] hover:bg-blue-600 shadow-lg shadow-black/15 hover:shadow-blue-500/25 transition-all duration-300 hover:scale-[1.02]"
               >
                 <span>Initiate Technical Consultation</span>
-                <svg className="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </Link>
             </div>
 
-            <div className="h-[460px] rounded-3xl glass-surface p-3 shadow-xl relative overflow-hidden flex items-center justify-center">
+            <NoomoParallaxFrame speed={3} className="h-[280px] sm:h-[380px] lg:h-[460px] rounded-3xl glass-surface p-3 shadow-xl relative overflow-hidden flex items-center justify-center">
               <GlobalGlobe3DCanvas className="w-full h-full" />
-            </div>
+            </NoomoParallaxFrame>
           </div>
         </div>
       </section>

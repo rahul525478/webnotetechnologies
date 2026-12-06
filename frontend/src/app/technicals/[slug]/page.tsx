@@ -12,6 +12,7 @@ import {
   ScrollProgressBar,
   SpotlightGlassCard,
 } from "@/components/motion/LightMotionPrimitives";
+import { NoomoParallaxFrame } from "@/components/motion/NoomoMotion";
 
 interface TechPageProps {
   params: Promise<{ slug: string }>;
@@ -89,13 +90,13 @@ export default async function TechnicalDetailPage({ params }: TechPageProps) {
                 <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
                   <Link
                     href="/contact"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#151514] text-white font-bold text-sm hover:bg-black shadow-md transition-all hover:scale-[1.01]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#151514] text-white font-bold text-sm hover:bg-blue-600 shadow-md transition-all duration-300 hover:scale-[1.02]"
                   >
                     Schedule Engineering Discovery
                   </Link>
                   <Link
                     href="/technicals"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white/90 border border-slate-200/90 text-slate-700 font-bold text-sm hover:bg-white shadow-xs backdrop-blur-sm transition-all hover:scale-[1.01]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/95 border border-slate-200/90 text-slate-700 font-bold text-sm hover:bg-white hover:border-blue-300 shadow-xs backdrop-blur-sm transition-all duration-300 hover:scale-[1.02]"
                   >
                     All Technologies
                   </Link>
@@ -103,11 +104,11 @@ export default async function TechnicalDetailPage({ params }: TechPageProps) {
               </FadeSlideIn>
             </div>
 
-            <FadeSlideIn trigger="mount" delay={0.12}>
+            <NoomoParallaxFrame speed={3}>
               <div className="h-[280px] sm:h-[360px] lg:h-[420px] rounded-3xl glass-surface p-3 shadow-xl relative overflow-hidden flex items-center justify-center">
                 <Technicals3DCanvas className="w-full h-full" />
               </div>
-            </FadeSlideIn>
+            </NoomoParallaxFrame>
           </div>
         </div>
       </section>

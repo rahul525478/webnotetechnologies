@@ -208,14 +208,14 @@ export function Navbar() {
                 )}
               </Link>
 
-              <div className="ml-2 pl-2 border-l border-slate-200">
+              <div className="ml-2 pl-3 border-l border-slate-200/80">
                 <Link
                   href="/contact"
-                  className="group relative inline-flex items-center gap-2 px-4 py-2 rounded-xl font-medium text-sm text-white bg-blue-600 hover:bg-blue-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  className="group relative inline-flex items-center gap-2 px-5 py-2 rounded-full font-semibold text-sm text-white bg-[#151514] hover:bg-blue-600 shadow-xs transition-all duration-300 hover:shadow-md hover:shadow-blue-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 >
                   <PhoneCallIcon size={14} className="relative z-10" />
                   <span className="relative z-10">Contact</span>
-                  <ArrowUpRightIcon size={12} className="relative z-10 opacity-80 group-hover:opacity-100 transition-opacity" />
+                  <ArrowUpRightIcon size={12} className="relative z-10 opacity-80 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </Link>
               </div>
             </nav>

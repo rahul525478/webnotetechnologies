@@ -11,6 +11,10 @@ import {
   FadeSlideIn,
   SpotlightGlassCard,
 } from "@/components/motion/LightMotionPrimitives";
+import {
+  NoomoParallaxFrame,
+  NoomoSectionHeader,
+} from "@/components/motion/NoomoMotion";
 
 export const metadata: Metadata = {
   title: "Technicals & Engineering Architecture | WebNote Technologies",
@@ -46,13 +50,13 @@ export default function TechnicalsPage() {
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                   <Link
                     href="/contact"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#151514] text-white font-bold text-sm hover:bg-black shadow-md transition-all hover:scale-[1.01]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#151514] text-white font-bold text-sm hover:bg-blue-600 shadow-md transition-all duration-300 hover:scale-[1.02]"
                   >
                     Consult an Architect
                   </Link>
                   <a
                     href="#tech-grid"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white/90 border border-slate-200/90 text-slate-700 font-bold text-sm hover:bg-white shadow-xs backdrop-blur-sm transition-all hover:scale-[1.01]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/95 border border-slate-200/90 text-slate-700 font-bold text-sm hover:bg-white hover:border-blue-300 shadow-xs backdrop-blur-sm transition-all duration-300 hover:scale-[1.02]"
                   >
                     Explore Technologies
                   </a>
@@ -60,11 +64,11 @@ export default function TechnicalsPage() {
               </FadeSlideIn>
             </div>
 
-            <FadeSlideIn trigger="mount" delay={0.12}>
+            <NoomoParallaxFrame speed={3}>
               <div className="h-[280px] sm:h-[360px] lg:h-[420px] rounded-3xl glass-surface p-3 shadow-xl relative overflow-hidden flex items-center justify-center">
                 <Technicals3DCanvas className="w-full h-full" />
               </div>
-            </FadeSlideIn>
+            </NoomoParallaxFrame>
           </div>
         </div>
       </section>
@@ -73,17 +77,12 @@ export default function TechnicalsPage() {
         <div className="absolute top-1/4 -right-32 w-[420px] sm:w-[500px] h-[420px] sm:h-[500px] bg-blue-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
         <div className="absolute bottom-1/4 -left-32 w-[420px] sm:w-[500px] h-[420px] sm:h-[500px] bg-indigo-300/25 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <FadeSlideIn className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-white/90 px-3.5 py-1.5 rounded-full border border-blue-200/70 shadow-xs backdrop-blur-md">
-              Technology Directory
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mt-4 tracking-tight">
-              Global Engineering Stack Directory
-            </h2>
-            <p className="text-slate-600 mt-4 leading-relaxed font-normal text-base sm:text-lg">
-              Explore our organized technology directory across Frontend, Backend, and Database categories. Select a category on the left to inspect industry-standard frameworks, runtimes, and persistence engines.
-            </p>
-          </FadeSlideIn>
+          <NoomoSectionHeader
+            indexLabel="01"
+            eyebrow="Technology Directory"
+            title="Global Engineering Stack Directory"
+            description="Explore our organized technology directory across Frontend, Backend, and Database categories. Select a category on the left to inspect industry-standard frameworks, runtimes, and persistence engines."
+          />
 
           <FadeSlideIn delay={0.08}>
             <TechnologyDirectorySection />

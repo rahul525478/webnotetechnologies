@@ -11,6 +11,10 @@ import {
   SpotlightGlassCard,
   LightAccordion,
 } from "@/components/motion/LightMotionPrimitives";
+import {
+  NoomoParallaxFrame,
+  NoomoReveal,
+} from "@/components/motion/NoomoMotion";
 
 export const metadata: Metadata = {
   title: "Website Development Services | WebNote Technologies",
@@ -239,13 +243,13 @@ export default function WebDevelopmentServicePage() {
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                   <Link
                     href="/contact"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-xl bg-[#151514] text-white font-bold text-sm sm:text-base hover:bg-black shadow-lg shadow-black/10 transition-all hover:scale-[1.01]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-full bg-[#151514] text-white font-bold text-sm sm:text-base hover:bg-blue-600 shadow-lg shadow-black/10 transition-all duration-300 hover:scale-[1.02]"
                   >
                     Schedule Engineering Discovery
                   </Link>
                   <a
                     href="#why-choose-us"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-xl bg-white/90 border border-slate-200/90 text-slate-800 font-bold text-sm sm:text-base hover:bg-white shadow-xs backdrop-blur-sm transition-all hover:scale-[1.01]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-full bg-white/95 border border-slate-200/90 text-slate-800 font-bold text-sm sm:text-base hover:bg-white hover:border-blue-300 shadow-xs backdrop-blur-sm transition-all duration-300 hover:scale-[1.02]"
                   >
                     Why Choose Us
                   </a>
@@ -253,7 +257,7 @@ export default function WebDevelopmentServicePage() {
               </FadeSlideIn>
             </div>
 
-            <FadeSlideIn trigger="mount" delay={0.14} className="lg:col-span-6 flex items-center justify-center relative">
+            <NoomoParallaxFrame speed={3} className="lg:col-span-6 flex items-center justify-center relative">
               <div className="relative w-full max-w-[660px] lg:max-w-none">
                 <div className="absolute -inset-4 bg-gradient-to-tr from-blue-500/20 via-indigo-500/15 to-cyan-400/15 rounded-3xl blur-2xl pointer-events-none" />
                 <Image
@@ -266,7 +270,7 @@ export default function WebDevelopmentServicePage() {
                 />
                 <div className="w-4/5 h-8 bg-blue-950/15 rounded-full blur-xl mx-auto -mt-3 pointer-events-none" />
               </div>
-            </FadeSlideIn>
+            </NoomoParallaxFrame>
           </div>
         </div>
       </section>
@@ -335,7 +339,7 @@ export default function WebDevelopmentServicePage() {
 
           <div className="max-w-4xl mx-auto relative pl-6 sm:pl-12 before:absolute before:left-3 sm:before:left-6 before:top-6 before:bottom-6 before:w-0.5 before:bg-gradient-to-b before:from-blue-600 before:via-indigo-500 before:to-cyan-500 space-y-8 sm:space-y-10">
             {WORKFLOW_STEPS.map((step, idx) => (
-              <FadeSlideIn key={idx} delay={idx * 0.05} className="relative group">
+              <NoomoReveal key={idx} delay={idx * 0.05} className="relative group">
                 <div className="absolute -left-6 sm:-left-12 top-6 -translate-x-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white border-2 border-blue-600 flex items-center justify-center font-black text-xs sm:text-sm text-blue-700 shadow-md group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 z-10">
                   {idx + 1}
                 </div>
@@ -374,7 +378,7 @@ export default function WebDevelopmentServicePage() {
                     ))}
                   </div>
                 </SpotlightGlassCard>
-              </FadeSlideIn>
+              </NoomoReveal>
             ))}
           </div>
         </div>

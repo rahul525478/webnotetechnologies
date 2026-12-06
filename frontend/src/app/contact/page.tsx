@@ -10,6 +10,7 @@ import {
   FadeSlideIn,
   SpotlightGlassCard,
 } from "@/components/motion/LightMotionPrimitives";
+import { NoomoParallaxFrame } from "@/components/motion/NoomoMotion";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -136,11 +137,11 @@ export default function ContactPage() {
               </FadeSlideIn>
             </div>
 
-            <FadeSlideIn trigger="mount" delay={0.12}>
+            <NoomoParallaxFrame speed={3}>
               <div className="h-[280px] sm:h-[380px] lg:h-[460px] rounded-3xl glass-surface p-3 shadow-xl relative overflow-hidden flex items-center justify-center">
                 <GlobalGlobe3DCanvas className="w-full h-full" />
               </div>
-            </FadeSlideIn>
+            </NoomoParallaxFrame>
           </div>
         </div>
       </section>

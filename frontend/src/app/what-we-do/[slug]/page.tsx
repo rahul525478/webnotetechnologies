@@ -11,6 +11,10 @@ import {
   ScrollProgressBar,
   SpotlightGlassCard,
 } from "@/components/motion/LightMotionPrimitives";
+import {
+  NoomoParallaxFrame,
+  NoomoReveal,
+} from "@/components/motion/NoomoMotion";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -83,13 +87,13 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
                   <Link
                     href="/contact"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#151514] text-white font-bold text-sm hover:bg-black shadow-md transition-all hover:scale-[1.01]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#151514] text-white font-bold text-sm hover:bg-blue-600 shadow-md transition-all duration-300 hover:scale-[1.02]"
                   >
                     Schedule Engineering Discovery
                   </Link>
                   <Link
                     href="/what-we-do"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white/90 border border-slate-200/90 text-slate-700 font-bold text-sm hover:bg-white shadow-xs backdrop-blur-sm transition-all hover:scale-[1.01]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/95 border border-slate-200/90 text-slate-700 font-bold text-sm hover:bg-white hover:border-blue-300 shadow-xs backdrop-blur-sm transition-all duration-300 hover:scale-[1.02]"
                   >
                     All Services
                   </Link>
@@ -97,11 +101,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               </FadeSlideIn>
             </div>
 
-            <FadeSlideIn trigger="mount" delay={0.12}>
+            <NoomoParallaxFrame speed={3}>
               <div className="h-[280px] sm:h-[360px] lg:h-[420px] rounded-3xl glass-surface p-3 shadow-xl relative overflow-hidden flex items-center justify-center">
                 <Services3DCanvas className="w-full h-full" />
               </div>
-            </FadeSlideIn>
+            </NoomoParallaxFrame>
           </div>
         </div>
       </section>
@@ -123,7 +127,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 </FadeSlideIn>
                 <div className="space-y-4">
                   {service.process.map((step, idx) => (
-                    <FadeSlideIn key={idx} delay={idx * 0.06}>
+                    <NoomoReveal key={idx} delay={idx * 0.06}>
                       <SpotlightGlassCard className="p-5 sm:p-6">
                         <div className="flex items-center space-x-3 mb-2">
                           <span className="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 border border-blue-200/80 text-xs font-extrabold tabular-nums flex items-center justify-center shadow-2xs shrink-0">
@@ -137,7 +141,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                           {step.desc}
                         </p>
                       </SpotlightGlassCard>
-                    </FadeSlideIn>
+                    </NoomoReveal>
                   ))}
                 </div>
               </div>
@@ -153,7 +157,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 </FadeSlideIn>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {service.benefits.map((b, i) => (
-                    <FadeSlideIn key={i} delay={(i % 2) * 0.06} className="h-full">
+                    <NoomoReveal key={i} delay={(i % 2) * 0.06} className="h-full">
                       <SpotlightGlassCard className="p-5 h-full">
                         <div className="flex items-start space-x-3">
                           <svg
@@ -169,7 +173,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                           </span>
                         </div>
                       </SpotlightGlassCard>
-                    </FadeSlideIn>
+                    </NoomoReveal>
                   ))}
                 </div>
               </div>

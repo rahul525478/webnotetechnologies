@@ -4,6 +4,7 @@ import "devicon/devicon.min.css";
 import "./globals.css";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/navigation/Footer";
+import { NoomoPageTransition } from "@/components/motion/NoomoMotion";
 import { COMPANY_CONTACT } from "@/data/company";
 
 const geistSans = Geist({
@@ -88,7 +89,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col text-slate-900 selection:bg-blue-600/15 selection:text-blue-900 antialiased overflow-x-hidden w-full max-w-full">
         <Navbar />
         <main className="flex-1 pt-18 sm:pt-20 overflow-x-hidden w-full max-w-full">
-          {children}
+          <NoomoPageTransition>{children}</NoomoPageTransition>
         </main>
         <Footer />
       </body>
