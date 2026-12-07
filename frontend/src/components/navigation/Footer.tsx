@@ -99,7 +99,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/what-we-do/digital-marketing" className="hover:text-blue-600 transition-colors">
-                  Digital Marketing (US & Global)
+                  Digital Marketing (Global)
                 </Link>
               </li>
               <li>
@@ -192,11 +192,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/career" className="hover:text-blue-600 transition-colors flex items-center gap-1.5">
-                  <span>Careers</span>
-                  <span className="px-2 py-0.5 text-xs font-bold rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/60 shadow-2xs">
-                    We&apos;re Hiring
-                  </span>
+                <Link href="/career" className="hover:text-blue-600 transition-colors">
+                  Careers
                 </Link>
               </li>
               <li>

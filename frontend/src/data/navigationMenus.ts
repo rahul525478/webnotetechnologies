@@ -140,7 +140,7 @@ export const TECHNOLOGIES_MENU_CONFIG: MegaMenuConfig = {
         { label: "Next.js", href: "/technicals/next-js", devicon: "devicon-nextjs-plain" },
         { label: "Vue.js", href: "/technicals/vue-js", devicon: "devicon-vuejs-plain colored" },
         { label: "TypeScript", href: "/technicals/typescript", devicon: "devicon-typescript-plain colored" },
-        { label: "Sass / SCSS", href: "/technicals/sass", devicon: "devicon-sass-original colored" },
+        { label: "Bootstrap", href: "/technicals/bootstrap", devicon: "devicon-bootstrap-plain colored" },
         { label: "Tailwind CSS", href: "/technicals/tailwind-css", devicon: "devicon-tailwindcss-original colored" },
       ],
     },

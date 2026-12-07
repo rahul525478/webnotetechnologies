@@ -1692,6 +1692,57 @@ export const EXPANDED_TECH_SPECS: ExpandedTechSpec[] = [
     marqueeRow1: WEB_MARQUEE_1,
   },
   {
+    slug: "bootstrap",
+    name: "Bootstrap",
+    category: "Frontend Development",
+    tagline: "Battle-Tested 12-Column Responsive Grid & Accessible UI Component Framework",
+    heroSummary:
+      "Bootstrap 5 provides a mobile-first 12-column grid, modular utility API, and accessible UI components—ideal for rapid enterprise admin portals, internal dashboards, and standardized web platforms.",
+    devicon: "devicon-bootstrap-plain colored",
+    themeSlug: "mobile-app-development",
+    showcaseImage: "/images/services/ui-ux-design-qa.jpg",
+    showcaseAlt: "Bootstrap 5 Responsive Grid and Modular UI Component System",
+    showcaseCaption: "Mobile-first 12-column grid, customized theme variables, and zero-jQuery Bootstrap 5.",
+    understandingBody:
+      "Bootstrap is the world's most widely adopted responsive CSS framework. Modern Bootstrap 5 removes jQuery dependencies, introduces CSS custom properties, and gives engineering teams a predictable grid and component foundation.",
+    whyWeUseBody:
+      "We customize Bootstrap 5 via modular SCSS theme overrides—importing only the exact grid, utilities, and interactive components needed so your site looks bespoke while keeping CSS payloads lean.",
+    whyWeUsePoints: [
+      "Zero-jQuery Bootstrap 5 native JavaScript & accessible ARIA components",
+      "Custom SCSS variable theming so interfaces never look generic",
+      "Tree-shaken component imports keeping production CSS compact",
+      "Rock-solid 12-column responsive grid from 320px mobile to 4K",
+    ],
+    stages: [
+      { phase: "01", title: "Theme & Variable Overrides", description: "Mapping brand colors, typography, and spacing into custom Bootstrap SCSS maps.", highlights: ["Theme Maps", "CSS Vars", "Brand UI"] },
+      { phase: "02", title: "Responsive Grid & Components", description: "Building mobile-first layouts with modals, tabs, offcanvas drawers, and forms.", highlights: ["12-Col Grid", "Offcanvas", "Forms"] },
+      { phase: "03", title: "Tree-Shaking & Optimization", description: "Importing only required Bootstrap modules and purging unused styles.", highlights: ["Modular CSS", "Zero jQuery", "Fast Load"] },
+      { phase: "04", title: "Cross-Device Accessibility QA", description: "Verifying keyboard navigation, focus rings, and zero overflow across viewports.", highlights: ["WCAG 2.1", "Mobile QA", "Cross-Browser"] },
+    ],
+    managementBody: "Standardized Bootstrap grid conventions accelerate onboarding and keep multi-developer UI consistent.",
+    deliveryBody: "Customized Bootstrap 5 theme setup, lean compiled CSS, and documented UI patterns.",
+    benefits: [
+      "Rapid UI delivery for admin dashboards and enterprise portals",
+      "Consistent cross-browser layout behavior across devices",
+      "Built-in accessible interactive components (modals, accordions, tooltips)",
+      "Easy long-term maintenance by any frontend team",
+    ],
+    expectedResults: [
+      "Custom-themed Bootstrap 5 web interface",
+      "Lean, tree-shaken production stylesheet",
+      "Responsive 320px-to-4K layout verification",
+      "Reusable component & utility documentation",
+    ],
+    marqueeRow1: [
+      { name: "Bootstrap", icon: "devicon-bootstrap-plain colored" },
+      { name: "HTML5", icon: "devicon-html5-plain colored" },
+      { name: "CSS3", icon: "devicon-css3-plain colored" },
+      { name: "TypeScript", icon: "devicon-typescript-plain colored" },
+      { name: "React", icon: "devicon-react-original colored" },
+      { name: "Next.js", icon: "devicon-nextjs-plain" },
+    ],
+  },
+  {
     slug: "tailwind-css",
     name: "Tailwind CSS",
     category: "Frontend Development",
@@ -2251,7 +2302,7 @@ export const EXPANDED_TECH_SPECS: ExpandedTechSpec[] = [
     whyWeUsePoints: [
       "100% in-house senior talent—zero third-party subcontracting",
       "Flexible monthly dedicated or project-pod engagement models",
-      "Overlapping US, UK, EU, and IST timezone collaboration",
+      "Overlapping North America, UK, EU, and IST timezone collaboration",
       "Clean TypeScript/Python/Swift/Kotlin code standards & PR reviews",
     ],
     stages: [

@@ -116,7 +116,7 @@ export default function PrivacyPolicyPage() {
                       <div className="mt-4 p-5 sm:p-6 rounded-2xl bg-slate-50/90 border border-slate-200/80 text-sm space-y-1.5 shadow-2xs">
                         <div className="font-bold text-slate-900">WebNote Technologies Private Limited</div>
                         <div>Email: <a href={`mailto:${COMPANY_CONTACT.email}`} className="text-blue-700 font-semibold hover:underline break-all">{COMPANY_CONTACT.email}</a></div>
-                        <div>US Phone: {COMPANY_CONTACT.usPhoneDisplay} | IN Phone: {COMPANY_CONTACT.indiaPhone1Display}</div>
+                        <div>International Phone: {COMPANY_CONTACT.usPhoneDisplay} | IN Phone: {COMPANY_CONTACT.indiaPhone1Display}</div>
                         <div>Office: {COMPANY_CONTACT.address.full}</div>
                       </div>
                     </section>

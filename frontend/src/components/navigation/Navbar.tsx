@@ -214,16 +214,13 @@ export function Navbar() {
 
               <Link
                 href="/career"
-                className={`noomo-underline-link px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 flex items-center gap-1.5 ${
+                className={`noomo-underline-link px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
                   pathname.startsWith("/career")
                     ? "text-[#181520] font-semibold bg-white/80 shadow-2xs"
                     : "text-[#181520]/75 hover:text-[#2563eb]"
                 }`}
               >
                 <span>Career</span>
-                <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-50/90 text-emerald-700 border border-emerald-200/70">
-                  Hiring
-                </span>
               </Link>
 
               <div className="ml-2 pl-3 border-l border-[#181520]/10">

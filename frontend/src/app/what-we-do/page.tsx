@@ -18,7 +18,7 @@ import { WhatWeDoCatalogClient } from "@/components/sections/WhatWeDoCatalogClie
 export const metadata: Metadata = {
   title: "What We Do | Enterprise Services & Solutions | WebNote Technologies",
   description:
-    "Comprehensive digital engineering, web development, mobile apps, AI automation, SEO, and US digital marketing solutions.",
+    "Comprehensive digital engineering, web development, mobile apps, AI automation, SEO, and digital marketing solutions.",
 };
 
 export default function WhatWeDoPage() {
@@ -44,7 +44,7 @@ export default function WhatWeDoPage() {
 
               <FadeSlideIn trigger="mount" delay={0.18}>
                 <p className="text-base sm:text-lg text-[#5d606e] leading-relaxed mb-8 font-normal">
-                  From scalable cloud architectures and mission-critical web applications to automated AI agent workflows and high-conversion US digital marketing campaigns, we engineer software that drives real enterprise revenue.
+                  From scalable cloud architectures and mission-critical web applications to automated AI agent workflows and high-conversion digital marketing campaigns, we engineer software that drives real enterprise revenue.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                   <Link

@@ -244,16 +244,13 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           <Link
             href="/career"
             onClick={onClose}
-            className={`flex items-center justify-between min-h-[46px] px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
+            className={`flex items-center min-h-[46px] px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
               pathname.startsWith("/career")
                 ? "bg-blue-50 text-blue-600 font-bold"
                 : "text-slate-800 hover:bg-slate-50"
             }`}
           >
             <span>Career</span>
-            <span className="px-2 py-0.5 text-xs font-semibold rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/60">
-              Hiring
-            </span>
           </Link>
 
           <Link
@@ -279,7 +276,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               className="flex items-center text-sm font-semibold text-slate-900 hover:text-blue-600 transition-colors py-1"
             >
               <PhoneCallIcon className="w-4 h-4 mr-2 text-blue-600 shrink-0" />
-              <span>US: {COMPANY_CONTACT.usPhoneDisplay}</span>
+              <span>International: {COMPANY_CONTACT.usPhoneDisplay}</span>
             </a>
             <div className="flex flex-col space-y-1.5 pl-6 text-xs text-slate-600">
               <a href={`tel:${COMPANY_CONTACT.indiaPhone1}`} className="hover:text-blue-600">

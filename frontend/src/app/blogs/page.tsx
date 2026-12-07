@@ -13,7 +13,7 @@ import { BlogsCatalogClient } from "@/components/sections/BlogsCatalogClient";
 export const metadata: Metadata = {
   title: "Blogs & Technical Insights | WebNote Technologies",
   description:
-    "Engineering insights, AI architecture breakdowns, Next.js performance deep dives, and US digital marketing strategies from WebNote Technologies.",
+    "Engineering insights, AI architecture breakdowns, Next.js performance deep dives, and digital marketing strategies from WebNote Technologies.",
 };
 
 export default function BlogsPage() {

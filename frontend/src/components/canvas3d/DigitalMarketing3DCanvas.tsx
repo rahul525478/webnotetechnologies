@@ -134,7 +134,7 @@ export function DigitalMarketing3DCanvas({ className = "" }: DigitalMarketing3DC
     const card1Tex = createMarketingCardTexture(
       "GOOGLE & META ADS",
       "Full-Funnel ROI",
-      "Programmatic US & Global Scaling",
+      "Programmatic & Global Scaling",
       "#2563eb"
     );
     const card1Mesh = new THREE.Mesh(

@@ -121,7 +121,7 @@ export const SERVICE_EXTENDED_CONTENT: Record<string, ServiceExtendedContent> = 
         highlights: ["Multi-Touch Attribution", "Live ROI Dashboards", "Weekly Optimization"],
       },
     ],
-    managementTitle: "Dedicated US & Global Campaign Pods",
+    managementTitle: "Dedicated Global Campaign Pods",
     managementBody:
       "Your account is managed by senior performance strategists, copywriters, and CRO engineers aligned to your sales team's pipeline targets.",
     deliveryTitle: "Predictable Pipeline & Full Transparency",
@@ -147,7 +147,7 @@ export const SERVICE_EXTENDED_CONTENT: Record<string, ServiceExtendedContent> = 
         phase: "01",
         title: "Keyword Research & Audience Intent Mapping",
         description:
-          "We uncover high-converting commercial keywords, semantic topic clusters, and local US market opportunities mapped to every stage of the buyer journey.",
+          "We uncover high-converting commercial keywords, semantic topic clusters, and local market opportunities mapped to every stage of the buyer journey.",
         highlights: ["Commercial Intent Clusters", "Competitor Gap Analysis", "AEO Question Mapping"],
       },
       {

@@ -87,7 +87,7 @@ export default function ContactPage() {
                           href={`tel:${COMPANY_CONTACT.usPhone}`}
                           className="text-sm sm:text-base font-bold text-[#181520] hover:text-[#2563eb] block transition-colors mt-0.5"
                         >
-                          US: {COMPANY_CONTACT.usPhoneDisplay}
+                          International: {COMPANY_CONTACT.usPhoneDisplay}
                         </a>
                         <div className="text-xs text-[#5d606e] mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
                           <a href={`tel:${COMPANY_CONTACT.indiaPhone1}`} className="hover:text-[#2563eb] transition-colors">
