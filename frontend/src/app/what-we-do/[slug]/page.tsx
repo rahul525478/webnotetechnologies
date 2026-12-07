@@ -12,15 +12,16 @@ import { CustomSoftware3DCanvas } from "@/components/canvas3d/CustomSoftware3DCa
 import { CloudMaintenance3DCanvas } from "@/components/canvas3d/CloudMaintenance3DCanvas";
 import { UiUxQa3DCanvas } from "@/components/canvas3d/UiUxQa3DCanvas";
 import { CreativeMedia3DCanvas } from "@/components/canvas3d/CreativeMedia3DCanvas";
-import { SERVICES_CATALOG, COMPANY_CONTACT } from "@/data/company";
+import { SERVICES_CATALOG } from "@/data/company";
 import { SERVICE_EXTENDED_CONTENT } from "@/data/serviceExtended";
 import {
-  AnimatedGridBackdrop,
   BlurTextReveal,
   FadeSlideIn,
   ScrollProgressBar,
   SpotlightGlassCard,
 } from "@/components/motion/LightMotionPrimitives";
+import { ServiceGradientBackdrop } from "@/components/motion/ServiceGradientBackdrop";
+import { getServiceGradientTheme } from "@/data/serviceThemes";
 import {
   NoomoParallaxFrame,
   NoomoReveal,
@@ -64,26 +65,27 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
 
   const relatedServices = SERVICES_CATALOG.filter((s) => s.slug !== service.slug).slice(0, 3);
   const extended = SERVICE_EXTENDED_CONTENT[service.slug];
+  const theme = getServiceGradientTheme(service.slug);
 
   return (
-    <div className="noomo-canvas text-[#181520] selection:bg-blue-600/15 selection:text-blue-900">
-      <ScrollProgressBar />
+    <div className="noomo-canvas text-[#181520] selection:bg-blue-600/15 selection:text-blue-900 relative">
+      <ScrollProgressBar gradientClassName={theme.progressBar} />
       <section className="relative py-16 sm:py-24 overflow-hidden border-b border-[#181520]/10">
-        <AnimatedGridBackdrop variant="indigo" />
+        <ServiceGradientBackdrop slug={service.slug} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <div>
               <FadeSlideIn trigger="mount" y={8}>
                 <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#5d606e] mb-5">
-                  <Link href="/" className="hover:text-[#2563eb] transition-colors">Home</Link>
+                  <Link href="/" className={`transition-colors ${theme.accentText} hover:opacity-80`}>Home</Link>
                   <span>/</span>
-                  <Link href="/what-we-do" className="hover:text-[#2563eb] transition-colors">What We Do</Link>
+                  <Link href="/what-we-do" className={`transition-colors ${theme.accentText} hover:opacity-80`}>What We Do</Link>
                   <span>/</span>
                   <span className="text-[#181520] font-bold">{service.title}</span>
                 </div>
 
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] bg-white/85 text-[#181520] border border-[#181520]/10 shadow-2xs mb-4 backdrop-blur-sm">
-                  <span className="w-2 h-2 rounded-full bg-[#2563eb]" />
+                  <span className={`w-2 h-2 rounded-full ${theme.accentDot}`} />
                   <span>{service.category}</span>
                 </div>
               </FadeSlideIn>
@@ -95,7 +97,7 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
               />
 
               <FadeSlideIn trigger="mount" delay={0.16}>
-                <p className="text-lg sm:text-xl text-[#2563eb] font-bold mb-5 tracking-tight">
+                <p className={`text-lg sm:text-xl font-bold mb-5 tracking-tight ${theme.accentText}`}>
                   {service.tagline}
                 </p>
 
@@ -106,13 +108,13 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
                 <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
                   <Link
                     href="/contact"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#181520] text-white font-bold text-sm hover:bg-[#2563eb] shadow-md transition-all duration-300 hover:scale-[1.02]"
+                    className={`w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#181520] text-white font-bold text-sm shadow-md transition-all duration-300 hover:scale-[1.02] ${theme.accentBg}`}
                   >
                     Schedule Engineering Discovery
                   </Link>
                   <Link
                     href="/what-we-do"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/85 border border-[#181520]/12 text-[#181520] font-bold text-sm hover:bg-white hover:border-[#2563eb] shadow-2xs backdrop-blur-sm transition-all duration-300 hover:scale-[1.02]"
+                    className={`w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/85 border border-[#181520]/12 text-[#181520] font-bold text-sm hover:bg-white shadow-2xs backdrop-blur-sm transition-all duration-300 hover:scale-[1.02] ${theme.accentBorder}`}
                   >
                     All Services
                   </Link>
@@ -148,9 +150,9 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
       </section>
 
       <section className="py-16 sm:py-24 relative overflow-hidden bg-white/45 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
-            <div className="lg:col-span-2 space-y-14 sm:space-y-16">
+        <ServiceGradientBackdrop slug={service.slug} />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+          <div className="space-y-14 sm:space-y-16">
               <div>
                 <FadeSlideIn>
                   <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs backdrop-blur-md">
@@ -341,9 +343,9 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
                     Measurable Business Outcomes
                   </h2>
                 </FadeSlideIn>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {service.benefits.map((b, i) => (
-                    <NoomoReveal key={i} delay={(i % 2) * 0.06} className="h-full">
+                    <NoomoReveal key={i} delay={(i % 3) * 0.06} className="h-full">
                       <SpotlightGlassCard className="p-5 h-full noomo-glass rounded-2xl">
                         <div className="flex items-start space-x-3">
                           <svg
@@ -363,60 +365,12 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
                   ))}
                 </div>
               </div>
-            </div>
-
-            <div className="lg:sticky lg:top-24 lg:self-start space-y-8">
-              <FadeSlideIn delay={0.1}>
-                <SpotlightGlassCard shimmerBorder hoverLift={false} className="p-6 sm:p-8 rounded-3xl noomo-glass space-y-6">
-                  <div>
-                    <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-3">
-                      Supported Sub-Services
-                    </h3>
-                    <div className="flex flex-wrap gap-1.5">
-                      {service.subServices.map((sub, i) => (
-                        <span
-                          key={i}
-                          className="text-xs bg-white/85 text-[#181520] px-3 py-1 rounded-full border border-[#181520]/10 font-medium"
-                        >
-                          {sub}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-6 border-t border-[#181520]/10">
-                    <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#5d606e] mb-2">
-                      Direct Line
-                    </div>
-                    <a
-                      href={`tel:${COMPANY_CONTACT.usPhone}`}
-                      className="block text-sm font-bold text-[#2563eb] hover:underline"
-                    >
-                      International: {COMPANY_CONTACT.usPhoneDisplay}
-                    </a>
-                    <a
-                      href={`tel:${COMPANY_CONTACT.indiaPhone1}`}
-                      className="block text-xs font-semibold text-[#5d606e] hover:text-[#2563eb] mt-1"
-                    >
-                      India: {COMPANY_CONTACT.indiaPhone1Display}
-                    </a>
-                  </div>
-
-                  <Link
-                    href="/contact"
-                    className="w-full inline-flex items-center justify-center py-3.5 px-5 rounded-full bg-[#181520] text-white font-bold text-sm hover:bg-[#2563eb] shadow-md transition-all hover:scale-[1.01]"
-                  >
-                    <span>Book Consultation</span>
-                    <span className="ml-1.5">&rarr;</span>
-                  </Link>
-                </SpotlightGlassCard>
-              </FadeSlideIn>
-            </div>
           </div>
         </div>
       </section>
 
       <section className="py-16 sm:py-24 relative overflow-hidden noomo-canvas border-t border-[#181520]/10">
+        <ServiceGradientBackdrop slug={service.slug} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#181520] mb-8 tracking-tight">

@@ -3,6 +3,7 @@
 import React, { useRef, useEffect } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { getOptimalPixelRatio } from "./textureQuality";
 
 interface AiAutomation3DCanvasProps {
   className?: string;
@@ -189,12 +190,13 @@ export function AiAutomation3DCanvas({ className = "" }: AiAutomation3DCanvasPro
     camera.position.set(0, 0.1, 5.2);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: !isMobile,
+      antialias: true,
       alpha: true,
-      powerPreference: "low-power",
+      powerPreference: "high-performance",
     });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setSize(width, height);
-    renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(getOptimalPixelRatio());
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);

@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect } from "react";
 import * as THREE from "three";
+import { getOptimalPixelRatio } from "./textureQuality";
 
 interface Hero3DCanvasProps {
   className?: string;
@@ -27,12 +28,13 @@ export function Hero3DCanvas({ className = "" }: Hero3DCanvasProps) {
     camera.position.z = 7;
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: !isMobile,
+      antialias: true,
       alpha: true,
-      powerPreference: "low-power",
+      powerPreference: "high-performance",
     });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setSize(width, height);
-    renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(getOptimalPixelRatio());
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;
     container.appendChild(renderer.domElement);

@@ -3,16 +3,18 @@
 import React, { useRef, useEffect } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import {
+  createCrispCanvas,
+  enhanceCanvasTexture,
+  getOptimalPixelRatio,
+} from "./textureQuality";
 
 interface CreativeMedia3DCanvasProps {
   className?: string;
 }
 
 function createStudioScreenTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 640;
-  canvas.height = 380;
-  const ctx = canvas.getContext("2d");
+  const { canvas, ctx } = createCrispCanvas(640, 380, 3);
 
   if (ctx) {
     // Light, vibrant studio canvas
@@ -82,9 +84,7 @@ function createStudioScreenTexture(): THREE.CanvasTexture {
     ctx.fill();
   }
 
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
+  return enhanceCanvasTexture(new THREE.CanvasTexture(canvas));
 }
 
 export function CreativeMedia3DCanvas({ className = "" }: CreativeMedia3DCanvasProps) {
@@ -107,12 +107,13 @@ export function CreativeMedia3DCanvas({ className = "" }: CreativeMedia3DCanvasP
     camera.position.set(0, 0.12, 5.2);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: !isMobile,
+      antialias: true,
       alpha: true,
-      powerPreference: "low-power",
+      powerPreference: "high-performance",
     });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setSize(width, height);
-    renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(getOptimalPixelRatio());
     container.appendChild(renderer.domElement);
 
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.55);

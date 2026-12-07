@@ -3,6 +3,11 @@
 import React, { useRef, useEffect } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import {
+  createCrispCanvas,
+  enhanceCanvasTexture,
+  getOptimalPixelRatio,
+} from "./textureQuality";
 
 interface MobileApp3DCanvasProps {
   className?: string;
@@ -13,10 +18,7 @@ function createPhoneScreenTexture(
   badgeText: string,
   isAndroid = false
 ): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 1024;
-  const ctx = canvas.getContext("2d");
+  const { canvas, ctx } = createCrispCanvas(512, 1024, 2);
 
   if (ctx) {
     const grad = ctx.createLinearGradient(0, 0, 512, 1024);
@@ -109,16 +111,11 @@ function createPhoneScreenTexture(
     ctx.fill();
   }
 
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
+  return enhanceCanvasTexture(new THREE.CanvasTexture(canvas));
 }
 
 function createFigmaBlueprintTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 640;
-  const ctx = canvas.getContext("2d");
+  const { canvas, ctx } = createCrispCanvas(512, 640, 2);
 
   if (ctx) {
     ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
@@ -209,9 +206,7 @@ function createFigmaBlueprintTexture(): THREE.CanvasTexture {
     });
   }
 
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
+  return enhanceCanvasTexture(new THREE.CanvasTexture(canvas));
 }
 
 function buildPhoneMesh(
@@ -286,12 +281,13 @@ export function MobileApp3DCanvas({ className = "" }: MobileApp3DCanvasProps) {
     camera.position.set(0, 0, 6.8);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: !isMobile,
+      antialias: true,
       alpha: true,
-      powerPreference: "low-power",
+      powerPreference: "high-performance",
     });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setSize(width, height);
-    renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(getOptimalPixelRatio());
     container.appendChild(renderer.domElement);
 
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);

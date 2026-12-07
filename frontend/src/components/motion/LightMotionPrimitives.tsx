@@ -20,7 +20,11 @@ const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 /**
  * Top reading/scroll progress bar for detail, article, and legal pages.
  */
-export function ScrollProgressBar() {
+export function ScrollProgressBar({
+  gradientClassName = "from-blue-500 via-indigo-500 to-cyan-500",
+}: {
+  gradientClassName?: string;
+} = {}) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -32,7 +36,10 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-500 via-indigo-500 to-cyan-500 origin-left z-50 pointer-events-none"
+      className={cn(
+        "fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r origin-left z-50 pointer-events-none",
+        gradientClassName
+      )}
     />
   );
 }

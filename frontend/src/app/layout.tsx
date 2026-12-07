@@ -4,6 +4,7 @@ import "devicon/devicon.min.css";
 import "./globals.css";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/navigation/Footer";
+import { FloatingWhatsApp } from "@/components/chat/FloatingWhatsApp";
 import { NoomoPageTransition } from "@/components/motion/NoomoMotion";
 import { COMPANY_CONTACT } from "@/data/company";
 
@@ -98,6 +99,7 @@ export default function RootLayout({
           <NoomoPageTransition>{children}</NoomoPageTransition>
         </main>
         <Footer />
+        <FloatingWhatsApp />
       </body>
     </html>
   );

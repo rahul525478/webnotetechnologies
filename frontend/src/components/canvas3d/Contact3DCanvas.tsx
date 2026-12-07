@@ -3,6 +3,7 @@
 import React, { useRef, useEffect } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { getOptimalPixelRatio } from "./textureQuality";
 
 interface Contact3DCanvasProps {
   className?: string;
@@ -610,12 +611,13 @@ export function Contact3DCanvas({ className = "" }: Contact3DCanvasProps) {
     camera.position.set(0, 0.05, 5.55);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: !isMobile,
+      antialias: true,
       alpha: true,
-      powerPreference: "low-power",
+      powerPreference: "high-performance",
     });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setSize(width, height);
-    renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(getOptimalPixelRatio());
     container.appendChild(renderer.domElement);
 
     // Full 360° free rotation in every direction with mouse or touch drag

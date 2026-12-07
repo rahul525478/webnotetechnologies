@@ -2,15 +2,16 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
-import { COMPANY_CONTACT, SERVICES_CATALOG } from "@/data/company";
+import { SERVICES_CATALOG } from "@/data/company";
 import {
-  AnimatedGridBackdrop,
   BlurTextReveal,
   FadeSlideIn,
   ScrollProgressBar,
   SpotlightGlassCard,
   LightAccordion,
 } from "@/components/motion/LightMotionPrimitives";
+import { ServiceGradientBackdrop } from "@/components/motion/ServiceGradientBackdrop";
+import { getServiceGradientTheme } from "@/data/serviceThemes";
 import {
   NoomoParallaxFrame,
   NoomoReveal,
@@ -167,12 +168,13 @@ const FAQS = [
 
 export default function WebDevelopmentServicePage() {
   const otherServices = SERVICES_CATALOG.filter((s) => s.slug !== "web-development").slice(0, 3);
+  const theme = getServiceGradientTheme("web-development");
 
   return (
     <div className="noomo-canvas text-[#181520] selection:bg-blue-600/15 selection:text-blue-900">
-      <ScrollProgressBar />
+      <ScrollProgressBar gradientClassName={theme.progressBar} />
       <section className="relative pt-10 pb-16 lg:pt-14 lg:pb-24 overflow-hidden border-b border-[#181520]/10">
-        <AnimatedGridBackdrop variant="blue" />
+        <ServiceGradientBackdrop slug="web-development" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn trigger="mount" y={8}>
@@ -449,56 +451,8 @@ export default function WebDevelopmentServicePage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-24 relative overflow-hidden bg-white/45 backdrop-blur-sm border-b border-[#181520]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
-          <FadeSlideIn>
-            <SpotlightGlassCard hoverLift={false} className="max-w-4xl mx-auto text-center p-8 sm:p-12 lg:p-14 rounded-3xl noomo-glass">
-              <div>
-                <span className="inline-block text-xs font-bold uppercase tracking-[0.14em] text-emerald-700 bg-emerald-50/90 backdrop-blur-md px-4 py-1.5 rounded-full border border-emerald-200/80">
-                  Start Your Web Project
-                </span>
-                <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-[#181520] mt-5 mb-5 tracking-[-0.03em] leading-tight">
-                  Ready to Build a High-Performance Website?
-                </h2>
-                <p className="text-sm sm:text-lg text-[#5d606e] max-w-2xl mx-auto mb-8 leading-relaxed font-normal">
-                  Speak directly with our senior software architects. We provide full technical architecture scoping, transparent delivery timelines, and dedicated engineering pods for clients globally.
-                </p>
-
-                <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-8 text-xs sm:text-sm">
-                  <a href={`tel:${COMPANY_CONTACT.usPhone}`} className="text-[#181520] hover:text-[#2563eb] font-semibold">
-                    <span className="text-[#5d606e]">International:</span> {COMPANY_CONTACT.usPhoneDisplay}
-                  </a>
-                  <span className="text-[#181520]/20 hidden sm:inline">|</span>
-                  <a href={`tel:${COMPANY_CONTACT.indiaPhone1}`} className="text-[#181520] hover:text-[#2563eb] font-semibold">
-                    <span className="text-[#5d606e]">India Desk:</span> {COMPANY_CONTACT.indiaPhone1Display}
-                  </a>
-                  <span className="text-[#181520]/20 hidden sm:inline">|</span>
-                  <a href={`mailto:${COMPANY_CONTACT.email}`} className="text-[#2563eb] hover:underline font-semibold">
-                    {COMPANY_CONTACT.email}
-                  </a>
-                </div>
-
-                <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
-                  <Link
-                    href="/contact"
-                    className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#181520] text-white font-bold text-sm sm:text-base hover:bg-[#2563eb] shadow-md transition-all hover:scale-[1.02]"
-                  >
-                    Initiate Technical Consultation
-                  </Link>
-                  <Link
-                    href="/what-we-do"
-                    className="w-full sm:w-auto px-8 py-4 rounded-full bg-white/85 hover:bg-white text-[#181520] font-bold text-sm sm:text-base border border-[#181520]/15 shadow-2xs backdrop-blur-sm transition-all hover:scale-[1.02]"
-                  >
-                    Browse All Services
-                  </Link>
-                </div>
-              </div>
-            </SpotlightGlassCard>
-          </FadeSlideIn>
-        </div>
-      </section>
-
       <section className="py-16 sm:py-24 relative overflow-hidden noomo-canvas">
+        <ServiceGradientBackdrop slug="web-development" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#181520] mb-8 tracking-tight">

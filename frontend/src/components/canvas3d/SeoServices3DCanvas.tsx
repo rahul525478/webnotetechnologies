@@ -3,6 +3,11 @@
 import React, { useRef, useEffect } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import {
+  createCrispCanvas,
+  enhanceCanvasTexture,
+  getOptimalPixelRatio,
+} from "./textureQuality";
 
 interface SeoServices3DCanvasProps {
   className?: string;
@@ -14,10 +19,7 @@ function createSeoCardTexture(
   subline: string,
   accentHex: string
 ): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 320;
-  const ctx = canvas.getContext("2d");
+  const { canvas, ctx } = createCrispCanvas(512, 320, 3);
 
   if (ctx) {
     const grad = ctx.createLinearGradient(0, 0, 512, 320);
@@ -56,9 +58,7 @@ function createSeoCardTexture(
     });
   }
 
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
+  return enhanceCanvasTexture(new THREE.CanvasTexture(canvas));
 }
 
 export function SeoServices3DCanvas({ className = "" }: SeoServices3DCanvasProps) {
@@ -81,12 +81,13 @@ export function SeoServices3DCanvas({ className = "" }: SeoServices3DCanvasProps
     camera.position.set(0, 0.1, 6.6);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: !isMobile,
+      antialias: true,
       alpha: true,
-      powerPreference: "low-power",
+      powerPreference: "high-performance",
     });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setSize(width, height);
-    renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(getOptimalPixelRatio());
     container.appendChild(renderer.domElement);
 
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
