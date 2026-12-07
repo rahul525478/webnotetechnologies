@@ -10,6 +10,11 @@ import { CustomSoftware3DCanvas } from "@/components/canvas3d/CustomSoftware3DCa
 import { CloudMaintenance3DCanvas } from "@/components/canvas3d/CloudMaintenance3DCanvas";
 import { UiUxQa3DCanvas } from "@/components/canvas3d/UiUxQa3DCanvas";
 import { CreativeMedia3DCanvas } from "@/components/canvas3d/CreativeMedia3DCanvas";
+import { CustomWeb3DCanvas } from "@/components/canvas3d/CustomWeb3DCanvas";
+import { CmsPlatform3DCanvas } from "@/components/canvas3d/CmsPlatform3DCanvas";
+import { Ecommerce3DCanvas } from "@/components/canvas3d/Ecommerce3DCanvas";
+import { WebContent3DCanvas } from "@/components/canvas3d/WebContent3DCanvas";
+import { WebMaintenance3DCanvas } from "@/components/canvas3d/WebMaintenance3DCanvas";
 import { getAllServiceSlugs, getServicePageData } from "@/data/expandedPages";
 import { ExpandedDetailView } from "@/components/pages/ExpandedDetailView";
 
@@ -47,24 +52,29 @@ function getServiceCanvas(slug: string) {
     case "android-app-development":
     case "flutter-react-native":
       return <MobileApp3DCanvas className="w-full h-full" />;
+    case "custom-web-development":
+      return <CustomWeb3DCanvas className="w-full h-full" />;
+    case "content-management-systems":
+      return <CmsPlatform3DCanvas className="w-full h-full" />;
+    case "ecommerce-solutions":
+      return <Ecommerce3DCanvas className="w-full h-full" />;
+    case "website-content-development":
+      return <WebContent3DCanvas className="w-full h-full" />;
+    case "website-maintenance":
+      return <WebMaintenance3DCanvas className="w-full h-full" />;
     case "digital-marketing":
     case "paid-social-cro":
-    case "ecommerce-solutions":
       return <DigitalMarketing3DCanvas className="w-full h-full" />;
     case "seo-services":
     case "aeo-geo-authority":
-    case "website-content-development":
       return <SeoServices3DCanvas className="w-full h-full" />;
     case "ai-automation":
       return <AiAutomation3DCanvas className="w-full h-full" />;
     case "custom-software-saas":
-    case "custom-web-development":
-    case "content-management-systems":
     case "full-stack-development":
     case "enterprise-api-crm":
       return <CustomSoftware3DCanvas className="w-full h-full" />;
     case "cloud-hosting-maintenance":
-    case "website-maintenance":
       return <CloudMaintenance3DCanvas className="w-full h-full" />;
     case "ui-ux-design-qa":
     case "figma-mobile-prototyping":

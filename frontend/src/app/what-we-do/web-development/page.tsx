@@ -12,6 +12,7 @@ import {
 } from "@/components/motion/LightMotionPrimitives";
 import { ServiceGradientBackdrop } from "@/components/motion/ServiceGradientBackdrop";
 import { WebDevVideoBackground } from "@/components/motion/WebDevVideoBackground";
+import { WebDevOverview3DCanvas } from "@/components/canvas3d/WebDevOverview3DCanvas";
 import { getServiceGradientTheme } from "@/data/serviceThemes";
 import {
   NoomoParallaxFrame,
@@ -262,17 +263,8 @@ export default function WebDevelopmentServicePage() {
             </div>
 
             <NoomoParallaxFrame speed={3} className="lg:col-span-6 flex items-center justify-center relative">
-              <div className="relative w-full max-w-[660px] lg:max-w-none">
-                <div className="absolute -inset-4 bg-gradient-to-tr from-blue-500/15 via-indigo-500/10 to-cyan-400/15 rounded-3xl blur-2xl pointer-events-none" />
-                <Image
-                  src="/images/web-development.png"
-                  alt="Web Development"
-                  width={1536}
-                  height={1024}
-                  priority
-                  className="relative z-10 w-full h-auto object-contain rounded-2xl drop-shadow-2xl select-none"
-                />
-                <div className="w-4/5 h-8 bg-blue-950/15 rounded-full blur-xl mx-auto -mt-3 pointer-events-none" />
+              <div className="w-full h-[300px] sm:h-[380px] lg:h-[440px] relative flex items-center justify-center">
+                <WebDevOverview3DCanvas className="w-full h-full" />
               </div>
             </NoomoParallaxFrame>
           </div>
