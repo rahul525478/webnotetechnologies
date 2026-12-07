@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { UnifiedPageData } from "@/data/expandedPages";
 import { getServiceGradientTheme } from "@/data/serviceThemes";
 import { ServiceGradientBackdrop } from "@/components/motion/ServiceGradientBackdrop";
+import { WebDevVideoBackground } from "@/components/motion/WebDevVideoBackground";
 import { TechMarqueeStrip } from "@/components/motion/TechMarqueeStrip";
 import {
   BlurTextReveal,
@@ -23,13 +24,19 @@ export function ExpandedDetailView({ data, heroVisual }: ExpandedDetailViewProps
   const parentHref = data.kind === "service" ? "/what-we-do" : "/technicals";
   const parentLabel = data.kind === "service" ? "What We Do" : "Technologies";
   const baseRoute = data.kind === "service" ? "/what-we-do" : "/technicals";
+  const hasWebDevVideo = data.kind === "service" && data.category === "Web Development";
 
   return (
-    <div className="noomo-canvas text-[#181520] selection:bg-blue-600/15 selection:text-blue-900 relative">
+    <div
+      className={`${
+        hasWebDevVideo ? "bg-transparent" : "noomo-canvas"
+      } text-[#181520] selection:bg-blue-600/15 selection:text-blue-900 relative`}
+    >
+      {hasWebDevVideo && <WebDevVideoBackground />}
       <ScrollProgressBar gradientClassName={theme.progressBar} />
 
       {/* Section 1: Hero Section */}
-      <section className="relative py-16 sm:py-24 overflow-hidden border-b border-[#181520]/10">
+      <section className="relative z-10 py-16 sm:py-24 overflow-hidden border-b border-[#181520]/10">
         <ServiceGradientBackdrop slug={data.themeSlug} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
@@ -131,7 +138,11 @@ export function ExpandedDetailView({ data, heroVisual }: ExpandedDetailViewProps
       )}
 
       {/* Main Content Sections 2–8 */}
-      <section className="py-16 sm:py-24 relative overflow-hidden bg-white/45 backdrop-blur-sm">
+      <section
+        className={`py-16 sm:py-24 relative z-10 overflow-hidden ${
+          hasWebDevVideo ? "bg-white/35" : "bg-white/45"
+        } backdrop-blur-sm`}
+      >
         <ServiceGradientBackdrop slug={data.themeSlug} />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10 space-y-16 sm:space-y-20">
           {/* Section 2 + Section 9: Understanding & High-Res Visual Content */}
@@ -355,7 +366,11 @@ export function ExpandedDetailView({ data, heroVisual }: ExpandedDetailViewProps
       </section>
 
       {/* Related Capabilities */}
-      <section className="py-16 sm:py-24 relative overflow-hidden noomo-canvas border-t border-[#181520]/10">
+      <section
+        className={`py-16 sm:py-24 relative z-10 overflow-hidden border-t border-[#181520]/10 ${
+          hasWebDevVideo ? "bg-white/25 backdrop-blur-[2px]" : "noomo-canvas"
+        }`}
+      >
         <ServiceGradientBackdrop slug={data.themeSlug} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn>

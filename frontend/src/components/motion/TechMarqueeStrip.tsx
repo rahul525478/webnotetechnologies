@@ -27,7 +27,7 @@ export function TechMarqueeStrip({
   const repeatedRow2 = row2 ? [...row2, ...row2, ...row2, ...row2] : null;
 
   return (
-    <section className="py-10 sm:py-12 relative overflow-hidden bg-white/60 backdrop-blur-xl border-b border-[#181520]/10">
+    <section className="py-10 sm:py-12 relative z-10 overflow-hidden bg-white/55 backdrop-blur-xl border-b border-[#181520]/10">
       <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-28 bg-gradient-to-r from-[#e8eef9] to-transparent z-20 pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-28 bg-gradient-to-l from-[#e8eef9] to-transparent z-20 pointer-events-none" />
 

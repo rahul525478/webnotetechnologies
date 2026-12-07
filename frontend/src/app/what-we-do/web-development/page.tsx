@@ -11,6 +11,7 @@ import {
   LightAccordion,
 } from "@/components/motion/LightMotionPrimitives";
 import { ServiceGradientBackdrop } from "@/components/motion/ServiceGradientBackdrop";
+import { WebDevVideoBackground } from "@/components/motion/WebDevVideoBackground";
 import { getServiceGradientTheme } from "@/data/serviceThemes";
 import {
   NoomoParallaxFrame,
@@ -171,9 +172,10 @@ export default function WebDevelopmentServicePage() {
   const theme = getServiceGradientTheme("web-development");
 
   return (
-    <div className="noomo-canvas text-[#181520] selection:bg-blue-600/15 selection:text-blue-900">
+    <div className="relative text-[#181520] selection:bg-blue-600/15 selection:text-blue-900">
+      <WebDevVideoBackground />
       <ScrollProgressBar gradientClassName={theme.progressBar} />
-      <section className="relative pt-10 pb-16 lg:pt-14 lg:pb-24 overflow-hidden border-b border-[#181520]/10">
+      <section className="relative z-10 pt-10 pb-16 lg:pt-14 lg:pb-24 overflow-hidden border-b border-[#181520]/10">
         <ServiceGradientBackdrop slug="web-development" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
@@ -277,7 +279,7 @@ export default function WebDevelopmentServicePage() {
         </div>
       </section>
 
-      <section className="py-12 relative overflow-hidden bg-white/60 backdrop-blur-xl border-b border-[#181520]/10">
+      <section className="py-12 relative z-10 overflow-hidden bg-white/55 backdrop-blur-xl border-b border-[#181520]/10">
         <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-28 bg-gradient-to-r from-[#e8eef9] to-transparent z-20 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-28 bg-gradient-to-l from-[#e8eef9] to-transparent z-20 pointer-events-none" />
 
@@ -321,7 +323,7 @@ export default function WebDevelopmentServicePage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-28 relative overflow-hidden noomo-canvas border-b border-[#181520]/10">
+      <section className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/30 backdrop-blur-[2px] border-b border-[#181520]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
             <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs backdrop-blur-md">
@@ -379,7 +381,7 @@ export default function WebDevelopmentServicePage() {
         </div>
       </section>
 
-      <section id="why-choose-us" className="py-20 sm:py-24 relative overflow-hidden bg-white/45 backdrop-blur-sm border-b border-[#181520]/10">
+      <section id="why-choose-us" className="py-20 sm:py-24 relative z-10 overflow-hidden bg-white/40 backdrop-blur-sm border-b border-[#181520]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
             <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs backdrop-blur-md">
@@ -431,7 +433,7 @@ export default function WebDevelopmentServicePage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-24 relative overflow-hidden noomo-canvas border-b border-[#181520]/10">
+      <section className="py-20 sm:py-24 relative z-10 overflow-hidden bg-white/30 backdrop-blur-[2px] border-b border-[#181520]/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn className="text-center mb-12 sm:mb-14">
             <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs backdrop-blur-md">
@@ -451,7 +453,7 @@ export default function WebDevelopmentServicePage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-24 relative overflow-hidden noomo-canvas">
+      <section className="py-16 sm:py-24 relative z-10 overflow-hidden bg-white/25 backdrop-blur-[2px]">
         <ServiceGradientBackdrop slug="web-development" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <FadeSlideIn>
