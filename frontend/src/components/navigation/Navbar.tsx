@@ -19,6 +19,7 @@ export function Navbar() {
   const navRef = useRef<HTMLElement>(null);
   const megaMenuContainerRef = useRef<HTMLDivElement>(null);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const hoverOpenTimestampRef = useRef<number>(0);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,7 +58,21 @@ export function Navbar() {
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
     }
+    if (activeMenu !== menu) {
+      hoverOpenTimestampRef.current = Date.now();
+    }
     setActiveMenu(menu);
+  };
+
+  const handleTriggerClick = (menu: "services" | "tech") => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+    }
+    if (activeMenu === menu && Date.now() - hoverOpenTimestampRef.current > 350) {
+      setActiveMenu(null);
+    } else {
+      setActiveMenu(menu);
+    }
   };
 
   const handleMouseLeave = () => {
@@ -72,8 +87,17 @@ export function Navbar() {
         setActiveMenu(null);
       }
     };
+    const handleClickOutside = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setActiveMenu(null);
+      }
+    };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -119,11 +143,14 @@ export function Navbar() {
                 onMouseEnter={() => handleMouseEnter("services")}
                 onMouseLeave={handleMouseLeave}
               >
-                <Link
-                  href="/what-we-do"
-                  className={`flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
+                <button
+                  type="button"
+                  aria-expanded={activeMenu === "services"}
+                  aria-haspopup="true"
+                  onClick={() => handleTriggerClick("services")}
+                  className={`flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold rounded-full transition-colors duration-200 cursor-pointer ${
                     pathname.startsWith("/what-we-do") || activeMenu === "services"
-                      ? "text-[#181520] font-semibold bg-white/80 shadow-2xs"
+                      ? "text-[#181520] bg-white/85 shadow-2xs"
                       : "text-[#181520]/75 hover:text-[#2563eb]"
                   }`}
                 >
@@ -134,7 +161,7 @@ export function Navbar() {
                       activeMenu === "services" ? "rotate-180 text-[#2563eb]" : "text-[#5d606e]"
                     }`}
                   />
-                </Link>
+                </button>
               </div>
 
               <div
@@ -142,22 +169,25 @@ export function Navbar() {
                 onMouseEnter={() => handleMouseEnter("tech")}
                 onMouseLeave={handleMouseLeave}
               >
-                <Link
-                  href="/technicals"
-                  className={`flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
+                <button
+                  type="button"
+                  aria-expanded={activeMenu === "tech"}
+                  aria-haspopup="true"
+                  onClick={() => handleTriggerClick("tech")}
+                  className={`flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold rounded-full transition-colors duration-200 cursor-pointer ${
                     pathname.startsWith("/technicals") || activeMenu === "tech"
-                      ? "text-[#181520] font-semibold bg-white/80 shadow-2xs"
+                      ? "text-[#181520] bg-white/85 shadow-2xs"
                       : "text-[#181520]/75 hover:text-[#2563eb]"
                   }`}
                 >
-                  <span>Technicals</span>
+                  <span>Technologies</span>
                   <ChevronDownIcon
                     size={14}
                     className={`transition-transform duration-200 ${
                       activeMenu === "tech" ? "rotate-180 text-[#2563eb]" : "text-[#5d606e]"
                     }`}
                   />
-                </Link>
+                </button>
               </div>
 
               <Link

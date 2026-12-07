@@ -3,8 +3,12 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { COMPANY_CONTACT, SERVICES_CATALOG, TECHNICALS_CATALOG } from "@/data/company";
-import { getTechDeviconClass } from "@/lib/devicon";
+import { COMPANY_CONTACT } from "@/data/company";
+import {
+  WHAT_WE_DO_MENU_CONFIG,
+  TECHNOLOGIES_MENU_CONFIG,
+  MegaMenuConfig,
+} from "@/data/navigationMenus";
 import { NavLogo } from "./NavLogo";
 import { ChevronDownIcon, CloseIcon, PhoneCallIcon, ArrowUpRightIcon } from "./Icons";
 
@@ -13,9 +17,113 @@ interface MobileMenuProps {
   onClose: () => void;
 }
 
+interface MobileAccordionSectionProps {
+  config: MegaMenuConfig;
+  isExpanded: boolean;
+  isRouteActive: boolean;
+  onToggleSection: () => void;
+  activeCategoryId: string | null;
+  onToggleCategory: (id: string) => void;
+  onNavigate: () => void;
+}
+
+function MobileAccordionSection({
+  config,
+  isExpanded,
+  isRouteActive,
+  onToggleSection,
+  activeCategoryId,
+  onToggleCategory,
+  onNavigate,
+}: MobileAccordionSectionProps) {
+  return (
+    <div className="rounded-xl overflow-hidden">
+      <button
+        type="button"
+        onClick={onToggleSection}
+        aria-expanded={isExpanded}
+        className={`w-full flex items-center justify-between min-h-[46px] px-4 py-3 rounded-xl text-base font-semibold transition-colors cursor-pointer ${
+          isRouteActive || isExpanded
+            ? "bg-blue-50 text-blue-600 font-bold"
+            : "text-slate-800 hover:bg-slate-50"
+        }`}
+      >
+        <span>{config.title}</span>
+        <ChevronDownIcon
+          className={`w-5 h-5 transition-transform duration-200 ${
+            isExpanded ? "rotate-180 text-blue-600" : "text-slate-500"
+          }`}
+        />
+      </button>
+
+      {isExpanded && (
+        <div className="mt-1.5 p-2.5 bg-slate-50/95 rounded-xl border border-slate-200/80 space-y-1.5">
+          {config.categories.map((cat) => {
+            const isCatOpen = activeCategoryId === cat.id;
+            return (
+              <div
+                key={cat.id}
+                className="rounded-xl bg-white border border-slate-200/70 overflow-hidden"
+              >
+                <button
+                  type="button"
+                  onClick={() => onToggleCategory(cat.id)}
+                  aria-expanded={isCatOpen}
+                  className={`w-full flex items-center justify-between min-h-[44px] px-3.5 py-2.5 text-sm font-semibold transition-colors cursor-pointer text-left ${
+                    isCatOpen
+                      ? "text-blue-600 bg-blue-50/50"
+                      : "text-slate-800 hover:bg-slate-50"
+                  }`}
+                >
+                  <span>{cat.label}</span>
+                  <ChevronDownIcon
+                    className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                      isCatOpen ? "rotate-180 text-blue-600" : "text-slate-400"
+                    }`}
+                  />
+                </button>
+
+                {isCatOpen && (
+                  <div className="px-2.5 pb-2.5 pt-1 space-y-1 border-t border-slate-100 bg-slate-50/40">
+                    {cat.items.map((item) => (
+                      <Link
+                        key={`${cat.id}-${item.label}`}
+                        href={item.href}
+                        onClick={onNavigate}
+                        className="flex items-center gap-2.5 min-h-[42px] px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-blue-600 hover:bg-white transition-colors"
+                      >
+                        {item.devicon ? (
+                          <i className={`${item.devicon} text-base shrink-0`} aria-hidden="true" />
+                        ) : (
+                          <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
+                        )}
+                        <span className="truncate">{item.label}</span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          <Link
+            href={config.viewAllHref}
+            onClick={onNavigate}
+            className="flex items-center justify-between min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200/70 transition-colors"
+          >
+            <span>{config.viewAllLabel}</span>
+            <span>&rarr;</span>
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const pathname = usePathname();
   const [openSubmenu, setOpenSubmenu] = useState<"services" | "tech" | null>(null);
+  const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -42,18 +150,31 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
   if (!isOpen) return null;
 
+  const toggleSection = (section: "services" | "tech") => {
+    setOpenSubmenu((prev) => {
+      const next = prev === section ? null : section;
+      setActiveCategoryId(null);
+      return next;
+    });
+  };
+
+  const toggleCategory = (catId: string) => {
+    setActiveCategoryId((prev) => (prev === catId ? null : catId));
+  };
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Mobile Navigation Menu"
-      className="fixed inset-0 z-50 lg:hidden flex flex-col bg-white overflow-y-auto animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 lg:hidden flex flex-col bg-white overflow-y-auto overflow-x-hidden animate-in fade-in duration-200"
     >
       <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-4 sm:px-6 py-3.5 flex items-center justify-between border-b border-slate-200/90 shadow-2xs">
         <div onClick={onClose}>
           <NavLogo />
         </div>
         <button
+          type="button"
           onClick={onClose}
           aria-label="Close navigation menu"
           className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
@@ -63,11 +184,11 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       </div>
 
       <div className="flex-1 px-4 sm:px-6 py-6 space-y-6">
-        <nav className="space-y-1.5" aria-label="Mobile Navigation Links">
+        <nav className="space-y-2" aria-label="Mobile Navigation Links">
           <Link
             href="/"
             onClick={onClose}
-            className={`flex items-center min-h-[44px] px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
+            className={`flex items-center min-h-[46px] px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
               pathname === "/"
                 ? "bg-blue-50 text-blue-600 font-bold"
                 : "text-slate-800 hover:bg-slate-50"
@@ -76,116 +197,30 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             Home
           </Link>
 
-          <div>
-            <div className="flex items-center justify-between min-h-[44px]">
-              <Link
-                href="/what-we-do"
-                onClick={onClose}
-                className={`flex-1 min-h-[44px] flex items-center px-4 py-3 rounded-l-xl text-base font-semibold transition-colors ${
-                  pathname.startsWith("/what-we-do")
-                    ? "bg-blue-50 text-blue-600 font-bold"
-                    : "text-slate-800 hover:bg-slate-50"
-                }`}
-              >
-                What We Do
-              </Link>
-              <button
-                onClick={() =>
-                  setOpenSubmenu(openSubmenu === "services" ? null : "services")
-                }
-                className="min-h-[44px] min-w-[44px] p-3 text-slate-500 hover:text-slate-900 flex items-center justify-center"
-                aria-label="Toggle What We Do submenu"
-                aria-expanded={openSubmenu === "services"}
-              >
-                <ChevronDownIcon
-                  className={`w-5 h-5 transition-transform duration-200 ${
-                    openSubmenu === "services" ? "rotate-180 text-blue-600" : ""
-                  }`}
-                />
-              </button>
-            </div>
+          <MobileAccordionSection
+            config={WHAT_WE_DO_MENU_CONFIG}
+            isExpanded={openSubmenu === "services"}
+            isRouteActive={pathname.startsWith("/what-we-do")}
+            onToggleSection={() => toggleSection("services")}
+            activeCategoryId={activeCategoryId}
+            onToggleCategory={toggleCategory}
+            onNavigate={onClose}
+          />
 
-            {openSubmenu === "services" && (
-              <div className="pl-3 pr-2 py-2 space-y-1 bg-slate-50/90 rounded-xl my-1 border border-slate-200/80">
-                {SERVICES_CATALOG.map((service) => (
-                  <Link
-                    key={service.slug}
-                    href={`/what-we-do/${service.slug}`}
-                    onClick={onClose}
-                    className="block px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:text-blue-600 hover:bg-white transition-colors"
-                  >
-                    <div className="font-semibold text-slate-900">{service.title}</div>
-                    <div className="text-xs text-slate-500 line-clamp-1">{service.shortDesc}</div>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div>
-            <div className="flex items-center justify-between min-h-[44px]">
-              <Link
-                href="/technicals"
-                onClick={onClose}
-                className={`flex-1 min-h-[44px] flex items-center px-4 py-3 rounded-l-xl text-base font-semibold transition-colors ${
-                  pathname.startsWith("/technicals")
-                    ? "bg-blue-50 text-blue-600 font-bold"
-                    : "text-slate-800 hover:bg-slate-50"
-                }`}
-              >
-                Technicals
-              </Link>
-              <button
-                onClick={() =>
-                  setOpenSubmenu(openSubmenu === "tech" ? null : "tech")
-                }
-                className="min-h-[44px] min-w-[44px] p-3 text-slate-500 hover:text-slate-900 flex items-center justify-center"
-                aria-label="Toggle Technicals submenu"
-                aria-expanded={openSubmenu === "tech"}
-              >
-                <ChevronDownIcon
-                  className={`w-5 h-5 transition-transform duration-200 ${
-                    openSubmenu === "tech" ? "rotate-180 text-blue-600" : ""
-                  }`}
-                />
-              </button>
-            </div>
-
-            {openSubmenu === "tech" && (
-              <div className="pl-3 pr-2 py-2 space-y-1 bg-slate-50/90 rounded-xl my-1 border border-slate-200/80">
-                <Link
-                  href="/technicals"
-                  onClick={onClose}
-                  className="flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-bold text-blue-700 bg-blue-50/90 hover:bg-blue-100/90 border border-blue-200/80 transition-colors mb-2"
-                >
-                  <span className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-blue-600 shadow-2xs" />
-                    <span>Browse Full Directory (122+ Technologies)</span>
-                  </span>
-                  <span>&rarr;</span>
-                </Link>
-                {TECHNICALS_CATALOG.map((tech) => (
-                  <Link
-                    key={tech.slug}
-                    href={`/technicals/${tech.slug}`}
-                    onClick={onClose}
-                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:text-blue-600 hover:bg-white transition-colors"
-                  >
-                    <i className={`${getTechDeviconClass(tech.slug)} text-lg shrink-0`} />
-                    <div className="min-w-0 flex-1">
-                      <div className="font-semibold text-slate-900 truncate">{tech.name}</div>
-                      <div className="text-xs text-slate-500 line-clamp-1">{tech.description}</div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
+          <MobileAccordionSection
+            config={TECHNOLOGIES_MENU_CONFIG}
+            isExpanded={openSubmenu === "tech"}
+            isRouteActive={pathname.startsWith("/technicals")}
+            onToggleSection={() => toggleSection("tech")}
+            activeCategoryId={activeCategoryId}
+            onToggleCategory={toggleCategory}
+            onNavigate={onClose}
+          />
 
           <Link
             href="/portfolio"
             onClick={onClose}
-            className={`flex items-center min-h-[44px] px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
+            className={`flex items-center min-h-[46px] px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
               pathname.startsWith("/portfolio")
                 ? "bg-blue-50 text-blue-600 font-bold"
                 : "text-slate-800 hover:bg-slate-50"
@@ -197,7 +232,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           <Link
             href="/blogs"
             onClick={onClose}
-            className={`flex items-center min-h-[44px] px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
+            className={`flex items-center min-h-[46px] px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
               pathname.startsWith("/blogs")
                 ? "bg-blue-50 text-blue-600 font-bold"
                 : "text-slate-800 hover:bg-slate-50"
@@ -209,7 +244,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           <Link
             href="/career"
             onClick={onClose}
-            className={`flex items-center justify-between min-h-[44px] px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
+            className={`flex items-center justify-between min-h-[46px] px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
               pathname.startsWith("/career")
                 ? "bg-blue-50 text-blue-600 font-bold"
                 : "text-slate-800 hover:bg-slate-50"
@@ -224,7 +259,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           <Link
             href="/contact"
             onClick={onClose}
-            className={`flex items-center min-h-[44px] px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
+            className={`flex items-center min-h-[46px] px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
               pathname === "/contact"
                 ? "bg-blue-50 text-blue-600 font-bold"
                 : "text-slate-800 hover:bg-slate-50"
@@ -265,7 +300,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           <Link
             href="/contact"
             onClick={onClose}
-            className="w-full flex items-center justify-center space-x-2 py-3.5 px-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors text-sm shadow-md shadow-blue-600/20 active:scale-[0.99]"
+            className="w-full min-h-[48px] flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-lg shadow-blue-600/20 transition-all"
           >
             <span>Start a Project</span>
             <ArrowUpRightIcon className="w-4 h-4" />
