@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SculptureHero } from "@/components/canvas3d/SculptureHero";
 import { GlobalGlobe3DCanvas } from "@/components/canvas3d/GlobalGlobe3DCanvas";
 import { IconCloud } from "@/components/ui/interactive-icon-cloud";
 import { TechIcon } from "@/components/ui/TechIcon";
@@ -183,35 +182,9 @@ export function HomepageExperience({
       {/* BLOOMSCAPE: Living animated flower & garden landscape across the entire homepage */}
       <HomepageBloomscapeCanvas />
 
-      {/* HERO: SculptureHero layered over Bloomscape */}
-      <div className="relative z-10 overflow-hidden">
-        <SculptureHero
-          src="/images/sculpture.webp"
-          mobileSrc="/images/sculpture-mobile.webp"
-          imageBackground="#dae2f2"
-          background="transparent"
-          textColor="#181520"
-          accentColor="#2563eb"
-          sculptureScale={1.15}
-          mobileSculptureScale={1.05}
-          sculptureX={0}
-          sculptureY={-6}
-          interactive={true}
-          strength={1}
-          radius={220}
-          particleDensity={1}
-          dotSize={1}
-          particleSpread={1}
-          turbulence={1}
-          liquid={1}
-          streaks={true}
-          restStyle="image"
-          returnSpeed={1}
-          ambient={true}
-          ambientIntensity={1}
-          speed={1}
-          intro={false}
-        >
+      {/* HERO: Clean typography & KPIs over Bloomscape */}
+      <section className="relative z-10 overflow-hidden py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto">
           <div className="pt-4 pb-12 relative z-10">
             <div className="text-center max-w-4xl mx-auto">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] text-[#181520] bg-white/85 border border-[#181520]/10 mb-8 shadow-2xs backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.03]">
@@ -302,8 +275,8 @@ export function HomepageExperience({
               </div>
             </div>
           </div>
-        </SculptureHero>
-      </div>
+        </div>
+      </section>
 
       {/* SECTION 2: Flowmorph Continuous Devicon Marquee */}
       <section className="py-8 relative z-10 overflow-hidden bg-white/55 backdrop-blur-md border-y border-[#181520]/10">
