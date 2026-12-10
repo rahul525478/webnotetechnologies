@@ -8,7 +8,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GlobalGlobe3DCanvas } from "@/components/canvas3d/GlobalGlobe3DCanvas";
 import { IconCloud } from "@/components/ui/interactive-icon-cloud";
 import { TechIcon } from "@/components/ui/TechIcon";
-import { HomepageBloomscapeCanvas } from "./HomepageBloomscapeCanvas";
+import { HomepageCloudburstBackdrop } from "./HomepageCloudburstBackdrop";
+import { HomepageFloatopiaOrbital3D } from "./HomepageFloatopiaOrbital3D";
+import "./homepage-12.css";
 import type { HomeFeedItem } from "@/app/api/home-feed/route";
 import {
   COMPANY_CONTACT,
@@ -28,6 +30,36 @@ function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/);
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+/** Element 2: Wordflow — Staggered word-by-word text reveal */
+function WordflowText({
+  text,
+  className = "",
+  immediate = false,
+}: {
+  text: string;
+  className?: string;
+  immediate?: boolean;
+}) {
+  const words = text.split(" ");
+  return (
+    <span
+      className={className}
+      data-wordflow={immediate ? "immediate" : "scroll"}
+    >
+      {words.map((word, idx) => (
+        <span
+          key={`${word}-${idx}`}
+          data-wordflow-word=""
+          className="inline-block will-change-transform"
+        >
+          {word}
+          {idx < words.length - 1 ? "\u00A0" : ""}
+        </span>
+      ))}
+    </span>
+  );
 }
 
 const REVIEWER_COLORS = [
@@ -110,7 +142,7 @@ export function HomepageExperience({
     return () => observer.disconnect();
   }, [hasMoreFeed, loadMoreFeed]);
 
-  // GSAP + ScrollTrigger (Pourmotion staggered reveals + Parallaxia depth layers)
+  // GSAP + ScrollTrigger orchestration for Wordflow, Scrollscape, Imageveil, Bluehorizon, Softglide & Revealcraft
   useEffect(() => {
     const container = rootRef.current;
     if (!container) return;
@@ -123,17 +155,99 @@ export function HomepageExperience({
     const mobileView = window.innerWidth < 768;
 
     const ctx = gsap.context(() => {
-      // Staggered editorial reveals
-      gsap.utils.toArray<HTMLElement>("[data-home-reveal]").forEach((el) => {
+      // Element 2: Wordflow — Immediate hero word stagger
+      gsap.utils.toArray<HTMLElement>('[data-wordflow="immediate"]').forEach((block) => {
+        const words = block.querySelectorAll<HTMLElement>("[data-wordflow-word]");
+        if (!words.length) return;
         gsap.fromTo(
-          el,
-          { opacity: 0, y: 24 },
+          words,
+          { opacity: 0, y: 18 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.72,
+            duration: 0.55,
+            stagger: 0.045,
             ease: "power3.out",
             clearProps: "transform",
+          }
+        );
+      });
+
+      // Element 2: Wordflow — Scroll-triggered word stagger for section headings
+      gsap.utils.toArray<HTMLElement>('[data-wordflow="scroll"]').forEach((block) => {
+        const words = block.querySelectorAll<HTMLElement>("[data-wordflow-word]");
+        if (!words.length) return;
+        gsap.fromTo(
+          words,
+          { opacity: 0, y: 16 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.04,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: block,
+              start: "top 88%",
+              once: true,
+            },
+          }
+        );
+      });
+
+      // Element 9: Softglide — Smooth section transitions
+      gsap.utils.toArray<HTMLElement>("[data-softglide]").forEach((section) => {
+        gsap.fromTo(
+          section,
+          { opacity: 0.85, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.75,
+            ease: "power2.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 92%",
+              once: true,
+            },
+          }
+        );
+      });
+
+      // Element 12: Revealcraft — Scroll-triggered content reveals
+      gsap.utils.toArray<HTMLElement>("[data-revealcraft]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 24, scale: 0.985 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.68,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 89%",
+              once: true,
+            },
+          }
+        );
+      });
+
+      // Element 7: Imageveil — Mask-based image reveal via clip-path
+      gsap.utils.toArray<HTMLElement>("[data-imageveil]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { clipPath: "inset(0 100% 0 0 round 1rem)", opacity: 0.4 },
+          {
+            clipPath: "inset(0 0% 0 0 round 1rem)",
+            opacity: 1,
+            duration: 0.85,
+            ease: "power3.inOut",
+            clearProps: "clipPath",
             scrollTrigger: {
               trigger: el,
               start: "top 88%",
@@ -143,30 +257,47 @@ export function HomepageExperience({
         );
       });
 
-      // Parallaxia depth layers (desktop/tablet only to keep mobile crisp & fast)
+      // Element 8: Bluehorizon — Expanding gradient background on scroll
+      gsap.utils.toArray<HTMLElement>("[data-bluehorizon]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { scale: 0.38, opacity: 0.35 },
+          {
+            scale: 1.04,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el.parentElement ?? el,
+              start: "top 90%",
+              end: "center 45%",
+              scrub: 0.6,
+            },
+          }
+        );
+      });
+
+      // Element 5: Scrollscape — Layered parallax scrolling (desktop/tablet)
       if (!mobileView) {
-        gsap.utils
-          .toArray<HTMLElement>("[data-home-parallax]")
-          .forEach((el) => {
-            const speed = Number(el.dataset.homeParallax || "20");
-            gsap.to(el, {
-              y: -speed,
-              ease: "none",
-              scrollTrigger: {
-                trigger: el,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.6,
-              },
-            });
+        gsap.utils.toArray<HTMLElement>("[data-scrollscape]").forEach((el) => {
+          const speed = Number(el.dataset.scrollscape || "24");
+          gsap.to(el, {
+            y: -speed,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.6,
+            },
           });
+        });
       }
     }, container);
 
     return () => ctx.revert();
   }, []);
 
-  // Followform: zero-rerender cursor spotlight via CSS variables
+  // Cursor spotlight via CSS variables (zero re-renders)
   const handleSpotlightMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch") return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -179,30 +310,32 @@ export function HomepageExperience({
       ref={rootRef}
       className="relative text-[#181520] selection:bg-blue-600/15 selection:text-blue-900 overflow-x-clip"
     >
-      {/* BLOOMSCAPE: Living animated flower & garden landscape across the entire homepage */}
-      <HomepageBloomscapeCanvas />
+      {/* ELEMENTS 1 & 4: Cloudburst (Soft Gradient Morphing) + Glasswave (Moving Frosted Glass Panels) */}
+      <HomepageCloudburstBackdrop />
 
-      {/* HERO: Clean typography & KPIs over Bloomscape */}
-      <section className="relative z-10 overflow-hidden py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-10">
+      {/* HERO: Wordflow + Typepulse + Floatopia 3D Objects + KPI Cards */}
+      <section className="relative z-10 overflow-x-clip py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-10">
         <div className="max-w-7xl mx-auto">
-          <div className="pt-4 pb-12 relative z-10">
-            <div className="text-center max-w-4xl mx-auto">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] text-[#181520] bg-white/85 border border-[#181520]/10 mb-8 shadow-2xs backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.03]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pb-12">
+            {/* Hero Copy & CTAs */}
+            <div className="lg:col-span-7 text-center lg:text-left relative z-10">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] text-[#181520] bg-white/85 border border-[#181520]/10 mb-7 shadow-2xs backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.03]">
                 <span className="w-2 h-2 rounded-full bg-[#2563eb]" />
                 <span>International Technology &amp; Growth Agency</span>
               </div>
 
-              <h1 className="font-display text-4xl sm:text-6xl lg:text-[5.25rem] font-bold text-[#181520] tracking-[-0.035em] leading-[1.02] mb-6">
-                We Build Digital
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[4.5rem] xl:text-[5rem] font-bold text-[#181520] tracking-[-0.035em] leading-[1.04] mb-6">
+                <WordflowText text="We Build Digital" immediate />
                 <br />
-                Experiences
+                <WordflowText text="Experiences" immediate />
                 <br />
-                <span className="bg-gradient-to-r from-[#2563eb] via-[#4f46e5] to-[#0284c7] bg-clip-text text-transparent">
-                  That Drive Growth
+                {/* Element 10: Typepulse animated typography */}
+                <span className="typepulse-text">
+                  <WordflowText text="That Drive Growth" immediate />
                 </span>
               </h1>
 
-              <p className="text-base sm:text-xl text-[#5d606e] max-w-3xl mx-auto leading-relaxed mb-10 font-normal">
+              <p className="text-base sm:text-xl text-[#5d606e] max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-9 font-normal">
                 WebNote Technologies is a leading global digital engineering
                 agency. We specialize in enterprise-grade web development,
                 scalable mobile applications, and strategic digital marketing
@@ -210,7 +343,7 @@ export function HomepageExperience({
                 measurable results for industry leaders.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                 <Link
                   href="/contact"
                   className="group w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-8 py-4 rounded-full text-sm sm:text-base font-semibold text-white bg-[#181520] hover:bg-[#2563eb] shadow-lg shadow-[#181520]/10 hover:shadow-blue-500/25 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:scale-[1.02]"
@@ -237,49 +370,71 @@ export function HomepageExperience({
                   <span>Explore Capabilities</span>
                 </Link>
               </div>
+            </div>
 
-              {/* Wobblix + Scowlby KPI Cards */}
-              <div className="pt-8 border-t border-[#181520]/12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 text-left">
-                <div className="p-4 sm:p-5 noomo-glass rounded-2xl transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1">
-                  <div className="font-display text-xl sm:text-2xl font-bold text-[#181520] tabular-nums">
-                    99.98%
-                  </div>
-                  <div className="text-2xs sm:text-xs text-[#5d606e] font-medium mt-0.5">
-                    Production SLA Guarantee
-                  </div>
-                </div>
-                <div className="p-4 sm:p-5 noomo-glass rounded-2xl transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1">
-                  <div className="font-display text-xl sm:text-2xl font-bold text-[#2563eb] tabular-nums">
-                    120+
-                  </div>
-                  <div className="text-2xs sm:text-xs text-[#5d606e] font-medium mt-0.5">
-                    Global Enterprise Deployments
-                  </div>
-                </div>
-                <div className="p-4 sm:p-5 noomo-glass rounded-2xl transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1">
-                  <div className="font-display text-xl sm:text-2xl font-bold text-[#181520] tabular-nums">
-                    &lt; 0.8s
-                  </div>
-                  <div className="text-2xs sm:text-xs text-[#5d606e] font-medium mt-0.5">
-                    Core Web Vitals Benchmark
-                  </div>
-                </div>
-                <div className="p-4 sm:p-5 noomo-glass rounded-2xl transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1">
-                  <div className="font-display text-xl sm:text-2xl font-bold text-emerald-600">
-                    24/7
-                  </div>
-                  <div className="text-2xs sm:text-xs text-[#5d606e] font-medium mt-0.5">
-                    Enterprise Support &amp; Uptime
-                  </div>
-                </div>
+            {/* Element 3: Floatopia — Floating 3D Objects Stage */}
+            <div
+              data-scrollscape="18"
+              className="lg:col-span-5 relative h-[280px] sm:h-[360px] lg:h-[440px] rounded-3xl noomo-glass border border-white/85 shadow-[0_24px_60px_-18px_rgba(37,99,235,0.16)] overflow-hidden"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-500/10 via-indigo-500/5 to-cyan-400/10"
+              />
+              <HomepageFloatopiaOrbital3D
+                mode="floatopia"
+                className="w-full h-full"
+              />
+              <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] font-semibold text-[#5d606e] bg-white/75 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#181520]/10">
+                <span>Interactive 3D Engineering Core</span>
+                <span className="text-[#2563eb]">Move pointer to tilt</span>
+              </div>
+            </div>
+          </div>
+
+          {/* KPI Cards */}
+          <div className="pt-8 border-t border-[#181520]/12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 text-left">
+            <div className="p-4 sm:p-5 noomo-glass rounded-2xl transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1">
+              <div className="font-display text-xl sm:text-2xl font-bold text-[#181520] tabular-nums">
+                99.98%
+              </div>
+              <div className="text-2xs sm:text-xs text-[#5d606e] font-medium mt-0.5">
+                Production SLA Guarantee
+              </div>
+            </div>
+            <div className="p-4 sm:p-5 noomo-glass rounded-2xl transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1">
+              <div className="font-display text-xl sm:text-2xl font-bold text-[#2563eb] tabular-nums">
+                120+
+              </div>
+              <div className="text-2xs sm:text-xs text-[#5d606e] font-medium mt-0.5">
+                Global Enterprise Deployments
+              </div>
+            </div>
+            <div className="p-4 sm:p-5 noomo-glass rounded-2xl transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1">
+              <div className="font-display text-xl sm:text-2xl font-bold text-[#181520] tabular-nums">
+                &lt; 0.8s
+              </div>
+              <div className="text-2xs sm:text-xs text-[#5d606e] font-medium mt-0.5">
+                Core Web Vitals Benchmark
+              </div>
+            </div>
+            <div className="p-4 sm:p-5 noomo-glass rounded-2xl transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1">
+              <div className="font-display text-xl sm:text-2xl font-bold text-emerald-600">
+                24/7
+              </div>
+              <div className="text-2xs sm:text-xs text-[#5d606e] font-medium mt-0.5">
+                Enterprise Support &amp; Uptime
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 2: Flowmorph Continuous Devicon Marquee */}
-      <section className="py-8 relative z-10 overflow-hidden bg-white/55 backdrop-blur-md border-y border-[#181520]/10">
+      {/* SECTION 2: Continuous Devicon Marquee */}
+      <section
+        data-softglide
+        className="py-8 relative z-10 overflow-hidden bg-white/55 backdrop-blur-md border-y border-[#181520]/10"
+      >
         <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-r from-[#e8eef9] to-transparent z-20 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-l from-[#e8eef9] to-transparent z-20 pointer-events-none" />
 
@@ -306,18 +461,20 @@ export function HomepageExperience({
         </div>
       </section>
 
-      {/* SECTION 01: Foldspace Asymmetric Editorial Capabilities */}
-      <section className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/30 backdrop-blur-[2px]">
-        {/* Wildbloom organic ambient backdrop */}
+      {/* SECTION 01: Cardflow Stacking Service Cards + Sticky Preview */}
+      <section
+        data-softglide
+        className="py-20 sm:py-28 relative z-10 overflow-x-clip bg-white/35 backdrop-blur-[2px]"
+      >
         <div
           aria-hidden="true"
-          data-home-parallax="24"
+          data-scrollscape="28"
           className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-300/20 blur-3xl"
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <div
-            data-home-reveal
+            data-revealcraft
             className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16"
           >
             <div className="max-w-2xl">
@@ -331,7 +488,10 @@ export function HomepageExperience({
                 </span>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181520] tracking-[-0.03em] leading-[1.06]">
-                Engineered for High-Stakes Performance
+                <WordflowText text="Engineered for" />{" "}
+                <span className="typepulse-text">
+                  <WordflowText text="High-Stakes Performance" />
+                </span>
               </h2>
             </div>
 
@@ -357,23 +517,28 @@ export function HomepageExperience({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Left Interactive List */}
-            <div className="lg:col-span-7 border-t border-[#181520]/12">
+            {/* Element 6: Cardflow — Stacking Service Cards */}
+            <div className="lg:col-span-7 space-y-4">
               {featuredServices.map((service, idx) => {
                 const isActive = idx === activeServiceIdx;
                 return (
                   <div
                     key={service.slug}
-                    data-home-reveal
+                    data-revealcraft
                     onMouseEnter={() => setActiveServiceIdx(idx)}
+                    style={{
+                      top: `${96 + idx * 14}px`,
+                      zIndex: idx + 1,
+                    }}
+                    className="lg:sticky transition-transform duration-300"
                   >
                     <Link
                       href={`/what-we-do/${service.slug}`}
                       onFocus={() => setActiveServiceIdx(idx)}
-                      className={`noomo-row group block py-6 px-3 sm:px-5 rounded-2xl transition-all duration-300 ${
+                      className={`group block py-6 px-5 sm:px-6 rounded-3xl border transition-all duration-300 backdrop-blur-xl ${
                         isActive
-                          ? "bg-white/75 shadow-sm border-transparent"
-                          : ""
+                          ? "bg-white/95 border-[#2563eb]/35 shadow-[0_20px_50px_-15px_rgba(37,99,235,0.2)]"
+                          : "bg-white/85 border-[#181520]/10 shadow-sm hover:border-[#2563eb]/30"
                       }`}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -400,7 +565,7 @@ export function HomepageExperience({
                           </div>
                         </div>
 
-                        <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-[#181520] group-hover:text-[#2563eb] px-4 py-2 rounded-full border border-[#181520]/15 group-hover:border-[#2563eb] bg-white/80 transition-all shrink-0 self-start sm:self-center">
+                        <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-[#181520] group-hover:text-[#2563eb] px-4 py-2 rounded-full border border-[#181520]/15 group-hover:border-[#2563eb] bg-white/90 transition-all shrink-0 self-start sm:self-center">
                           <span>Explore</span>
                           <span className="group-hover:translate-x-1 transition-transform">
                             &rarr;
@@ -413,7 +578,7 @@ export function HomepageExperience({
               })}
             </div>
 
-            {/* Right Foldspace Overlapping Sticky Preview Card (Desktop) */}
+            {/* Right Sticky Preview Card (Desktop) */}
             <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-24">
               <div
                 onPointerMove={handleSpotlightMove}
@@ -464,23 +629,26 @@ export function HomepageExperience({
         </div>
       </section>
 
-      {/* SECTION 02: Full-Stack Architecture + IconCloud + Parallaxia */}
-      <section className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/40 backdrop-blur-sm border-t border-[#181520]/10">
+      {/* SECTION 02: Full-Stack Architecture + Imageveil + IconCloud + Orbital Drift */}
+      <section
+        data-softglide
+        className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/40 backdrop-blur-sm border-t border-[#181520]/10"
+      >
         <div
           aria-hidden="true"
-          data-home-parallax="30"
+          data-scrollscape="30"
           className="pointer-events-none absolute top-12 left-10 w-80 h-80 bg-blue-300/20 rounded-full blur-3xl"
         />
         <div
           aria-hidden="true"
-          data-home-parallax="18"
+          data-scrollscape="18"
           className="pointer-events-none absolute bottom-10 right-10 w-[440px] h-[440px] bg-indigo-300/20 rounded-full blur-3xl"
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
-          <div data-home-reveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div data-revealcraft className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181520] tracking-[-0.03em] leading-[1.08] mb-5">
-              Modern Full-Stack Architecture Built on Tested Standards
+              <WordflowText text="Modern Full-Stack Architecture Built on Tested Standards" />
             </h2>
             <p className="text-base sm:text-lg text-[#5d606e] leading-relaxed font-normal max-w-2xl mx-auto">
               We design and engineer resilient platforms that eliminate
@@ -491,12 +659,16 @@ export function HomepageExperience({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Element 7: Imageveil — Mask-based image reveal */}
             <div
-              data-home-parallax="18"
-              data-home-reveal
+              data-scrollscape="18"
+              data-revealcraft
               className="lg:col-span-6 flex items-center justify-center relative"
             >
-              <div className="relative w-full max-w-[440px] sm:max-w-[480px] lg:max-w-none flex flex-col items-center">
+              <div
+                data-imageveil
+                className="relative w-full max-w-[440px] sm:max-w-[480px] lg:max-w-none flex flex-col items-center rounded-2xl overflow-hidden"
+              >
                 <Image
                   src="/images/smiling-professional-laptop.png"
                   alt="WebNote Technologies Solutions Architect"
@@ -508,37 +680,62 @@ export function HomepageExperience({
               </div>
             </div>
 
+            {/* IconCloud + Element 11: Orbital Drift ambient 3D satellites */}
             <div
-              data-home-reveal
+              data-revealcraft
               className="lg:col-span-6 flex items-center justify-center relative"
             >
-              <div className="relative flex w-full items-center justify-center">
-                <React.Suspense fallback={<div className="h-[350px] w-full" />}>
-                  <IconCloud iconSlugs={techSlugs} />
-                </React.Suspense>
+              <div className="relative flex w-full min-h-[340px] sm:min-h-[380px] items-center justify-center">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-75"
+                >
+                  <HomepageFloatopiaOrbital3D
+                    mode="orbital"
+                    className="w-full h-full"
+                  />
+                </div>
+                <div className="relative z-10 w-full flex items-center justify-center">
+                  <React.Suspense fallback={<div className="h-[350px] w-full" />}>
+                    <IconCloud iconSlugs={techSlugs} />
+                  </React.Suspense>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION: Chromatica + Followform Enterprise Growth & GEO Banner */}
-      <section className="py-16 sm:py-24 relative z-10 overflow-hidden px-4 sm:px-8 bg-white/25 backdrop-blur-[2px]">
-        <div data-home-reveal className="max-w-7xl mx-auto">
+      {/* SECTION: Bluehorizon Expanding Gradient + Enterprise Growth & GEO Banner */}
+      <section
+        data-softglide
+        className="py-16 sm:py-24 relative z-10 overflow-hidden px-4 sm:px-8 bg-white/25 backdrop-blur-[2px]"
+      >
+        <div data-revealcraft className="max-w-7xl mx-auto">
           <div
             onPointerMove={handleSpotlightMove}
-            className="rounded-3xl noomo-glass p-8 sm:p-14 lg:p-20 border border-white/90 relative overflow-hidden shadow-[0_24px_60px_-15px_rgba(16,185,129,0.12)]"
+            className="rounded-3xl noomo-glass p-8 sm:p-14 lg:p-20 border border-white/90 relative overflow-hidden shadow-[0_24px_60px_-15px_rgba(37,99,235,0.14)]"
             style={{
               backgroundImage:
-                "radial-gradient(360px circle at var(--mx, 50%) var(--my, 40%), rgba(16, 185, 129, 0.10), transparent 70%)",
+                "radial-gradient(360px circle at var(--mx, 50%) var(--my, 40%), rgba(37, 99, 235, 0.10), transparent 70%)",
             }}
           >
+            {/* Element 8: Bluehorizon — Expanding Gradient Background */}
+            <div
+              aria-hidden="true"
+              data-bluehorizon
+              className="pointer-events-none absolute -inset-12 rounded-full bg-gradient-to-br from-blue-500/20 via-indigo-400/18 to-cyan-400/20 blur-2xl origin-center"
+            />
+
             <div className="max-w-4xl mx-auto text-center relative z-10">
               <span className="inline-block text-xs font-bold uppercase tracking-[0.14em] text-emerald-700 bg-emerald-50/90 backdrop-blur-md px-4 py-1.5 rounded-full border border-emerald-200/80">
                 Enterprise Growth &amp; GEO
               </span>
               <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-[#181520] mt-5 mb-6 tracking-[-0.03em] leading-[1.08]">
-                Digital Marketing &amp; GEO Built for Measurable Revenue
+                <WordflowText text="Digital Marketing & GEO Built for" />{" "}
+                <span className="typepulse-text">
+                  <WordflowText text="Measurable Revenue" />
+                </span>
               </h2>
               <p className="text-sm sm:text-lg text-[#5d606e] max-w-2xl mx-auto mb-8 leading-relaxed font-normal">
                 From technical SEO and Google Ads management to Generative Engine
@@ -565,11 +762,14 @@ export function HomepageExperience({
         </div>
       </section>
 
-      {/* SECTION 03: Selected Work + Infinite Scroll Discovery Feed */}
-      <section className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/40 backdrop-blur-sm border-t border-[#181520]/10">
+      {/* SECTION 03: Selected Work + Imageveil + Infinite Scroll Discovery Feed */}
+      <section
+        data-softglide
+        className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/40 backdrop-blur-sm border-t border-[#181520]/10"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <div
-            data-home-reveal
+            data-revealcraft
             className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16"
           >
             <div className="max-w-2xl">
@@ -583,7 +783,7 @@ export function HomepageExperience({
                 </span>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181520] tracking-[-0.03em] leading-[1.06] mb-3">
-                Digital Solutions That Deliver Enterprise Value
+                <WordflowText text="Digital Solutions That Deliver Enterprise Value" />
               </h2>
               <p className="text-sm sm:text-base text-[#5d606e] leading-relaxed">
                 Explore our proven track record of delivering enterprise-grade
@@ -614,13 +814,16 @@ export function HomepageExperience({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-9">
-            {feedItems.map((project) => (
+            {feedItems.map((project, idx) => (
               <div
                 key={project.id}
                 className="group h-full flex flex-col justify-between p-4 rounded-3xl noomo-glass transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 animate-in fade-in slide-in-from-bottom-3"
               >
                 <div>
-                  <div className="relative w-full h-52 sm:h-56 bg-[#dae2f2] overflow-hidden rounded-2xl border border-[#181520]/10 mb-5">
+                  <div
+                    data-imageveil={idx < 6 ? "" : undefined}
+                    className="relative w-full h-52 sm:h-56 bg-[#dae2f2] overflow-hidden rounded-2xl border border-[#181520]/10 mb-5"
+                  >
                     <Image
                       src={project.image}
                       alt={project.title}
@@ -645,7 +848,9 @@ export function HomepageExperience({
 
                     <div className="space-y-2 mb-5">
                       <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#5d606e]">
-                        {project.kind === "Engineering Insight" ? "Article Details" : "Integrated Toolchain"}
+                        {project.kind === "Engineering Insight"
+                          ? "Article Details"
+                          : "Integrated Toolchain"}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {project.tags.map((tech) => (
@@ -682,7 +887,10 @@ export function HomepageExperience({
           </div>
 
           {/* Infinite Scroll Sentinel, Loading Indicator & End-of-Feed Message */}
-          <div ref={feedSentinelRef} className="mt-10 flex flex-col items-center justify-center text-center min-h-[56px]">
+          <div
+            ref={feedSentinelRef}
+            className="mt-10 flex flex-col items-center justify-center text-center min-h-[56px]"
+          >
             {isLoadingMore && (
               <div
                 role="status"
@@ -696,7 +904,10 @@ export function HomepageExperience({
             {!hasMoreFeed && !isLoadingMore && (
               <p className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/80 border border-[#181520]/10 text-xs font-semibold text-[#5d606e] backdrop-blur-sm">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span>All {feedItems.length} featured solutions, case studies &amp; engineering insights loaded.</span>
+                <span>
+                  All {feedItems.length} featured solutions, case studies &amp;
+                  engineering insights loaded.
+                </span>
               </p>
             )}
           </div>
@@ -704,16 +915,19 @@ export function HomepageExperience({
       </section>
 
       {/* SECTION: Client Feedback */}
-      <section className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/30 backdrop-blur-[2px] border-t border-[#181520]/10">
+      <section
+        data-softglide
+        className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/30 backdrop-blur-[2px] border-t border-[#181520]/10"
+      >
         <div
-          data-home-reveal
+          data-revealcraft
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10 mb-12 sm:mb-16 text-center"
         >
           <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 backdrop-blur-md px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs">
             Client Feedback
           </span>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181520] mt-4 tracking-[-0.03em]">
-            Trusted by Technical Leaders
+            <WordflowText text="Trusted by Technical Leaders" />
           </h2>
           <p className="text-[#5d606e] mt-3 sm:mt-4 leading-relaxed font-normal text-sm sm:text-base lg:text-lg max-w-2xl mx-auto px-2">
             Genuine verified customer reviews and experiences working with
@@ -800,15 +1014,21 @@ export function HomepageExperience({
       </section>
 
       {/* SECTION: Global Network + 3D Globe */}
-      <section className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/40 backdrop-blur-sm border-t border-[#181520]/10">
+      <section
+        data-softglide
+        className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/40 backdrop-blur-sm border-t border-[#181520]/10"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div data-home-reveal>
+            <div data-revealcraft>
               <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#181520] bg-white/85 backdrop-blur-md px-4 py-1.5 rounded-full border border-[#181520]/10 shadow-2xs">
                 Global Network
               </span>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#181520] mt-4 mb-6 tracking-[-0.03em] leading-[1.08]">
-                Ready to Accelerate Your Digital Roadmap?
+                <WordflowText text="Ready to Accelerate Your" />{" "}
+                <span className="typepulse-text">
+                  <WordflowText text="Digital Roadmap?" />
+                </span>
               </h2>
               <p className="text-[#5d606e] leading-relaxed mb-8 font-normal text-base">
                 Speak directly with our solutions architects. We provide
@@ -879,7 +1099,7 @@ export function HomepageExperience({
             </div>
 
             <div
-              data-home-parallax="16"
+              data-scrollscape="16"
               className="h-[280px] sm:h-[380px] lg:h-[460px] rounded-3xl noomo-glass p-3 relative overflow-hidden flex items-center justify-center"
             >
               <GlobalGlobe3DCanvas className="w-full h-full" />
