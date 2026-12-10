@@ -14,6 +14,8 @@ import { ServiceGradientBackdrop } from "@/components/motion/ServiceGradientBack
 import { WebDevVideoBackground } from "@/components/motion/WebDevVideoBackground";
 import { WebDevOverview3DCanvas } from "@/components/canvas3d/WebDevOverview3DCanvas";
 import { getServiceGradientTheme } from "@/data/serviceThemes";
+import { getServiceAnimationIdentity } from "@/data/serviceAnimationIdentities";
+import { ServiceIdentityMotion } from "@/components/motion/ServiceIdentityMotion";
 import {
   NoomoParallaxFrame,
   NoomoReveal,
@@ -171,9 +173,13 @@ const FAQS = [
 export default function WebDevelopmentServicePage() {
   const otherServices = SERVICES_CATALOG.filter((s) => s.slug !== "web-development").slice(0, 3);
   const theme = getServiceGradientTheme("web-development");
+  const identity = getServiceAnimationIdentity("web-development");
 
   return (
-    <div className="relative text-[#181520] selection:bg-blue-600/15 selection:text-blue-900">
+    <ServiceIdentityMotion
+      identity={identity}
+      className="relative text-[#181520] selection:bg-blue-600/15 selection:text-blue-900"
+    >
       <WebDevVideoBackground />
       <ScrollProgressBar gradientClassName={theme.progressBar} />
       <section className="relative z-10 pt-10 pb-16 lg:pt-14 lg:pb-24 overflow-hidden border-b border-[#181520]/10">
@@ -193,9 +199,18 @@ export default function WebDevelopmentServicePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6 flex flex-col justify-center">
               <FadeSlideIn trigger="mount" y={10}>
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] bg-white/85 text-[#181520] border border-[#181520]/10 shadow-2xs mb-4 backdrop-blur-sm self-start">
-                  <span className="w-2 h-2 rounded-full bg-[#2563eb]" />
-                  <span>Enterprise Full-Stack Web Architecture</span>
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] bg-white/85 text-[#181520] border border-[#181520]/10 shadow-2xs backdrop-blur-sm">
+                    <span className="w-2 h-2 rounded-full bg-[#2563eb] service-pulse-dot" />
+                    <span>Enterprise Full-Stack Web Architecture</span>
+                  </div>
+                  {identity && (
+                    <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-blue-50/90 to-violet-50/90 text-indigo-700 border border-indigo-200/70 shadow-2xs backdrop-blur-sm">
+                      <span>{identity.creativeEffectName}</span>
+                      <span className="text-indigo-400">&middot;</span>
+                      <span className="text-blue-700">{identity.identity}</span>
+                    </div>
+                  )}
                 </div>
               </FadeSlideIn>
 
@@ -480,6 +495,6 @@ export default function WebDevelopmentServicePage() {
           </div>
         </div>
       </section>
-    </div>
+    </ServiceIdentityMotion>
   );
 }

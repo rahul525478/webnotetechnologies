@@ -3,7 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 import type { UnifiedPageData } from "@/data/expandedPages";
 import { getServiceGradientTheme } from "@/data/serviceThemes";
+import { getServiceAnimationIdentity } from "@/data/serviceAnimationIdentities";
 import { ServiceGradientBackdrop } from "@/components/motion/ServiceGradientBackdrop";
+import { ServiceIdentityMotion } from "@/components/motion/ServiceIdentityMotion";
 import { WebDevVideoBackground } from "@/components/motion/WebDevVideoBackground";
 import { TechMarqueeStrip } from "@/components/motion/TechMarqueeStrip";
 import {
@@ -21,13 +23,16 @@ interface ExpandedDetailViewProps {
 
 export function ExpandedDetailView({ data, heroVisual }: ExpandedDetailViewProps) {
   const theme = getServiceGradientTheme(data.themeSlug);
+  const identity =
+    data.kind === "service" ? getServiceAnimationIdentity(data.slug) : null;
   const parentHref = data.kind === "service" ? "/what-we-do" : "/technicals";
   const parentLabel = data.kind === "service" ? "What We Do" : "Technologies";
   const baseRoute = data.kind === "service" ? "/what-we-do" : "/technicals";
   const hasWebDevVideo = data.kind === "service" && data.category === "Web Development";
 
   return (
-    <div
+    <ServiceIdentityMotion
+      identity={identity}
       className={`${
         hasWebDevVideo ? "bg-transparent" : "noomo-canvas"
       } text-[#181520] selection:bg-blue-600/15 selection:text-blue-900 relative`}
@@ -54,9 +59,18 @@ export function ExpandedDetailView({ data, heroVisual }: ExpandedDetailViewProps
                   <span className="text-[#181520] font-bold">{data.title}</span>
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] bg-white/85 text-[#181520] border border-[#181520]/10 shadow-2xs mb-4 backdrop-blur-sm">
-                  <span className={`w-2 h-2 rounded-full ${theme.accentDot}`} />
-                  <span>{data.category}</span>
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] bg-white/85 text-[#181520] border border-[#181520]/10 shadow-2xs backdrop-blur-sm">
+                    <span className={`w-2 h-2 rounded-full ${theme.accentDot} service-pulse-dot`} />
+                    <span>{data.category}</span>
+                  </div>
+                  {identity && (
+                    <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-blue-50/90 to-violet-50/90 text-indigo-700 border border-indigo-200/70 shadow-2xs backdrop-blur-sm">
+                      <span>{identity.creativeEffectName}</span>
+                      <span className="text-indigo-400">&middot;</span>
+                      <span className="text-blue-700">{identity.identity}</span>
+                    </div>
+                  )}
                 </div>
               </FadeSlideIn>
 
@@ -160,7 +174,10 @@ export function ExpandedDetailView({ data, heroVisual }: ExpandedDetailViewProps
             </FadeSlideIn>
 
             <NoomoReveal>
-              <div className="rounded-3xl overflow-hidden border border-[#181520]/10 bg-white/85 shadow-sm">
+              <div
+                data-service-media
+                className="rounded-3xl overflow-hidden border border-[#181520]/10 bg-white/85 shadow-sm"
+              >
                 <div className="relative w-full aspect-video bg-[#eef2fa]">
                   <Image
                     src={data.showcaseImage}
@@ -194,7 +211,7 @@ export function ExpandedDetailView({ data, heroVisual }: ExpandedDetailViewProps
               {data.whyWeUsePoints.map((pt, i) => (
                 <NoomoReveal key={i} delay={i * 0.05} className="h-full">
                   <SpotlightGlassCard className="p-5 h-full noomo-glass rounded-2xl">
-                    <div className="flex items-start gap-3">
+                    <div data-service-card className="flex items-start gap-3">
                       <span className="w-7 h-7 rounded-full bg-white/90 text-[#2563eb] border border-[#181520]/10 text-xs font-mono font-bold flex items-center justify-center shrink-0">
                         0{i + 1}
                       </span>
@@ -225,7 +242,7 @@ export function ExpandedDetailView({ data, heroVisual }: ExpandedDetailViewProps
             <div className="border-t border-[#181520]/12">
               {data.stages.map((stage, idx) => (
                 <NoomoReveal key={stage.phase} delay={idx * 0.05}>
-                  <div className="noomo-row py-6 px-3 sm:px-5 rounded-xl group">
+                  <div data-service-card className="noomo-row py-6 px-3 sm:px-5 rounded-xl group">
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start">
                       <div className="md:col-span-5 flex items-center space-x-3">
                         <span className="w-8 h-8 rounded-full bg-white/90 text-[#2563eb] border border-[#181520]/12 text-xs font-mono font-bold tabular-nums flex items-center justify-center shrink-0">
@@ -405,6 +422,6 @@ export function ExpandedDetailView({ data, heroVisual }: ExpandedDetailViewProps
           </div>
         </div>
       </section>
-    </div>
+    </ServiceIdentityMotion>
   );
 }

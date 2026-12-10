@@ -1,0 +1,122 @@
+/* Per-Service Word Style & Signature Animation Styles (Light Blue & Lavender Theme) */
+
+[data-service-identity] {
+  font-family: var(--service-body-font, var(--font-geist-sans)), system-ui, sans-serif;
+}
+
+[data-service-identity] h1,
+[data-service-identity] h2,
+[data-service-identity] h3,
+[data-service-identity] .font-display {
+  font-family: var(--service-heading-font, var(--font-display)), system-ui, sans-serif;
+}
+
+[data-service-identity] .font-mono {
+  font-family: var(--service-mono-font, var(--font-geist-mono)), monospace;
+}
+
+/* Condensed display tuning for Bebas Neue (2D, 3D Motion & Video Editing) */
+[data-signature-mode="motionverse-3d"] h1,
+[data-signature-mode="motionverse-3d"] h2 {
+  letter-spacing: 0.025em;
+}
+
+/* Pixel Horizon: Subtle animated architectural grid lines */
+@keyframes serviceGridDrift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 48px 48px;
+  }
+}
+
+.service-grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: serviceGridDrift 22s linear infinite;
+}
+
+/* Soft Blue & Lavender Ambient Orb Motion */
+@keyframes serviceLavenderFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+.service-lavender-orb {
+  animation: serviceLavenderFloat 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Codeflow Canvas: Interactive Grid Hover & 3D Tilt */
+[data-signature-mode="codeflow-canvas"] .noomo-glass {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+@media (hover: hover) {
+  [data-signature-mode="codeflow-canvas"] .noomo-glass:hover {
+    transform: perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-4px);
+    box-shadow: 0 22px 45px -16px rgba(99, 102, 241, 0.22);
+  }
+}
+
+/* Shopwave Motion: Product Image Zoom */
+[data-signature-mode="shopwave-motion"] img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  [data-signature-mode="shopwave-motion"] img:hover {
+    transform: scale(1.045);
+  }
+}
+
+/* Wordflow Studio: Animated Editorial Underline */
+@keyframes editorialUnderline {
+  0% {
+    transform: scaleX(0.2);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0.2);
+    opacity: 0.5;
+  }
+}
+
+.service-underline-anim {
+  transform-origin: left center;
+  animation: editorialUnderline 4.5s ease-in-out infinite;
+}
+
+/* Siteguard Pulse & Testflow Matrix: Status Pulse */
+@keyframes statusPulseRing {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(139, 92, 246, 0);
+  }
+}
+
+.service-pulse-dot {
+  animation: statusPulseRing 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-grid-lines,
+  .service-lavender-orb,
+  .service-underline-anim,
+  .service-pulse-dot {
+    animation: none !important;
+  }
+}

@@ -1,28 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "devicon/devicon.min.css";
 import "./globals.css";
+import { ALL_FONT_VARIABLES } from "./fonts";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/navigation/Footer";
 import { FloatingWhatsApp } from "@/components/chat/FloatingWhatsApp";
 import { NoomoPageTransition } from "@/components/motion/NoomoMotion";
 import { COMPANY_CONTACT } from "@/data/company";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 export const viewport: Viewport = {
   themeColor: "#e8eef9",
@@ -90,7 +74,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} overflow-x-hidden`}
+      className={`${ALL_FONT_VARIABLES} overflow-x-hidden`}
       suppressHydrationWarning
     >
       <body className="min-h-screen flex flex-col text-[#181520] selection:bg-blue-600/15 selection:text-blue-900 antialiased overflow-x-hidden w-full max-w-full">
