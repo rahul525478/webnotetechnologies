@@ -1,15 +1,16 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SculptureHero } from "@/components/canvas3d/SculptureHero";
 import { GlobalGlobe3DCanvas } from "@/components/canvas3d/GlobalGlobe3DCanvas";
 import { IconCloud } from "@/components/ui/interactive-icon-cloud";
 import { TechIcon } from "@/components/ui/TechIcon";
+import { HomepageBloomscapeCanvas } from "./HomepageBloomscapeCanvas";
+import type { HomeFeedItem } from "@/app/api/home-feed/route";
 import {
   COMPANY_CONTACT,
   CUSTOMER_REVIEWS,
@@ -18,12 +19,6 @@ import {
 } from "@/data/company";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const HomepagePrismaticaCanvas = dynamic(
-  () =>
-    import("./HomepagePrismaticaCanvas").then((m) => m.HomepagePrismaticaCanvas),
-  { ssr: false }
-);
 
 interface HomepageExperienceProps {
   marqueeTechs: { name: string; icon: string }[];
@@ -54,18 +49,67 @@ export function HomepageExperience({
   techSlugs,
 }: HomepageExperienceProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const feedSentinelRef = useRef<HTMLDivElement>(null);
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+
+  // Infinite Scroll state: initialized with SSR showcase items (pages 1 & 2 = 6 items)
+  const [feedItems, setFeedItems] = useState<HomeFeedItem[]>(() =>
+    ENTERPRISE_SHOWCASE_PROJECTS.map((p) => ({
+      id: `showcase-${p.id}`,
+      kind: "Showcase",
+      category: p.category,
+      title: p.title,
+      description: p.description,
+      image: p.image,
+      tags: p.technologies,
+      href: "/contact",
+      ctaLabel: "Discuss Similar System",
+    }))
+  );
+  const [nextPage, setNextPage] = useState(3);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [hasMoreFeed, setHasMoreFeed] = useState(true);
 
   const featuredServices = SERVICES_CATALOG.slice(0, 6);
   const activeService = featuredServices[activeServiceIdx] ?? featuredServices[0];
 
+  const loadMoreFeed = useCallback(async () => {
+    if (isLoadingMore || !hasMoreFeed) return;
+    setIsLoadingMore(true);
+    try {
+      const res = await fetch(`/api/home-feed?page=${nextPage}&limit=3`);
+      if (!res.ok) throw new Error("Failed to load feed");
+      const data = await res.json();
+      if (Array.isArray(data.items) && data.items.length > 0) {
+        setFeedItems((prev) => {
+          const seen = new Set(prev.map((x) => x.id));
+          const unique = data.items.filter((x: HomeFeedItem) => !seen.has(x.id));
+          return [...prev, ...unique];
+        });
+      }
+      setHasMoreFeed(Boolean(data.hasMore));
+      setNextPage((p) => p + 1);
+    } catch {
+      setHasMoreFeed(false);
+    } finally {
+      setIsLoadingMore(false);
+    }
+  }, [isLoadingMore, hasMoreFeed, nextPage]);
+
   useEffect(() => {
-    const updateSize = () => setIsMobile(window.innerWidth < 768);
-    updateSize();
-    window.addEventListener("resize", updateSize, { passive: true });
-    return () => window.removeEventListener("resize", updateSize);
-  }, []);
+    const sentinel = feedSentinelRef.current;
+    if (!sentinel || !hasMoreFeed) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          loadMoreFeed();
+        }
+      },
+      { rootMargin: "240px 0px" }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [hasMoreFeed, loadMoreFeed]);
 
   // GSAP + ScrollTrigger (Pourmotion staggered reveals + Parallaxia depth layers)
   useEffect(() => {
@@ -134,11 +178,13 @@ export function HomepageExperience({
   return (
     <div
       ref={rootRef}
-      className="text-[#181520] selection:bg-blue-600/15 selection:text-blue-900 overflow-x-clip"
+      className="relative text-[#181520] selection:bg-blue-600/15 selection:text-blue-900 overflow-x-clip"
     >
-      {/* HERO: Prismatica R3F + SculptureHero + Wildbloom organic layers */}
-      <div className="relative overflow-hidden">
-        <HomepagePrismaticaCanvas isMobile={isMobile} />
+      {/* BLOOMSCAPE: Living animated flower & garden landscape across the entire homepage */}
+      <HomepageBloomscapeCanvas />
+
+      {/* HERO: SculptureHero layered over Bloomscape */}
+      <div className="relative z-10 overflow-hidden">
         <SculptureHero
           src="/images/sculpture.webp"
           mobileSrc="/images/sculpture-mobile.webp"
@@ -260,7 +306,7 @@ export function HomepageExperience({
       </div>
 
       {/* SECTION 2: Flowmorph Continuous Devicon Marquee */}
-      <section className="py-8 relative overflow-hidden bg-white/65 backdrop-blur-md border-y border-[#181520]/10">
+      <section className="py-8 relative z-10 overflow-hidden bg-white/55 backdrop-blur-md border-y border-[#181520]/10">
         <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-r from-[#e8eef9] to-transparent z-20 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-l from-[#e8eef9] to-transparent z-20 pointer-events-none" />
 
@@ -288,7 +334,7 @@ export function HomepageExperience({
       </section>
 
       {/* SECTION 01: Foldspace Asymmetric Editorial Capabilities */}
-      <section className="py-20 sm:py-28 relative overflow-hidden noomo-canvas">
+      <section className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/30 backdrop-blur-[2px]">
         {/* Wildbloom organic ambient backdrop */}
         <div
           aria-hidden="true"
@@ -446,7 +492,7 @@ export function HomepageExperience({
       </section>
 
       {/* SECTION 02: Full-Stack Architecture + IconCloud + Parallaxia */}
-      <section className="py-20 sm:py-28 relative overflow-hidden bg-white/50 backdrop-blur-sm border-t border-[#181520]/10">
+      <section className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/40 backdrop-blur-sm border-t border-[#181520]/10">
         <div
           aria-hidden="true"
           data-home-parallax="30"
@@ -504,7 +550,7 @@ export function HomepageExperience({
       </section>
 
       {/* SECTION: Chromatica + Followform Enterprise Growth & GEO Banner */}
-      <section className="py-16 sm:py-24 relative overflow-hidden px-4 sm:px-8 noomo-canvas">
+      <section className="py-16 sm:py-24 relative z-10 overflow-hidden px-4 sm:px-8 bg-white/25 backdrop-blur-[2px]">
         <div data-home-reveal className="max-w-7xl mx-auto">
           <div
             onPointerMove={handleSpotlightMove}
@@ -546,8 +592,8 @@ export function HomepageExperience({
         </div>
       </section>
 
-      {/* SECTION 03: Selected Work */}
-      <section className="py-20 sm:py-28 relative overflow-hidden bg-white/50 backdrop-blur-sm border-t border-[#181520]/10">
+      {/* SECTION 03: Selected Work + Infinite Scroll Discovery Feed */}
+      <section className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/40 backdrop-blur-sm border-t border-[#181520]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <div
             data-home-reveal
@@ -595,11 +641,10 @@ export function HomepageExperience({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-9">
-            {ENTERPRISE_SHOWCASE_PROJECTS.map((project) => (
+            {feedItems.map((project) => (
               <div
                 key={project.id}
-                data-home-reveal
-                className="group h-full flex flex-col justify-between p-4 rounded-3xl noomo-glass transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5"
+                className="group h-full flex flex-col justify-between p-4 rounded-3xl noomo-glass transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 animate-in fade-in slide-in-from-bottom-3"
               >
                 <div>
                   <div className="relative w-full h-52 sm:h-56 bg-[#dae2f2] overflow-hidden rounded-2xl border border-[#181520]/10 mb-5">
@@ -610,7 +655,7 @@ export function HomepageExperience({
                       height={450}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-3 left-3">
+                    <div className="absolute top-3 left-3 flex items-center gap-1.5">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#181520] bg-white/90 backdrop-blur-md px-3 py-1 rounded-full border border-[#181520]/10 shadow-2xs">
                         {project.category}
                       </span>
@@ -627,15 +672,17 @@ export function HomepageExperience({
 
                     <div className="space-y-2 mb-5">
                       <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#5d606e]">
-                        Integrated Toolchain
+                        {project.kind === "Engineering Insight" ? "Article Details" : "Integrated Toolchain"}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
-                        {project.technologies.map((tech) => (
+                        {project.tags.map((tech) => (
                           <span
                             key={tech}
                             className="inline-flex items-center gap-1.5 text-xs bg-white/85 border border-[#181520]/10 text-[#181520] px-2.5 py-1 rounded-full font-medium"
                           >
-                            <TechIcon name={tech} className="text-sm" />
+                            {project.kind !== "Engineering Insight" && (
+                              <TechIcon name={tech} className="text-sm" />
+                            )}
                             <span>{tech}</span>
                           </span>
                         ))}
@@ -646,23 +693,45 @@ export function HomepageExperience({
 
                 <div className="pt-4 border-t border-[#181520]/10 flex items-center justify-between px-1">
                   <span className="text-2xs font-semibold text-[#5d606e]">
-                    Enterprise Reference Architecture
+                    {project.kind === "Showcase"
+                      ? "Enterprise Reference Architecture"
+                      : project.kind}
                   </span>
                   <Link
-                    href="/contact"
+                    href={project.href}
                     className="text-xs font-bold text-[#181520] group-hover:text-[#2563eb] flex items-center transition-colors"
                   >
-                    <span>Discuss Similar System &rarr;</span>
+                    <span>{project.ctaLabel} &rarr;</span>
                   </Link>
                 </div>
               </div>
             ))}
           </div>
+
+          {/* Infinite Scroll Sentinel, Loading Indicator & End-of-Feed Message */}
+          <div ref={feedSentinelRef} className="mt-10 flex flex-col items-center justify-center text-center min-h-[56px]">
+            {isLoadingMore && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/85 border border-[#181520]/10 text-xs font-bold text-[#181520] shadow-xs backdrop-blur-md"
+              >
+                <span className="w-4 h-4 rounded-full border-2 border-[#2563eb] border-t-transparent animate-spin" />
+                <span>Loading more solutions &amp; insights...</span>
+              </div>
+            )}
+            {!hasMoreFeed && !isLoadingMore && (
+              <p className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/80 border border-[#181520]/10 text-xs font-semibold text-[#5d606e] backdrop-blur-sm">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span>All {feedItems.length} featured solutions, case studies &amp; engineering insights loaded.</span>
+              </p>
+            )}
+          </div>
         </div>
       </section>
 
       {/* SECTION: Client Feedback */}
-      <section className="py-20 sm:py-28 relative overflow-hidden noomo-canvas border-t border-[#181520]/10">
+      <section className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/30 backdrop-blur-[2px] border-t border-[#181520]/10">
         <div
           data-home-reveal
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10 mb-12 sm:mb-16 text-center"
@@ -758,7 +827,7 @@ export function HomepageExperience({
       </section>
 
       {/* SECTION: Global Network + 3D Globe */}
-      <section className="py-20 sm:py-28 relative overflow-hidden bg-white/50 backdrop-blur-sm border-t border-[#181520]/10">
+      <section className="py-20 sm:py-28 relative z-10 overflow-hidden bg-white/40 backdrop-blur-sm border-t border-[#181520]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div data-home-reveal>
