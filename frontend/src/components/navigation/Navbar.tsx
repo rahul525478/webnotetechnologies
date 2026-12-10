@@ -113,8 +113,8 @@ export function Navbar() {
         ref={navRef}
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? "py-2 bg-[#f5f7fc]/90 backdrop-blur-xl border-b border-[#181520]/10 shadow-[0_6px_28px_-6px_rgba(24,21,32,0.06)]"
-            : "py-3 bg-[#eef2fa]/75 backdrop-blur-md border-b border-[#181520]/8"
+            ? "py-2 bg-[#faf8f5]/92 backdrop-blur-xl border-b border-[#141820]/10 shadow-[0_6px_28px_-6px_rgba(20,24,32,0.06)]"
+            : "py-3 bg-[#faf8f5]/80 backdrop-blur-md border-b border-[#141820]/8"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
@@ -226,7 +226,7 @@ export function Navbar() {
               <div className="ml-2 pl-3 border-l border-[#181520]/10">
                 <Link
                   href="/contact"
-                  className="group relative inline-flex items-center gap-2 px-5 py-2 rounded-full font-semibold text-sm text-white bg-[#181520] hover:bg-[#2563eb] shadow-xs transition-all duration-300 hover:shadow-md hover:shadow-blue-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  className="group relative inline-flex items-center gap-2 px-5 py-2 rounded-full font-semibold text-sm text-white bg-[#2563eb] hover:bg-[#1d4ed8] shadow-xs transition-all duration-300 hover:shadow-md hover:shadow-blue-600/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]"
                 >
                   <PhoneCallIcon size={14} className="relative z-10" />
                   <span className="relative z-10">Contact</span>
@@ -238,7 +238,7 @@ export function Navbar() {
             <div className="flex items-center gap-3 lg:hidden">
               <Link
                 href="/contact"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#181520] hover:bg-[#2563eb] text-white transition-colors"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#2563eb] hover:bg-[#1d4ed8] text-white transition-colors"
               >
                 <span>Contact</span>
                 <ArrowUpRightIcon size={12} />

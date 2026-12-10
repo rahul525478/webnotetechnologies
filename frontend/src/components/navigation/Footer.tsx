@@ -21,9 +21,9 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative noomo-canvas border-t border-[#181520]/10 pt-20 pb-12 overflow-hidden text-[#181520]">
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-indigo-300/20 rounded-full blur-3xl pointer-events-none animate-ambient-glow" />
-      <div className="absolute bottom-0 left-10 w-96 h-96 bg-amber-200/20 rounded-full blur-3xl pointer-events-none animate-ambient-pulse" />
+    <footer className="relative bg-[#e6eef7] border-t border-[#141820]/10 pt-20 pb-12 overflow-hidden text-[#141820]">
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-300/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-10 w-96 h-96 bg-teal-200/20 rounded-full blur-3xl pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-[#181520]/10">
           <div className="lg:col-span-2 space-y-5">
